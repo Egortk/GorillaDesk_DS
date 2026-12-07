@@ -13,6 +13,9 @@ function Bar({ name }: { name: string }) {
   return <div className="h-(--space-lg) rounded-xs bg-interactive-primary-solid-bg-default" style={{ width: `var(--${name})` }} />;
 }
 
+/** Components with tokens in components/size (mirrors COMPONENTS in packages/tokens/scripts/lint.mjs). */
+const COMPONENTS = ['button', 'input', 'field', 'avatar', 'list-item', 'search-field'];
+
 const meta = {
   title: 'Tokens/Size',
   parameters: { layout: 'fullscreen' },
@@ -27,7 +30,7 @@ export const Space: Story = {
       <Section title="Inside components">
         <Table
           head={['Token', 'Usage', 'Value', '']}
-          rows={sortBySize(byPrefix('space-').filter((t) => !/^space-(section|overlap|button|input|avatar)/.test(t.name))).map((t) => [
+          rows={sortBySize(byPrefix('space-').filter((t) => !/^space-(section|overlap)/.test(t.name))).map((t) => [
             <Code>--{t.name}</Code>,
             <Code>p-(--{t.name})</Code>,
             value(t),
@@ -44,10 +47,10 @@ export const Space: Story = {
       <Section title="Overlap" note="Joins the borders of group items. Always equals minus border-width/md. Used as a margin on every item but the first.">
         <Table head={['Token', 'Usage', 'Value']} rows={byPrefix('space-overlap-').map((t) => [<Code>--{t.name}</Code>, <Code>ms-(--{t.name})</Code>, value(t)])} />
       </Section>
-      <Section title="Component space">
+      <Section title="Component tokens" note="components/size is grouped by component: <component>/<property>/<size>. Outside the Tailwind theme: px-(--button-padding-x-md), w-(--field-label-width-md).">
         <Table
           head={['Token', 'Alias', 'Value']}
-          rows={[...byPrefix('space-button-'), ...byPrefix('space-input-'), ...byPrefix('space-avatar')].map((t) => [<Code>--{t.name}</Code>, <Code>{t.light}</Code>, value(t)])}
+          rows={COMPONENTS.flatMap((c) => byPrefix(c + '-')).map((t) => [<Code>--{t.name}</Code>, <Code>{t.light}</Code>, value(t)])}
         />
       </Section>
     </Page>
@@ -66,15 +69,26 @@ function Box({ name, kind }: { name: string; kind: 'control' | 'icon' }) {
 export const ControlAndIcon: Story = {
   name: 'Control & icon size',
   render: () => (
-    <Page title="Control & icon size" intro="spacing/* is element size. These live in the Tailwind theme: h-control-md, size-icon-md.">
+    <Page title="Control & icon size" intro="spacing/* is element size. These live in the Tailwind theme: h-control-height-md, size-icon-md.">
       <Section title="Control height">
         <Table
           head={['Token', 'Class', 'Value', '']}
-          rows={sortBySize(byPrefix('spacing-control-')).map((t) => [
+          rows={sortBySize(byPrefix('spacing-control-height-')).map((t) => [
             <Code>--{t.name}</Code>,
             <Code>h-{t.name.replace('spacing-', '')}</Code>,
             value(t),
             <Box name={t.name} kind="control" />,
+          ])}
+        />
+      </Section>
+      <Section title="Control width" note="Fixed widths, e.g. the side label of a field (through field/label-width/*).">
+        <Table
+          head={['Token', 'Class', 'Value', '']}
+          rows={sortBySize(byPrefix('spacing-control-width-')).map((t) => [
+            <Code>--{t.name}</Code>,
+            <Code>w-{t.name.replace('spacing-', '')}</Code>,
+            value(t),
+            <Bar name={t.name} />,
           ])}
         />
       </Section>

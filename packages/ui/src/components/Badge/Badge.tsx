@@ -46,7 +46,7 @@ export function Badge({ variant = 'count', intent = 'primary', emphasis = 'solid
     <span
       aria-label={ariaLabel}
       className={cx(
-        'inline-flex h-control-2xs shrink-0 items-center justify-center rounded-full px-(--space-xs) font-ui text-body-xs font-medium whitespace-nowrap',
+        'inline-flex h-control-height-2xs shrink-0 items-center justify-center rounded-full px-(--space-xs) font-ui text-body-xs font-medium whitespace-nowrap',
         BORDER,
         palette(intent, emphasis),
         className,

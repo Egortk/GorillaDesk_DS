@@ -21,8 +21,8 @@ const COLOR: Record<SpinnerVariant, string> = {
 };
 
 const BOX: Record<SpinnerSize, string> = {
-  sm: 'size-control-sm',
-  xs: 'size-control-xs',
+  sm: 'size-control-height-sm',
+  xs: 'size-control-height-xs',
 };
 
 /**

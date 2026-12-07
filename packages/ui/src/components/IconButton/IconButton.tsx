@@ -17,8 +17,8 @@ export interface IconButtonProps extends Omit<RACButtonProps, 'children' | 'clas
 }
 
 const SIZE: Record<ButtonSize, string> = {
-  md: 'size-control-md justify-center',
-  sm: 'size-control-sm justify-center',
+  md: 'size-control-height-md justify-center',
+  sm: 'size-control-height-sm justify-center',
 };
 
 /** Triggers an action using an icon without a visible label. */

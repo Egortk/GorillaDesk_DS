@@ -15,7 +15,7 @@ export interface DismissButtonProps extends Omit<ButtonProps, 'children' | 'clas
   className?: string;
 }
 
-const SIZE: Record<DismissButtonSize, string> = { sm: 'size-control-sm', xs: 'size-control-xs' };
+const SIZE: Record<DismissButtonSize, string> = { sm: 'size-control-height-sm', xs: 'size-control-height-xs' };
 const SHAPE: Record<DismissButtonShape, string> = { square: 'rounded-none', circle: 'rounded-full' };
 
 /** Figma `dissmiss` icon, 16 px. */

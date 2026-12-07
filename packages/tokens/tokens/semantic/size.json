@@ -1,68 +1,117 @@
 {
   "spacing": {
     "control": {
-      "md": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
+      "height": {
+        "md": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.32}"
         },
-        "$value": "{dimension.32}"
+        "sm": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.24}"
+        },
+        "xs": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.20}"
+        },
+        "2xs": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.16}"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.40}"
+        },
+        "xl": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.48}"
+        },
+        "2xl": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.56}"
+        }
       },
-      "sm": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
+      "width": {
+        "xs": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.128}"
         },
-        "$value": "{dimension.24}"
-      },
-      "xs": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
+        "sm": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.140}"
         },
-        "$value": "{dimension.20}"
-      },
-      "2xs": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
+        "md": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.160}"
         },
-        "$value": "{dimension.16}"
-      },
-      "lg": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
+        "lg": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.180}"
         },
-        "$value": "{dimension.40}"
-      },
-      "xl": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
-        },
-        "$value": "{dimension.48}"
-      },
-      "2xl": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "semantic/size"
-          }
-        },
-        "$value": "{dimension.56}"
+        "xl": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.200}"
+        }
       }
     },
     "icon": {
