@@ -67,7 +67,7 @@ function RadioIndicator({ value, mode }: { value: Value; mode: Mode }) {
     <span
       aria-hidden
       className={cx(
-        'relative flex size-control-2xs shrink-0 items-center justify-center rounded-full inset-ring-(length:--border-width-lg)',
+        'relative flex size-control-height-2xs shrink-0 items-center justify-center rounded-full inset-ring-(length:--border-width-lg)',
         'before:absolute before:-inset-(--space-xs)',
         CIRCLE[mode][value],
         SHADOW[mode],

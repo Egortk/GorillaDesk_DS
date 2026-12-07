@@ -14,7 +14,7 @@ export const FIELD_ROOT_BASE =
   'group relative flex w-full items-stretch overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-(length:--border-width-md)';
 
 /** Single-line field root: FIELD_ROOT_BASE at control height. */
-export const FIELD_ROOT = `${FIELD_ROOT_BASE} h-control-md`;
+export const FIELD_ROOT = `${FIELD_ROOT_BASE} h-control-height-md`;
 
 /** Background on the root, border colour on ::after. */
 export const FIELD_FRAME: Record<FieldMode, string> = {
@@ -40,7 +40,7 @@ export function fieldShape(variant: 'box' | 'inline', mode: FieldMode) {
 
 /** The <input> element: fills the row, text and placeholder colours. */
 export const FIELD_INPUT =
-  'h-full min-w-0 flex-1 bg-transparent px-(--space-input-label-inset) font-ui text-body-md font-normal outline-none placeholder:text-input-text-placeholder';
+  'h-full min-w-0 flex-1 bg-transparent px-(--input-label-inset) font-ui text-body-md font-normal outline-none placeholder:text-input-text-placeholder';
 
 export const FIELD_TEXT: Record<FieldMode, string> = {
   normal: 'text-input-text-value',

@@ -2096,6 +2096,54 @@
         "unit": "px"
       }
     },
+    "140": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "primitives"
+        }
+      },
+      "$value": {
+        "value": 140,
+        "unit": "px"
+      }
+    },
+    "160": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "primitives"
+        }
+      },
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      }
+    },
+    "180": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "primitives"
+        }
+      },
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      }
+    },
+    "200": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "primitives"
+        }
+      },
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      }
+    },
     "full": {
       "$type": "dimension",
       "$extensions": {

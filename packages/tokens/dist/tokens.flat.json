@@ -3634,8 +3634,8 @@
   },
   "color-field-helper-default": {
     "type": "color",
-    "light": "var(--color-content-neutral-text-default)",
-    "dark": "var(--color-content-neutral-text-default)"
+    "light": "var(--color-content-neutral-text-muted)",
+    "dark": "var(--color-content-neutral-text-muted)"
   },
   "color-field-helper-disabled": {
     "type": "color",
@@ -3646,6 +3646,11 @@
     "type": "color",
     "light": "var(--color-content-danger-text-strong)",
     "dark": "var(--color-content-danger-text-strong)"
+  },
+  "color-field-helper-limit": {
+    "type": "color",
+    "light": "var(--color-interactive-warning-solid-bg-default)",
+    "dark": "var(--color-interactive-warning-solid-bg-default)"
   },
   "color-avatar-ring-default": {
     "type": "color",
@@ -3753,40 +3758,65 @@
     "dark": "300ms",
     "description": "Starting value, not taken from the old library. Review before release."
   },
-  "spacing-control-md": {
+  "spacing-control-height-md": {
     "type": "dimension",
     "light": "2rem",
     "dark": "2rem"
   },
-  "spacing-control-sm": {
+  "spacing-control-height-sm": {
     "type": "dimension",
     "light": "1.5rem",
     "dark": "1.5rem"
   },
-  "spacing-control-xs": {
+  "spacing-control-height-xs": {
     "type": "dimension",
     "light": "1.25rem",
     "dark": "1.25rem"
   },
-  "spacing-control-2xs": {
+  "spacing-control-height-2xs": {
     "type": "dimension",
     "light": "1rem",
     "dark": "1rem"
   },
-  "spacing-control-lg": {
+  "spacing-control-height-lg": {
     "type": "dimension",
     "light": "2.5rem",
     "dark": "2.5rem"
   },
-  "spacing-control-xl": {
+  "spacing-control-height-xl": {
     "type": "dimension",
     "light": "3rem",
     "dark": "3rem"
   },
-  "spacing-control-2xl": {
+  "spacing-control-height-2xl": {
     "type": "dimension",
     "light": "3.5rem",
     "dark": "3.5rem"
+  },
+  "spacing-control-width-xs": {
+    "type": "dimension",
+    "light": "8rem",
+    "dark": "8rem"
+  },
+  "spacing-control-width-sm": {
+    "type": "dimension",
+    "light": "8.75rem",
+    "dark": "8.75rem"
+  },
+  "spacing-control-width-md": {
+    "type": "dimension",
+    "light": "10rem",
+    "dark": "10rem"
+  },
+  "spacing-control-width-lg": {
+    "type": "dimension",
+    "light": "11.25rem",
+    "dark": "11.25rem"
+  },
+  "spacing-control-width-xl": {
+    "type": "dimension",
+    "light": "12.5rem",
+    "dark": "12.5rem"
   },
   "spacing-icon-md": {
     "type": "dimension",
@@ -3867,12 +3897,6 @@
     "type": "dimension",
     "light": "9999px",
     "dark": "9999px"
-  },
-  "radius-list-item": {
-    "type": "dimension",
-    "light": "var(--radius-md)",
-    "dark": "var(--radius-md)",
-    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
   },
   "border-width-lg": {
     "type": "dimension",
@@ -4010,105 +4034,6 @@
     "light": "-0.75rem",
     "dark": "-0.75rem",
     "description": "Negative gap that joins the borders of neighbouring items (input group, button group). Always equals minus border-width/md. In code it is a child margin, not gap: CSS gap cannot be negative."
-  },
-  "space-button-label-inset-sm": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)"
-  },
-  "space-button-label-inset-md": {
-    "type": "dimension",
-    "light": "var(--space-sm)",
-    "dark": "var(--space-sm)"
-  },
-  "space-button-label-inset-lg": {
-    "type": "dimension",
-    "light": "var(--space-md)",
-    "dark": "var(--space-md)"
-  },
-  "space-button-padding-x-sm": {
-    "type": "dimension",
-    "light": "var(--space-none)",
-    "dark": "var(--space-none)"
-  },
-  "space-button-padding-x-md": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)"
-  },
-  "space-button-padding-x-lg": {
-    "type": "dimension",
-    "light": "var(--space-md)",
-    "dark": "var(--space-md)"
-  },
-  "space-input-padding-x": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)"
-  },
-  "space-input-gap": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)"
-  },
-  "space-input-label-inset": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)"
-  },
-  "space-avatar-ring": {
-    "type": "dimension",
-    "light": "var(--border-width-md)",
-    "dark": "var(--border-width-md)"
-  },
-  "space-avatar-group-overlap-xl": {
-    "type": "dimension",
-    "light": "var(--space-overlap-stack-xl)",
-    "dark": "var(--space-overlap-stack-xl)"
-  },
-  "space-avatar-group-overlap-lg": {
-    "type": "dimension",
-    "light": "var(--space-overlap-stack-lg)",
-    "dark": "var(--space-overlap-stack-lg)"
-  },
-  "space-avatar-group-overlap-md": {
-    "type": "dimension",
-    "light": "var(--space-overlap-stack-md)",
-    "dark": "var(--space-overlap-stack-md)"
-  },
-  "space-avatar-group-overlap-sm": {
-    "type": "dimension",
-    "light": "var(--space-overlap-stack-sm)",
-    "dark": "var(--space-overlap-stack-sm)"
-  },
-  "space-avatar-group-overlap-xs": {
-    "type": "dimension",
-    "light": "var(--space-overlap-stack-xs)",
-    "dark": "var(--space-overlap-stack-xs)"
-  },
-  "space-list-item-gap": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)",
-    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
-  },
-  "space-list-item-padding-x": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)",
-    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
-  },
-  "space-list-item-padding-y": {
-    "type": "dimension",
-    "light": "var(--space-xs)",
-    "dark": "var(--space-xs)",
-    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
-  },
-  "space-search-field-embedded-padding-x": {
-    "type": "dimension",
-    "light": "var(--space-md)",
-    "dark": "var(--space-md)",
-    "description": "SearchField variant=embedded (search at the top of a Popover menu). Equals the List padding plus the row padding, so the search icon lines up with the row icons."
   },
   "font-weight-normal": {
     "type": "fontWeight",
@@ -4427,6 +4352,136 @@
     "light": "1600",
     "dark": "1600",
     "description": "Starting value, not taken from the old library. Review before release."
+  },
+  "button-label-inset-sm": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)"
+  },
+  "button-label-inset-md": {
+    "type": "dimension",
+    "light": "var(--space-sm)",
+    "dark": "var(--space-sm)"
+  },
+  "button-label-inset-lg": {
+    "type": "dimension",
+    "light": "var(--space-md)",
+    "dark": "var(--space-md)"
+  },
+  "button-padding-x-sm": {
+    "type": "dimension",
+    "light": "var(--space-none)",
+    "dark": "var(--space-none)"
+  },
+  "button-padding-x-md": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)"
+  },
+  "button-padding-x-lg": {
+    "type": "dimension",
+    "light": "var(--space-md)",
+    "dark": "var(--space-md)"
+  },
+  "input-padding-x": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)"
+  },
+  "input-gap": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)"
+  },
+  "input-label-inset": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)"
+  },
+  "avatar-ring": {
+    "type": "dimension",
+    "light": "var(--border-width-md)",
+    "dark": "var(--border-width-md)"
+  },
+  "avatar-group-overlap-xl": {
+    "type": "dimension",
+    "light": "var(--space-overlap-stack-xl)",
+    "dark": "var(--space-overlap-stack-xl)"
+  },
+  "avatar-group-overlap-lg": {
+    "type": "dimension",
+    "light": "var(--space-overlap-stack-lg)",
+    "dark": "var(--space-overlap-stack-lg)"
+  },
+  "avatar-group-overlap-md": {
+    "type": "dimension",
+    "light": "var(--space-overlap-stack-md)",
+    "dark": "var(--space-overlap-stack-md)"
+  },
+  "avatar-group-overlap-sm": {
+    "type": "dimension",
+    "light": "var(--space-overlap-stack-sm)",
+    "dark": "var(--space-overlap-stack-sm)"
+  },
+  "avatar-group-overlap-xs": {
+    "type": "dimension",
+    "light": "var(--space-overlap-stack-xs)",
+    "dark": "var(--space-overlap-stack-xs)"
+  },
+  "list-item-gap": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)",
+    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
+  },
+  "list-item-padding-x": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)",
+    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
+  },
+  "list-item-padding-y": {
+    "type": "dimension",
+    "light": "var(--space-xs)",
+    "dark": "var(--space-xs)",
+    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
+  },
+  "list-item-radius": {
+    "type": "dimension",
+    "light": "var(--radius-md)",
+    "dark": "var(--radius-md)",
+    "description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus)."
+  },
+  "search-field-embedded-padding-x": {
+    "type": "dimension",
+    "light": "var(--space-md)",
+    "dark": "var(--space-md)",
+    "description": "SearchField variant=embedded (search at the top of a Popover menu). Equals the List padding plus the row padding, so the search icon lines up with the row icons."
+  },
+  "field-label-width-xs": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-xs)",
+    "dark": "var(--spacing-control-width-xs)"
+  },
+  "field-label-width-sm": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-sm)",
+    "dark": "var(--spacing-control-width-sm)"
+  },
+  "field-label-width-md": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-md)",
+    "dark": "var(--spacing-control-width-md)"
+  },
+  "field-label-width-lg": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-lg)",
+    "dark": "var(--spacing-control-width-lg)"
+  },
+  "field-label-width-xl": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-xl)",
+    "dark": "var(--spacing-control-width-xl)"
   },
   "shadow-container": {
     "type": "shadow",

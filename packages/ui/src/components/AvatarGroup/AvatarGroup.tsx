@@ -19,11 +19,11 @@ export interface AvatarGroupProps {
 
 /** Figma: gap space/avatar-group/overlap/*. CSS gap cannot be negative, so it is a start margin on every item but the first. */
 const OVERLAP: Record<AvatarSize, string> = {
-  xs: '*:not-first:ms-(--space-avatar-group-overlap-xs)',
-  sm: '*:not-first:ms-(--space-avatar-group-overlap-sm)',
-  md: '*:not-first:ms-(--space-avatar-group-overlap-md)',
-  lg: '*:not-first:ms-(--space-avatar-group-overlap-lg)',
-  xl: '*:not-first:ms-(--space-avatar-group-overlap-xl)',
+  xs: '*:not-first:ms-(--avatar-group-overlap-xs)',
+  sm: '*:not-first:ms-(--avatar-group-overlap-sm)',
+  md: '*:not-first:ms-(--avatar-group-overlap-md)',
+  lg: '*:not-first:ms-(--avatar-group-overlap-lg)',
+  xl: '*:not-first:ms-(--avatar-group-overlap-xl)',
 };
 
 /** Figma `_avatarCounter`: how many avatars are hidden. Size xs shows the number without "+". */

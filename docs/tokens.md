@@ -8,12 +8,12 @@ The Figma file **Tokens** (`MQgY3hAxEgE9YUItxgUx6w`) is the source. It also carr
 |---|---|---|---|
 | `primitives` | Default | 209 | No (hidden) |
 | `semantic/color` | Light, Dark | 747 (incl. 100 `alpha/*`) | Yes, except `alpha/*` |
-| `semantic/size` | Desktop | 44 | Yes |
+| `semantic/size` | Desktop | 54 | Yes |
 | `semantic/font` | Desktop | 50 | Yes |
 | `semantic/motion` | Default | 8 | Yes |
 | `semantic/layer` | Default | 9 | Yes |
-| `components/color` | Default | 72 | Yes |
-| `components/size` | Default | 19 | Yes |
+| `components/color` | Default | 76 | Yes |
+| `components/size` | Default | 25 | Yes |
 
 Effect styles (8) and text styles (24) are built from these variables.
 
@@ -59,13 +59,28 @@ Many semantic colours are a primitive colour plus an opacity taken from a hidden
 | `space/{2xs…3xl}` | padding, gap inside components | outside theme: `p-(--space-md)`, `gap-(--space-xl)` |
 | `space/section/{xs…xl}` | gaps between sections and blocks | outside theme: `gap-(--space-section-md)` |
 | `space/overlap/md` | −1 px: joins borders of group items | outside theme, px: `ms-(--space-overlap-md)` on every item but the first |
-| `space/overlap/stack/{xs…xl}` | −4 … −12 px: items that overlap by part of their size (avatar group) | outside theme, rem: through a component token, e.g. `ms-(--space-avatar-group-overlap-md)` |
-| `spacing/control/{2xs…2xl}` | control heights (16–56 px) | theme: `h-control-md` |
+| `space/overlap/stack/{xs…xl}` | −4 … −12 px: items that overlap by part of their size (avatar group) | outside theme, rem: through a component token, e.g. `ms-(--avatar-group-overlap-md)` |
+| `spacing/control/height/{2xs…2xl}` | control heights (16–56 px) | theme: `h-control-height-md` |
+| `spacing/control/width/{xs…xl}` | fixed control widths (128–200 px), e.g. a side label | theme: `w-control-width-md` |
 | `spacing/icon/{2xs…2xl}` | icon sizes (12–48 px) | theme: `size-icon-md` |
 | `radius/{none,xs…3xl,full}` | corner radius | theme: `rounded-md` |
 | `border-width/{none,md,lg,xl,focus}` | stroke widths, focus ring width | outside theme, px: `border-(length:--border-width-md)` |
 
 Why `space` and `spacing` are separate: Tailwind v4 reads named `--spacing-*` keys for `max-w-*` and `leading-*` too, so `--spacing-md` would silently change `max-w-md` (tailwindlabs/tailwindcss#18042, #19722). Only sizes that cannot collide (`control-*`, `icon-*`) live in the theme.
+
+### Component size tokens
+
+`components/size` is grouped by component, not by kind: `{component}/{property}[/{size}]`. Padding, gap, width and radius of one component sit in one group; the property name says what it is.
+
+| Token | CSS | Usage |
+|---|---|---|
+| `button/padding-x/md` | `--button-padding-x-md` | `px-(--button-padding-x-md)` |
+| `input/gap` | `--input-gap` | `gap-(--input-gap)` |
+| `list-item/radius` | `--list-item-radius` | `rounded-(--list-item-radius)` |
+| `avatar-group/overlap/md` | `--avatar-group-overlap-md` | `ms-(--avatar-group-overlap-md)` |
+| `field/label-width/md` | `--field-label-width-md` | `w-(--field-label-width-md)` |
+
+They stay outside the Tailwind theme, so the `space` / `spacing` split above does not apply to them. They alias semantic tokens only. Component colours keep the `color/` prefix (`color/input/bg/default`) because Tailwind builds `bg-*` / `text-*` classes from it. A new component must be added to `COMPONENTS` in `packages/tokens/scripts/lint.mjs`.
 
 `space/overlap/md` must always equal −`border-width/md` (lint); `space/overlap/stack/*` has no such link. CSS `gap` cannot be negative, so in code it becomes a margin on every item but the first.
 
