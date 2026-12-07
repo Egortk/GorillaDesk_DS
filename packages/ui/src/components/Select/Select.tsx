@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components';
 import { cx } from '../../lib/cx';
 import { ICON_SLOT } from '../../lib/styles';
+import { FieldBoundary, useFieldProps } from '../../lib/field';
 import { ListBox } from '../ListBox/ListBox';
 import { Popover } from '../Popover/Popover';
 import { Tag } from '../Tag/Tag';
@@ -101,7 +102,7 @@ function More({ count, kind }: { count: number; kind: SelectMoreKind }) {
     <span className="flex shrink-0">
       <span aria-hidden className="flex">
         {kind === 'text' ? (
-          <span className="flex h-control-sm items-center font-ui text-body-sm font-normal text-interactive-neutral-transparent-text-default">{label}</span>
+          <span className="flex h-control-height-sm items-center font-ui text-body-sm font-normal text-interactive-neutral-transparent-text-default">{label}</span>
         ) : (
           <Tag size="sm" className={kind === 'pill' ? 'rounded-full' : undefined}>
             {label}
@@ -169,7 +170,8 @@ function OverflowRow({ chips, moreKind }: { chips: ReactNode[]; moreKind: Select
 }
 
 /** Lets the user pick one or several values from a list that opens under the field. */
-export function Select<T extends object, M extends SelectionMode = 'single'>({
+export function Select<T extends object, M extends SelectionMode = 'single'>(selectProps: SelectProps<T, M>) {
+  const {
   variant = 'box',
   children,
   items,
@@ -180,7 +182,7 @@ export function Select<T extends object, M extends SelectionMode = 'single'>({
   moreKind = 'tag',
   className,
   ...props
-}: SelectProps<T, M>) {
+  } = useFieldProps(selectProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired']);
   const { isDisabled, isInvalid } = props;
   const mode: Mode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
   // Read-only: keep the first value and never open.
@@ -188,6 +190,7 @@ export function Select<T extends object, M extends SelectionMode = 'single'>({
   const readOnlyProps = isReadOnly ? { value: frozen, onChange: () => {}, isOpen: false, onOpenChange: () => {} } : {};
 
   return (
+    <FieldBoundary>
     <RACSelect {...(props as object)} {...(readOnlyProps as object)} placeholder={placeholder} className={cx('flex w-full flex-col', className)}>
       {({ isOpen }) => {
         const open = isOpen && (mode === 'normal' || mode === 'invalid');
@@ -196,7 +199,7 @@ export function Select<T extends object, M extends SelectionMode = 'single'>({
             <Button
               data-field-frame
               className={cx(
-                'group relative flex min-h-control-md w-full items-center px-(--space-input-padding-x) text-start outline-none inset-ring-(length:--border-width-md)',
+                'group relative flex min-h-control-height-md w-full items-center px-(--input-padding-x) text-start outline-none inset-ring-(length:--border-width-md)',
                 mode === 'disabled' ? 'cursor-default' : 'cursor-pointer',
                 open ? FRAME_OPEN[mode as 'normal' | 'invalid'] : cx(FRAME[mode], FOCUS_RING[mode]),
                 variant === 'box' && cx('rounded-md', !open && mode !== 'disabled' && 'shadow-interactive-default'),
@@ -205,7 +208,7 @@ export function Select<T extends object, M extends SelectionMode = 'single'>({
               {icon && <span aria-hidden className={cx(ICON_SLOT, open ? ICON_OPEN[mode as 'normal' | 'invalid'] : ICON[mode])}>{icon}</span>}
               <SelectValue<T>
                 className={cx(
-                  'flex min-w-0 flex-1 items-center gap-(--space-2xs) py-(--space-xs) pe-(--space-input-label-inset)',
+                  'flex min-w-0 flex-1 items-center gap-(--space-2xs) py-(--space-xs) pe-(--input-label-inset)',
                   variant === 'box' && 'flex-wrap',
                 )}
               >
@@ -237,5 +240,6 @@ export function Select<T extends object, M extends SelectionMode = 'single'>({
         );
       }}
     </RACSelect>
+    </FieldBoundary>
   );
 }

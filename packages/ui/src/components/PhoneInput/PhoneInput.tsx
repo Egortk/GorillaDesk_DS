@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
+import { FieldBoundary, useFieldProps } from '../../lib/field';
 import { Input } from '../Input/Input';
 import { InputGroup } from '../InputGroup/InputGroup';
 import { ListBoxItem } from '../ListBox/ListBoxItem';
@@ -20,8 +21,10 @@ export interface PhoneInputProps {
   isDisabled?: boolean;
   isReadOnly?: boolean;
   isInvalid?: boolean;
-  /** Names the group for screen readers. Default "Phone number". */
+  /** Names the group for screen readers. Default "Phone number" (a Field label replaces it). */
   'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
   className?: string;
 }
 
@@ -37,7 +40,8 @@ export function formatPhone(digits: string) {
 }
 
 /** Phone number with its type (Mobile, Home, Work…): Input and Select joined as an InputGroup. */
-export function PhoneInput({
+export function PhoneInput(phoneProps: PhoneInputProps) {
+  const {
   value,
   defaultValue = '',
   onChange,
@@ -50,14 +54,22 @@ export function PhoneInput({
   isInvalid,
   className,
   'aria-label': ariaLabel = 'Phone number',
-}: PhoneInputProps) {
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
+  } = useFieldProps(phoneProps, ['isDisabled', 'isInvalid', 'isReadOnly']);
   const [innerDigits, setInnerDigits] = useState(() => defaultValue.replace(/\D/g, '').slice(0, 10));
   const [innerType, setInnerType] = useState(() => defaultType ?? types[0]);
   const digits = value ?? innerDigits;
   const currentType = type ?? innerType;
 
   return (
-    <InputGroup aria-label={ariaLabel} className={className}>
+    <FieldBoundary>
+    <InputGroup
+      aria-label={ariaLabelledby ? undefined : ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
+      className={className}
+    >
       <Input
         variant="inline"
         type="tel"
@@ -95,5 +107,6 @@ export function PhoneInput({
         ))}
       </Select>
     </InputGroup>
+    </FieldBoundary>
   );
 }

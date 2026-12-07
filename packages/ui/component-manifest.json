@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "2026-11-07",
-  "notes": "Keys, node ids and property names come from Figma Components. 'prop: null' = not passed to code (CSS state, default, or Figma-only axis). 'enabledBy' = the Figma boolean that shows the slot; in code the slot shows when its prop is passed. 'status' tracks the code: draft until the component passes the definition of done in docs/components.md.",
+  "notes": "Keys, node ids and property names come from Figma Components. 'prop: null' = not passed to code (CSS state, default, or Figma-only axis). 'enabledBy' = the Figma boolean that shows the slot; in code the slot shows when its prop is passed. 'status' tracks the code: draft until the component passes the definition of done in docs/components.md. 'code.fixedProps' = props the code always passes for this Figma component (several Figma components can map to one code component).",
   "components": {
     "Button": {
       "status": "draft",
@@ -1638,6 +1638,286 @@
         "isInvalid": {}
       },
       "note": "InputGroup of Input type=tel (number) and Select (type), exposed nested instances number / type. Both items share the width (Figma 179 / 140 is not a rule). US format only for now."
+    },
+    "Field": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "c186f0ad04ceed4d06debf092ece4bbc20feaf4c",
+        "nodeId": "370:27482",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Field",
+        "source": "packages/ui/src/components/Field/Field.tsx",
+        "fixedProps": {
+          "labelPosition": "top"
+        }
+      },
+      "props": {
+        "input": {
+          "prop": "children",
+          "slot": true,
+          "note": "Any content: one field, several fields stacked space/md apart, field + button. State (isDisabled / isReadOnly / isInvalid / isRequired) is set on Field and passed to every field in the slot through FieldContext (src/lib/field.tsx); the label names them (aria-labelledby)."
+        },
+        "hasHelper": {
+          "prop": null,
+          "controls": "_field-helper",
+          "note": "Rendered when description, maxLength or errorMessage (while isInvalid) is passed."
+        },
+        "label": {
+          "prop": "label",
+          "on": "_field-label",
+          "note": "Text span linked to the field with aria-labelledby; clicking it focuses the field."
+        },
+        "hasRequired": {
+          "prop": "isRequired",
+          "on": "_field-label",
+          "note": "Shows _required-marker. React Aria name; the field in the slot also gets isRequired."
+        },
+        "hasIcon": {
+          "prop": null,
+          "on": "_field-label",
+          "controls": "icon"
+        },
+        "icon": {
+          "prop": "labelIcon",
+          "on": "_field-label",
+          "enabledBy": "hasIcon",
+          "note": "Icon before the label."
+        },
+        "hasTooltip": {
+          "prop": null,
+          "on": "_field-label",
+          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+        },
+        "hasTrailing": {
+          "prop": null,
+          "on": "_field-label",
+          "controls": "trailing"
+        },
+        "trailing": {
+          "prop": "labelTrailing",
+          "on": "_field-label",
+          "slot": true,
+          "enabledBy": "hasTrailing",
+          "note": "Any element at the end of the label row (menu, segmented control, toggle, badge)."
+        }
+      },
+      "note": "Figma Field and FieldInline are one code component Field (decisions 2026-12-01). This one = labelPosition=\"top\"."
+    },
+    "FieldInline": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "baa576abe30677d4abd5246b1ba37cd907c37b59",
+        "nodeId": "370:27483",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Field",
+        "source": "packages/ui/src/components/Field/Field.tsx",
+        "fixedProps": {
+          "labelPosition": "side"
+        }
+      },
+      "props": {
+        "input": {
+          "prop": "children",
+          "slot": true,
+          "note": "Any content: one field, several fields stacked space/md apart, field + button. State (isDisabled / isReadOnly / isInvalid / isRequired) is set on Field and passed to every field in the slot through FieldContext (src/lib/field.tsx); the label names them (aria-labelledby)."
+        },
+        "hasHelper": {
+          "prop": null,
+          "controls": "_field-helper",
+          "note": "Rendered when description, maxLength or errorMessage (while isInvalid) is passed."
+        },
+        "label": {
+          "prop": "label",
+          "on": "_field-label",
+          "note": "Text span linked to the field with aria-labelledby; clicking it focuses the field."
+        },
+        "hasRequired": {
+          "prop": "isRequired",
+          "on": "_field-label",
+          "note": "Shows _required-marker. React Aria name; the field in the slot also gets isRequired."
+        },
+        "hasIcon": {
+          "prop": null,
+          "on": "_field-label",
+          "controls": "icon"
+        },
+        "icon": {
+          "prop": "labelIcon",
+          "on": "_field-label",
+          "enabledBy": "hasIcon",
+          "note": "Icon before the label."
+        },
+        "hasTooltip": {
+          "prop": null,
+          "on": "_field-label",
+          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+        },
+        "hasTrailing": {
+          "prop": null,
+          "on": "_field-label",
+          "controls": "trailing"
+        },
+        "trailing": {
+          "prop": "labelTrailing",
+          "on": "_field-label",
+          "slot": true,
+          "enabledBy": "hasTrailing",
+          "note": "Any element at the end of the label row (menu, segmented control, toggle, badge)."
+        },
+        "size": {
+          "prop": "labelWidth",
+          "on": "_field-label",
+          "values": {
+            "xs": "xs",
+            "sm": "sm",
+            "md": "md",
+            "lg": "lg",
+            "xl": "xl"
+          },
+          "note": "Label column width from field/label-width/* (CSS --field-label-width-*): 128 / 140 / 160 / 180 / 200 px. Default sm, as in Figma FieldInline. Later also on a Form so rows align.",
+          "default": "sm"
+        }
+      },
+      "note": "Figma Field and FieldInline are one code component Field (decisions 2026-12-01). This one = labelPosition=\"side\"."
+    },
+    "_field-label": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "d79ed359d7ac130a2df116e0399b558eb9520fe4",
+        "nodeId": "354:26855",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "FieldLabel",
+        "source": "packages/ui/src/components/Field/Field.tsx",
+        "exported": false
+      },
+      "props": {
+        "position": {
+          "prop": null,
+          "setBy": "Field",
+          "note": "top = Figma Field, side = Figma FieldInline (code labelPosition)."
+        },
+        "size": {
+          "prop": null,
+          "setBy": "Field",
+          "note": "Only for position=side; see FieldInline.size. position=top keeps size=md (not used)."
+        },
+        "label": {
+          "prop": null,
+          "setBy": "Field"
+        },
+        "hasRequired": {
+          "prop": null,
+          "setBy": "Field"
+        },
+        "hasIcon": {
+          "prop": null,
+          "setBy": "Field"
+        },
+        "icon": {
+          "prop": null,
+          "setBy": "Field"
+        },
+        "hasTooltip": {
+          "prop": null,
+          "setBy": "Field"
+        },
+        "hasTrailing": {
+          "prop": null,
+          "setBy": "Field"
+        },
+        "trailing": {
+          "prop": null,
+          "setBy": "Field"
+        }
+      },
+      "note": "No states: label and marker always use color/field/label/default and color/field/required/default (decisions 2026-12-01)."
+    },
+    "_required-marker": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "b5aa7c97be09e2ec9b98baeb8372112d43e29673",
+        "nodeId": "354:26728",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "FieldLabel",
+        "source": "packages/ui/src/components/Field/Field.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Rendered inside FieldLabel: '*' in color/field/required/default, aria-hidden; screen readers get 'required' from isRequired on the field."
+    },
+    "_field-helper": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "03202e2e7ccd8c055e5fbab3f6a2769f5d5fe8f9",
+        "nodeId": "377:30221",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "FieldHelper",
+        "source": "packages/ui/src/components/Field/Field.tsx",
+        "exported": false
+      },
+      "props": {
+        "hasDescription": {
+          "prop": null,
+          "controls": "description"
+        },
+        "description": {
+          "prop": "description",
+          "setBy": "Field",
+          "note": "React Aria Text slot=\"description\"."
+        },
+        "hasError": {
+          "prop": null,
+          "controls": "errorMessage",
+          "note": "In Figma switched on by hand; in code shown only while isInvalid."
+        },
+        "errorMessage": {
+          "prop": "errorMessage",
+          "setBy": "Field",
+          "note": "React Aria FieldError."
+        },
+        "hasCounter": {
+          "prop": null,
+          "controls": "maxCount",
+          "note": "The counter shows when maxLength is passed (decisions 2026-12-07)."
+        },
+        "maxCount": {
+          "prop": "maxLength",
+          "setBy": "Field",
+          "note": "Also passed to the text field as its native maxLength."
+        },
+        "countValue": {
+          "prop": null,
+          "note": "Figma only: Field reads the length of the text field in the slot."
+        },
+        "counterLabel": {
+          "prop": "counterLabel",
+          "setBy": "Field",
+          "note": "Default 'Number of characters'."
+        }
+      },
+      "note": "Static in Figma (no states). Colours: color/field/helper/default, /invalid, limit number color/field/helper/limit."
     }
   }
 }
