@@ -20,8 +20,8 @@ export interface InputProps extends Omit<TextFieldProps, 'children' | 'className
   className?: string;
 }
 
-/** Internal part of Input (Figma `_addon`): fixed text with a border on the side that faces the field. */
-function Addon({ position, variant, invalid, children }: { position: 'start' | 'end'; variant: InputVariant; invalid: boolean; children: ReactNode }) {
+/** Internal part of Input (Figma `_addon`): fixed text with a border on the side that faces the field. Also used by NumberField; not exported from the package. */
+export function Addon({ position, variant, invalid, children }: { position: 'start' | 'end'; variant: InputVariant; invalid: boolean; children: ReactNode }) {
   const box =
     variant === 'box' &&
     cx(
