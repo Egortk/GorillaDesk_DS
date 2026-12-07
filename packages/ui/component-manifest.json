@@ -363,6 +363,75 @@
         }
       }
     },
+    "NumberField": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "7bf5405171ef122b9e3f5614fd7eac4715897e80",
+        "nodeId": "371:27618",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "NumberField",
+        "source": "packages/ui/src/components/NumberField/NumberField.tsx"
+      },
+      "props": {
+        "value": {
+          "prop": "value",
+          "note": "A number (or defaultValue); shown with formatOptions."
+        },
+        "hasPlaceholder": {
+          "prop": null,
+          "controls": "placeholder"
+        },
+        "placeholder": {
+          "prop": "placeholder",
+          "enabledBy": "hasPlaceholder"
+        },
+        "hasStartAddon": {
+          "prop": "startAddon",
+          "note": "Slot: the inline _addon shows when startAddon is passed; it stays next to the value."
+        },
+        "hasEndAddon": {
+          "prop": "endAddon",
+          "note": "Slot: the inline _addon shows when endAddon is passed; it stays next to the value."
+        },
+        "filled": {
+          "prop": null,
+          "note": "Figma-only axis: in code it follows whether the value is empty. Empty turns the minus button off."
+        },
+        "state": {
+          "map": {
+            "default": null,
+            "hover": null,
+            "focused": null,
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            },
+            "readonly": {
+              "prop": "isReadOnly",
+              "value": true
+            },
+            "invalid": {
+              "prop": "isInvalid",
+              "value": true
+            },
+            "invalid-hover": {
+              "prop": "isInvalid",
+              "value": true
+            },
+            "invalid-focused": {
+              "prop": "isInvalid",
+              "value": true
+            }
+          }
+        }
+      },
+      "note": "React Aria NumberField (minValue, maxValue, step, formatOptions; arrow keys and wheel step the value). − / + are IconButton default md classes on React Aria slot buttons (labels Decrease / Increase from React Aria, out of the tab order). Field styles shared with Input via src/lib/input.ts. Reads Field state (isDisabled, isInvalid, isReadOnly, isRequired)."
+    },
     "_addon": {
       "status": "draft",
       "layer": "internal",
