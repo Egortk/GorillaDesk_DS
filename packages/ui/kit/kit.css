@@ -1,0 +1,28 @@
+/*
+ * Prototype kit stylesheet (ui.css): tokens, component classes and a fixed set of layout and token
+ * utilities, compiled ahead of time so a page can use them without a Tailwind build.
+ */
+@import "../src/styles.css";
+@source "../src";
+@source "../../tokens/dist/text-styles.json";
+/* Colour utilities for every environment/* and content/* token, written by kit/build.mjs. */
+@source "./.safelist.txt";
+
+/* Layout for prototype pages. */
+@source inline("{flex,inline-flex,grid,inline-grid,block,inline-block,hidden,contents}");
+@source inline("{flex-row,flex-col,flex-wrap,flex-1,flex-none,grow,shrink-0,self-start,self-center,self-end,self-stretch}");
+@source inline("{items,justify,content}-{start,center,end,between,stretch,baseline}");
+@source inline("grid-cols-{1,2,3,4,5,6,7,8,9,10,11,12} col-span-{1,2,3,4,5,6,7,8,9,10,11,12,full} grid-rows-{1,2,3,4,5,6}");
+@source inline("{w,h,min-w,min-h,max-w,max-h}-{full,screen,fit,auto,0} {w,h}-control-height-{3xs,2xs,xs,sm,md,lg,xl,2xl} w-control-width-{xs,sm,md,lg,xl}");
+@source inline("max-w-{xs,sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl,prose} mx-auto");
+@source inline("{relative,absolute,fixed,sticky} {inset,top,right,bottom,left}-0 z-(--z-index-{base,raised,dropdown,sticky,overlay,modal,popover,toast,tooltip})");
+@source inline("{overflow,overflow-x,overflow-y}-{auto,hidden,visible,scroll} truncate whitespace-nowrap break-words text-{left,center,right}");
+
+/* Space tokens (padding, gap, margin). space/* stays outside the theme, so the arbitrary form is the only one. */
+@source inline("{p,px,py,pt,pr,pb,pl,m,mx,my,mt,mr,mb,ml,gap,gap-x,gap-y}-(--space-{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl})");
+@source inline("{p,px,py,pt,pb,gap}-(--space-section-{xs,sm,md,lg,xl})");
+
+/* Radius, border, shadow. */
+@source inline("rounded-{none,xs,sm,md,lg,xl,2xl,3xl,full} rounded-{t,b,l,r}-{sm,md,lg,xl}");
+@source inline("{border,border-t,border-r,border-b,border-l} border-(length:--border-width-{md,lg,xl}) divide-y divide-x");
+@source inline("shadow-{container,elevation,interactive-default} opacity-{0,50,100} cursor-pointer select-none");

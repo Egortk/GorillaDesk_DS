@@ -32,7 +32,8 @@
     "build-storybook": "storybook build -o storybook-static",
     "chromatic": "chromatic",
     "build": "vite build && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build-kit": "npm run build && node kit/build.mjs"
   },
   "dependencies": {
     "@gorilladesk/tokens": "0.2.0",

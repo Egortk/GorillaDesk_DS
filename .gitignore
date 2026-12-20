@@ -17,3 +17,5 @@ dist-storybook/
 build-storybook.log
 chromatic-*.log
 chromatic-diagnostics.json
+packages/ui/kit-dist/
+packages/ui/kit/.safelist.txt

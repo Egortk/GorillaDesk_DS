@@ -71,6 +71,17 @@ Skill: `implement-component` (`skills/implement-component/SKILL.md`). Order:
 - https://egortk.github.io/GorillaDesk_DS/ — public, no sign-in. Share this link with the team.
 - `.github/workflows/storybook-pages.yml` rebuilds it on every push to `main` and pushes the build to the `gh-pages` branch, which GitHub Pages serves. It can also be run by hand (Actions → Storybook on GitHub Pages → Run workflow).
 
+## Prototype kit (for AI tools and prototypes)
+
+- https://egortk.github.io/GorillaDesk_DS/kit/ — built from `main` with the Storybook and served next to it. No install, no registry.
+  - `ui.js`: all components as one ES module. React comes from the page's import map; React Aria is bundled.
+  - `ui.css`: tokens, component styles and a fixed set of prototype utilities (layout, `space/*`, radius, shadow, text styles, environment and content colours), compiled ahead of time.
+  - `tokens.css`: CSS variables only, light and dark.
+  - `llms.txt`: setup, rules, the list of available utilities and the full component API (from the emitted `.d.ts`). Give this link to an AI tool to build GorillaDesk screens.
+  - `index.html`: a working demo page and a template for a single-file prototype.
+- Sources are in `packages/ui/kit/`; build it locally with `npm run build-kit -w @gorilladesk/ui` (output in `packages/ui/kit-dist`). CI builds it on every PR, so a broken kit fails the check.
+- `ui.css` only holds the listed utilities. To add one, extend `packages/ui/kit/kit.css` (and the list in `llms-intro.md`).
+
 ## Git
 
 - Repository: `github.com/Egortk/GorillaDesk_DS`. Branch `main`; work goes through pull requests from feature branches.

@@ -2,6 +2,7 @@ name: Storybook on GitHub Pages
 
 # Rebuilds Storybook from main and publishes it to the gh-pages branch,
 # which GitHub Pages serves at https://egortk.github.io/GorillaDesk_DS/.
+# The prototype kit (ui.js, ui.css, tokens.css, llms.txt, demo) is served from /kit/.
 
 on:
   push:
@@ -30,6 +31,11 @@ jobs:
 
       - name: Build Storybook
         run: npm run build-storybook -w @gorilladesk/ui
+
+      - name: Build prototype kit
+        run: |
+          npm run build-kit -w @gorilladesk/ui
+          cp -R packages/ui/kit-dist packages/ui/storybook-static/kit
 
       - name: Publish to gh-pages
         working-directory: packages/ui/storybook-static

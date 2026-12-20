@@ -38,6 +38,9 @@ jobs:
       - name: Build package
         run: npm run build -w @gorilladesk/ui
 
+      - name: Build prototype kit
+        run: node packages/ui/kit/build.mjs
+
       - name: Build Storybook
         run: npm run build-storybook -w @gorilladesk/ui
 
