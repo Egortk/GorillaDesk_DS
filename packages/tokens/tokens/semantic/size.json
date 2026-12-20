@@ -64,6 +64,15 @@
             }
           },
           "$value": "{dimension.56}"
+        },
+        "3xs": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.12}"
         }
       },
       "width": {
