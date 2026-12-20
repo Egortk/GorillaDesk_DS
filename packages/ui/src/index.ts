@@ -15,6 +15,7 @@ export { CustomerAvatar, type CustomerAvatarProps } from './components/Avatar/Cu
 export { DismissButton, type DismissButtonProps, type DismissButtonShape, type DismissButtonSize } from './components/DismissButton/DismissButton';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton';
 export { Input, type InputProps, type InputVariant } from './components/Input/Input';
+export { NumberField, type NumberFieldProps } from './components/NumberField/NumberField';
 export { Lozenge, type LozengeProps, type LozengeSize } from './components/Lozenge/Lozenge';
 export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerVariant } from './components/Spinner/Spinner';
 export { Tag, type TagProps, type TagSize } from './components/Tag/Tag';

@@ -52,7 +52,10 @@ const HELPER_TEXT = 'font-ui text-body-sm font-normal';
 
 /** Focuses the field when the label is clicked, like a native <label for>. */
 function focusField(content: HTMLElement | null) {
-  content?.querySelector<HTMLElement>('input:not([type="hidden"]), textarea, button, [tabindex]:not([tabindex="-1"])')?.focus();
+  (
+    content?.querySelector<HTMLElement>('input:not([type="hidden"]):not([tabindex="-1"]), textarea') ??
+    content?.querySelector<HTMLElement>('button:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])')
+  )?.focus();
 }
 
 /**
@@ -148,7 +151,7 @@ function useCharacterCount(enabled: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
   const read = () => {
-    const el = ref.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>('input:not([type="hidden"]), textarea');
+    const el = ref.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>('input:not([type="hidden"]):not([tabindex="-1"]), textarea');
     setCount(el ? el.value.length : 0);
   };
   useLayoutEffect(() => {

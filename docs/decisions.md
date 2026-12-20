@@ -5,6 +5,10 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-07 | NumberField: the minus button is off while the field is empty, as in Figma, on top of React Aria's own limits (minValue, readonly, disabled). Plus from empty goes to minValue (or 0). | Designer's Figma: `filled=false` shows minus disabled in every state. |
+| 2026-12-07 | NumberField − / + are React Aria slot buttons styled with the IconButton classes (default, md), not the IconButton component. | IconButton requires its own aria-label; the slot buttons get React Aria's localized Decrease / Increase labels. |
+| 2026-12-07 | NumberField value is as wide as its text and centred together with the addons (an invisible copy of the text sizes the input); a click anywhere in the middle focuses it. | Figma centres value and addons as one group. |
+| 2026-12-07 | Field label click focuses the first text input (skipping tabindex=-1 helpers), then the first tabbable button. | NumberField's minus button comes before its input. |
 | 2026-12-07 | Field passes its state to the field in the slot through its own `FieldContext` (`src/lib/field.tsx`), not React Aria's per-component contexts. Every field component calls `useFieldProps` (own props win, aria ids are joined) and wraps its children in `FieldBoundary`. | Our fields compute their look from their props (`mode`); React Aria contexts would disable the input but not restyle it. One context covers custom fields (AddressInput, PhoneInput) too, and the boundary keeps nested fields (inputs inside AddressInput, a search in a popover) from picking it up again. |
 | 2026-12-07 | Field counter: `maxLength` turns it on (and limits the field), `counterLabel` defaults to "Number of characters". Field counts the characters of the text field in the slot. | Designer's choice: one prop instead of a separate `showCounter`. |
 | 2026-12-07 | Field `info` (tooltip on the label) is not built yet; Figma `hasTooltip` maps to nothing until Tooltip and InfoTip exist. Label → marker gap follows Figma: top `space/2xs`, side `space/xs`. | Designer's choice: no temporary tooltip. |
