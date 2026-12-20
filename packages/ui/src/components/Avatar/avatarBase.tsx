@@ -10,17 +10,17 @@ export type AvatarBackground = 'default' | 'canvas';
 
 /** Figma: size spacing/control/*, text body/{xs,xs,sm,md,lg}/medium. */
 const SIZE: Record<AvatarSize, string> = {
-  xs: 'size-control-xs text-body-xs',
-  sm: 'size-control-sm text-body-xs',
-  md: 'size-control-md text-body-sm',
-  lg: 'size-control-lg text-body-md',
-  xl: 'size-control-xl text-body-lg',
+  xs: 'size-control-height-xs text-body-xs',
+  sm: 'size-control-height-sm text-body-xs',
+  md: 'size-control-height-md text-body-sm',
+  lg: 'size-control-height-lg text-body-md',
+  xl: 'size-control-height-xl text-body-lg',
 };
 
 /** Figma: a drop shadow with spread space/avatar/ring in color/avatar/ring/*, i.e. an outer ring. */
 const RING: Record<AvatarBackground, string> = {
-  default: 'ring-(length:--space-avatar-ring) ring-avatar-ring-default',
-  canvas: 'ring-(length:--space-avatar-ring) ring-avatar-ring-canvas',
+  default: 'ring-(length:--avatar-ring) ring-avatar-ring-default',
+  canvas: 'ring-(length:--avatar-ring) ring-avatar-ring-canvas',
 };
 
 /** Set by AvatarGroup: every avatar inside takes the group size and gets the ring. */

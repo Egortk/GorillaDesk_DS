@@ -119,7 +119,7 @@ export function CheckboxIndicator({ value, mode, context = 'checkbox' }: { value
     <span
       aria-hidden
       className={cx(
-        'relative flex size-control-2xs shrink-0 items-center justify-center rounded-md inset-ring-(length:--border-width-md)',
+        'relative flex size-control-height-2xs shrink-0 items-center justify-center rounded-md inset-ring-(length:--border-width-md)',
         list ? LIST[listMode][value] : cx('before:absolute before:-inset-(--space-xs)', BOX[mode][value], SHADOW[mode]),
       )}
     >

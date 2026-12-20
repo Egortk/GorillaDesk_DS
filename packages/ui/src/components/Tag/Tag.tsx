@@ -30,12 +30,12 @@ export interface TagProps {
   className?: string;
 }
 
-const HEIGHT: Record<TagSize, string> = { xs: 'h-control-xs', sm: 'h-control-sm' };
+const HEIGHT: Record<TagSize, string> = { xs: 'h-control-height-xs', sm: 'h-control-height-sm' };
 const LABEL: Record<TagSize, string> = {
   xs: 'px-(--space-sm) font-ui text-body-xs font-medium',
   sm: 'px-(--space-md) font-ui text-body-sm font-normal',
 };
-const DISMISS_SLOT: Record<TagSize, string> = { xs: 'w-control-xs', sm: 'w-control-sm' };
+const DISMISS_SLOT: Record<TagSize, string> = { xs: 'w-control-height-xs', sm: 'w-control-height-sm' };
 
 /** Label that can be added, selected or removed. */
 export function Tag({

@@ -7,6 +7,7 @@ export interface InputGroupProps {
   /** Names the group for screen readers, e.g. "Name". */
   'aria-label'?: string;
   'aria-labelledby'?: string;
+  'aria-describedby'?: string;
   className?: string;
 }
 

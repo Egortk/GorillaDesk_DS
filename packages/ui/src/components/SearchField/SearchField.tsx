@@ -2,12 +2,13 @@ import { Group, Input as RACInput, SearchField as RACSearchField, type SearchFie
 import { cx } from '../../lib/cx';
 import { FIELD_FOCUS_RING, FIELD_FRAME, FIELD_ICON, FIELD_INPUT, FIELD_ROOT, FIELD_TEXT, fieldShape, type FieldMode } from '../../lib/input';
 import { ICON_SLOT } from '../../lib/styles';
+import { FieldBoundary, useFieldProps } from '../../lib/field';
 import { DismissButton } from '../DismissButton/DismissButton';
 
 // embedded: the Popover surface shows through, one bottom border edge to edge, padding lines the icon up with the
 // row icons below. Focus stays in the field while arrows move through the list, so there is no ring and no hover look.
 const EMBEDDED_ROOT =
-  'group flex h-control-md w-full items-stretch border-b-(length:--border-width-md) border-content-neutral-border-muted';
+  'group flex h-control-height-md w-full items-stretch border-b-(length:--border-width-md) border-content-neutral-border-muted';
 const EMBEDDED_ICON: Record<'normal' | 'disabled', string> = {
   normal: 'text-input-icon-default group-data-focus-within:text-input-icon-focus',
   disabled: 'text-input-icon-disabled',
@@ -39,10 +40,13 @@ function SearchIcon() {
  * Field that searches or filters as the user types. The clear button shows while there is a value;
  * it and Escape empty the field and keep focus. No invalid or readonly state: a query is never wrong.
  */
-export function SearchField({ variant = 'box', placeholder, className, ...props }: SearchFieldProps) {
+export function SearchField(searchFieldProps: SearchFieldProps) {
+  // No invalid or read-only state: only disabled and required come from Field.
+  const { variant = 'box', placeholder, className, ...props } = useFieldProps(searchFieldProps, ['isDisabled', 'isRequired']);
   const mode: FieldMode = props.isDisabled ? 'disabled' : 'normal';
   const embedded = variant === 'embedded';
   return (
+    <FieldBoundary>
     <RACSearchField {...props} className={cx('flex w-full', className)}>
       {({ isEmpty }) => (
         <Group
@@ -50,7 +54,7 @@ export function SearchField({ variant = 'box', placeholder, className, ...props 
           isDisabled={props.isDisabled}
           className={embedded ? EMBEDDED_ROOT : cx(FIELD_ROOT, FIELD_FRAME[mode], FIELD_FOCUS_RING[mode], fieldShape(variant, mode))}
         >
-          <span className={cx('flex min-w-0 flex-1 items-center', embedded ? 'px-(--space-search-field-embedded-padding-x)' : 'px-(--space-input-padding-x)')}>
+          <span className={cx('flex min-w-0 flex-1 items-center', embedded ? 'px-(--search-field-embedded-padding-x)' : 'px-(--input-padding-x)')}>
             <span aria-hidden className={cx(ICON_SLOT, embedded ? EMBEDDED_ICON[mode as 'normal' | 'disabled'] : FIELD_ICON[mode])}>
               <SearchIcon />
             </span>
@@ -61,5 +65,6 @@ export function SearchField({ variant = 'box', placeholder, className, ...props 
         </Group>
       )}
     </RACSearchField>
+    </FieldBoundary>
   );
 }

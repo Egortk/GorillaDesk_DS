@@ -21,8 +21,8 @@ export interface ButtonProps extends Omit<RACButtonProps, 'children' | 'classNam
 }
 
 const SIZE: Record<ButtonSize, { root: string; label: string }> = {
-  md: { root: 'h-control-md px-(--space-button-padding-x-md)', label: 'px-(--space-button-label-inset-md) font-ui text-label-md' },
-  sm: { root: 'h-control-sm px-(--space-button-padding-x-sm)', label: 'px-(--space-button-label-inset-sm) font-ui text-label-sm' },
+  md: { root: 'h-control-height-md px-(--button-padding-x-md)', label: 'px-(--button-label-inset-md) font-ui text-label-md' },
+  sm: { root: 'h-control-height-sm px-(--button-padding-x-sm)', label: 'px-(--button-label-inset-sm) font-ui text-label-sm' },
 };
 
 /** Triggers an action on the current screen or flow. */

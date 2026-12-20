@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx';
+import { FieldBoundary, useFieldProps } from '../../lib/field';
 import { Input } from '../Input/Input';
 import { GROUP_ITEM_LAYERS, GROUP_ROW } from '../InputGroup/InputGroup';
 
@@ -24,8 +25,10 @@ export interface AddressInputProps {
   invalidFields?: AddressField[];
   isDisabled?: boolean;
   isReadOnly?: boolean;
-  /** Names the block for screen readers. Default "Address". */
+  /** Names the block for screen readers. Default "Address" (a Field label replaces it). */
   'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
   className?: string;
 }
 
@@ -42,7 +45,8 @@ const ROW = cx('flex', GROUP_ROW, GROUP_ITEM_LAYERS);
  * Postal address in one block: Street 1, Street 2, then City, State and Zip on one row.
  * Built from Input variant="inline" joined like InputGroup; only the outer corners are rounded.
  */
-export function AddressInput({
+export function AddressInput(addressProps: AddressInputProps) {
+  const {
   value,
   defaultValue,
   onChange,
@@ -51,7 +55,9 @@ export function AddressInput({
   isReadOnly,
   className,
   'aria-label': ariaLabel = 'Address',
-}: AddressInputProps) {
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
+  } = useFieldProps(addressProps, ['isDisabled', 'isReadOnly']);
   const [inner, setInner] = useState<Address>(() => ({ ...EMPTY, ...defaultValue }));
   const address: Address = value ? { ...EMPTY, ...value } : inner;
 
@@ -75,9 +81,12 @@ export function AddressInput({
   );
 
   return (
+    <FieldBoundary>
     <div
       role="group"
-      aria-label={ariaLabel}
+      aria-label={ariaLabelledby ? undefined : ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       className={cx(
         'isolate flex w-full flex-col rounded-md shadow-interactive-default',
         '[&>*+*]:mt-(--space-overlap-md)',
@@ -95,5 +104,6 @@ export function AddressInput({
         </div>
       </div>
     </div>
+    </FieldBoundary>
   );
 }

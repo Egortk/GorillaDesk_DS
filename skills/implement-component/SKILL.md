@@ -22,7 +22,7 @@ Inputs: component name. Sources: Figma **Components** `ZGgeVYWW1borOyeuljsfS4`, 
 - React Aria Components for behaviour; Tailwind v4 classes from `@gorilladesk/tokens/tailwind.css`.
 - Props exactly as in the manifest. `has*` booleans are not props: the slot renders when its prop is passed.
 - Interaction states from React Aria data attributes: `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-invalid`, `data-selected`. Focus ring: `shadow-interactive-focus` (invalid fields: `shadow-interactive-focus-invalid`).
-- No hex, no primitives, no raw px or rem where a token exists. `space/*` via `p-(--space-md)`, sizes via `h-control-md`, `size-icon-md`.
+- No hex, no primitives, no raw px or rem where a token exists. `space/*` via `p-(--space-md)`, sizes via `h-control-height-md`, `size-icon-md`.
 - Variants with a typed map (e.g. `tailwind-variants` or a plain object) keyed by the Figma variant values.
 - Path: `packages/ui/src/components/<Name>/<Name>.tsx`, exported from the package index (internal `_` parts are not exported).
 

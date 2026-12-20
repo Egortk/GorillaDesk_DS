@@ -38,7 +38,7 @@ const CHECK =
 function Selection({ rp }: { rp: ListBoxItemRenderProps }) {
   if (rp.selectionMode === 'none') return null;
   return (
-    <span aria-hidden className="flex size-control-sm shrink-0 items-center justify-center">
+    <span aria-hidden className="flex size-control-height-sm shrink-0 items-center justify-center">
       {rp.selectionMode === 'multiple' ? (
         <CheckboxIndicator context="list" value={rp.isSelected ? 'checked' : 'unchecked'} mode={rp.isDisabled ? 'disabled' : 'normal'} />
       ) : (
@@ -61,7 +61,7 @@ export function ListBoxItem<T extends object>({ children, description, leading, 
       textValue={textValue ?? (isText ? String(children) : undefined)}
       className={(rp) =>
         cx(
-          'group flex cursor-default items-center gap-(--space-list-item-gap) rounded-list-item px-(--space-list-item-padding-x) py-(--space-list-item-padding-y) outline-none',
+          'group flex cursor-default items-center gap-(--list-item-gap) rounded-(--list-item-radius) px-(--list-item-padding-x) py-(--list-item-padding-y) outline-none',
           rp.isDisabled ? rp.isSelected && 'bg-list-item-bg-selected-disabled' : rp.isSelected ? BG_SELECTED : BG_UNSELECTED,
           className,
         )
@@ -102,7 +102,7 @@ export function ListBoxItem<T extends object>({ children, description, leading, 
             <span className="flex min-w-0 flex-1 items-center">{children}</span>
           )}
           {trailing != null && <span className="flex shrink-0 items-center">{trailing}</span>}
-          {badge != null && <span className="flex h-control-sm shrink-0 items-center pe-(--space-xs)">{badge}</span>}
+          {badge != null && <span className="flex h-control-height-sm shrink-0 items-center pe-(--space-xs)">{badge}</span>}
         </>
       )}
     </RACListBoxItem>

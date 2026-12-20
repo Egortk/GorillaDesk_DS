@@ -24,7 +24,7 @@ export interface UserChipProps {
   className?: string;
 }
 
-const ROOT: Record<UserChipSize, string> = { xs: 'h-control-xs', sm: 'h-control-sm' };
+const ROOT: Record<UserChipSize, string> = { xs: 'h-control-height-xs', sm: 'h-control-height-sm' };
 const LABEL: Record<UserChipSize, string> = {
   xs: 'font-ui text-body-xs font-normal',
   sm: 'font-ui text-body-sm font-normal',
@@ -37,7 +37,7 @@ export function UserChip({ kind = 'pill', size = 'sm', children, avatarSrc, loze
   return (
     <span
       className={cx(
-        'inline-flex max-w-full min-w-control-2xs items-center rounded-full align-middle whitespace-nowrap',
+        'inline-flex max-w-full min-w-control-height-2xs items-center rounded-full align-middle whitespace-nowrap',
         ROOT[size],
         kind === 'pill' && 'bg-interactive-neutral-transparent-bg-default',
         className,

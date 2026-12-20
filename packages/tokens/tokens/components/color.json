@@ -587,7 +587,7 @@
               "collection": "components/color"
             }
           },
-          "$value": "{color.content.neutral.text.default}"
+          "$value": "{color.content.neutral.text.muted}"
         },
         "disabled": {
           "$type": "color",
@@ -606,6 +606,15 @@
             }
           },
           "$value": "{color.content.danger.text.strong}"
+        },
+        "limit": {
+          "$type": "color",
+          "$extensions": {
+            "com.figma": {
+              "collection": "components/color"
+            }
+          },
+          "$value": "{color.interactive.warning.solid.bg.default}"
         }
       }
     },

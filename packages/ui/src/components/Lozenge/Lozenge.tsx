@@ -14,8 +14,8 @@ export interface LozengeProps {
 }
 
 const SIZE: Record<LozengeSize, string> = {
-  xs: 'h-control-xs px-(--space-md) font-ui text-body-xs font-medium',
-  sm: 'h-control-sm px-(--space-lg) font-ui text-body-sm font-normal',
+  xs: 'h-control-height-xs px-(--space-md) font-ui text-body-xs font-medium',
+  sm: 'h-control-height-sm px-(--space-lg) font-ui text-body-sm font-normal',
 };
 
 /** Compact read-only label for object status. */

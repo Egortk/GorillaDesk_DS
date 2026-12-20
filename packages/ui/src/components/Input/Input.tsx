@@ -3,6 +3,7 @@ import { Group, Input as RACInput, TextField, type TextFieldProps } from 'react-
 import { cx } from '../../lib/cx';
 import { FIELD_FOCUS_RING, FIELD_FRAME, FIELD_ICON, FIELD_INPUT, FIELD_ROOT, FIELD_TEXT, fieldShape, type FieldMode } from '../../lib/input';
 import { ICON_SLOT } from '../../lib/styles';
+import { FieldBoundary, useFieldProps } from '../../lib/field';
 
 export type InputVariant = 'box' | 'inline';
 
@@ -47,11 +48,13 @@ function Addon({ position, variant, invalid, children }: { position: 'start' | '
 }
 
 /** Single-line field for entering or editing a value. */
-export function Input({ variant = 'box', placeholder, icon, startAddon, endAddon, className, ...props }: InputProps) {
+export function Input(inputProps: InputProps) {
+  const { variant = 'box', placeholder, icon, startAddon, endAddon, className, ...props } = useFieldProps(inputProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired', 'maxLength']);
   const { isDisabled, isReadOnly, isInvalid } = props;
   const mode: FieldMode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
   const invalid = Boolean(isInvalid);
   return (
+    <FieldBoundary>
     <TextField {...props} className={cx('flex w-full', className)}>
       <Group
         data-field-frame
@@ -60,7 +63,7 @@ export function Input({ variant = 'box', placeholder, icon, startAddon, endAddon
         className={cx(FIELD_ROOT, FIELD_FRAME[mode], FIELD_FOCUS_RING[mode], fieldShape(variant, mode))}
       >
         {startAddon && <Addon position="start" variant={variant} invalid={invalid}>{startAddon}</Addon>}
-        <span className="flex min-w-0 flex-1 items-center px-(--space-input-padding-x)">
+        <span className="flex min-w-0 flex-1 items-center px-(--input-padding-x)">
           {icon && <span aria-hidden className={cx(ICON_SLOT, FIELD_ICON[mode])}>{icon}</span>}
           <RACInput
             placeholder={placeholder}
@@ -70,5 +73,6 @@ export function Input({ variant = 'box', placeholder, icon, startAddon, endAddon
         {endAddon && <Addon position="end" variant={variant} invalid={invalid}>{endAddon}</Addon>}
       </Group>
     </TextField>
+    </FieldBoundary>
   );
 }

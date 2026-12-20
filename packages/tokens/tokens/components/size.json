@@ -1,67 +1,7 @@
 {
-  "space": {
-    "button": {
-      "label-inset": {
-        "sm": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.xs}"
-        },
-        "md": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.sm}"
-        },
-        "lg": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.md}"
-        }
-      },
-      "padding-x": {
-        "sm": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.none}"
-        },
-        "md": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.xs}"
-        },
-        "lg": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.md}"
-        }
-      }
-    },
-    "input": {
-      "padding-x": {
+  "button": {
+    "label-inset": {
+      "sm": {
         "$type": "dimension",
         "$extensions": {
           "com.figma": {
@@ -70,7 +10,36 @@
         },
         "$value": "{space.xs}"
       },
-      "gap": {
+      "md": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.sm}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.md}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.none}"
+      },
+      "md": {
         "$type": "dimension",
         "$extensions": {
           "com.figma": {
@@ -79,125 +48,138 @@
         },
         "$value": "{space.xs}"
       },
-      "label-inset": {
+      "lg": {
         "$type": "dimension",
         "$extensions": {
           "com.figma": {
             "collection": "components/size"
           }
         },
-        "$value": "{space.xs}"
-      }
-    },
-    "avatar": {
-      "ring": {
-        "$type": "dimension",
-        "$extensions": {
-          "com.figma": {
-            "collection": "components/size"
-          }
-        },
-        "$value": "{border-width.md}"
-      }
-    },
-    "avatar-group": {
-      "overlap": {
-        "xl": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.overlap.stack.xl}"
-        },
-        "lg": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.overlap.stack.lg}"
-        },
-        "md": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.overlap.stack.md}"
-        },
-        "sm": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.overlap.stack.sm}"
-        },
-        "xs": {
-          "$type": "dimension",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.overlap.stack.xs}"
-        }
-      }
-    },
-    "list-item": {
-      "gap": {
-        "$type": "dimension",
-        "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
-        "$extensions": {
-          "com.figma": {
-            "collection": "components/size"
-          }
-        },
-        "$value": "{space.xs}"
-      },
-      "padding-x": {
-        "$type": "dimension",
-        "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
-        "$extensions": {
-          "com.figma": {
-            "collection": "components/size"
-          }
-        },
-        "$value": "{space.xs}"
-      },
-      "padding-y": {
-        "$type": "dimension",
-        "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
-        "$extensions": {
-          "com.figma": {
-            "collection": "components/size"
-          }
-        },
-        "$value": "{space.xs}"
-      }
-    },
-    "search-field": {
-      "embedded": {
-        "padding-x": {
-          "$type": "dimension",
-          "$description": "SearchField variant=embedded (search at the top of a Popover menu). Equals the List padding plus the row padding, so the search icon lines up with the row icons.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "components/size"
-            }
-          },
-          "$value": "{space.md}"
-        }
+        "$value": "{space.md}"
       }
     }
   },
-  "radius": {
-    "list-item": {
+  "input": {
+    "padding-x": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{space.xs}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{space.xs}"
+    },
+    "label-inset": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{space.xs}"
+    }
+  },
+  "avatar": {
+    "ring": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{border-width.md}"
+    }
+  },
+  "avatar-group": {
+    "overlap": {
+      "xl": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.overlap.stack.xl}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.overlap.stack.lg}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.overlap.stack.md}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.overlap.stack.sm}"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.overlap.stack.xs}"
+      }
+    }
+  },
+  "list-item": {
+    "gap": {
+      "$type": "dimension",
+      "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{space.xs}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{space.xs}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{space.xs}"
+    },
+    "radius": {
       "$type": "dimension",
       "$description": "Shared by list rows: ListBoxItem (Select options) and MenuItem (action menus).",
       "$extensions": {
@@ -206,6 +188,69 @@
         }
       },
       "$value": "{radius.md}"
+    }
+  },
+  "search-field": {
+    "embedded": {
+      "padding-x": {
+        "$type": "dimension",
+        "$description": "SearchField variant=embedded (search at the top of a Popover menu). Equals the List padding plus the row padding, so the search icon lines up with the row icons.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{space.md}"
+      }
+    }
+  },
+  "field": {
+    "label-width": {
+      "xs": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.xs}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.lg}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.xl}"
+      }
     }
   }
 }
