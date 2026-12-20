@@ -59,7 +59,7 @@ const DOT: Record<Mode, Record<Value, string>> = {
 };
 
 /**
- * Internal (Figma `_radio-indicator`): the 16 px circle with a border-width/lg ring and the 8 px dot. Visual only.
+ * Internal (Figma `_radio-indicator`): the 16 px circle with a border-width/lg ring and the 8 px dot (`_radio-dot`). Visual only.
  * The click area is extended to 24 px with a pseudo-element, without changing layout.
  */
 function RadioIndicator({ value, mode }: { value: Value; mode: Mode }) {
@@ -67,15 +67,15 @@ function RadioIndicator({ value, mode }: { value: Value; mode: Mode }) {
     <span
       aria-hidden
       className={cx(
-        'relative flex size-control-height-2xs shrink-0 items-center justify-center rounded-full inset-ring-(length:--border-width-lg)',
+        'relative flex size-control-height-2xs shrink-0 items-center justify-center rounded-full p-(--space-xs) inset-ring-(length:--border-width-lg)',
         'before:absolute before:-inset-(--space-xs)',
         CIRCLE[mode][value],
         SHADOW[mode],
       )}
     >
-      <svg viewBox="0 0 16 16" fill="currentColor" className={cx('size-icon-xs', DOT[mode][value])}>
-        <circle cx="8" cy="8" r="4" />
-      </svg>
+      {/* The dot is a CSS circle in the same box as the ring, so both snap to the same pixels (an SVG drawn at a
+          fractional position does not, and the dot looked off-centre on 1x screens). 16 px − 2 × space/xs = 8 px. */}
+      <span className={cx('size-full rounded-full bg-current', DOT[mode][value])} />
     </span>
   );
 }
