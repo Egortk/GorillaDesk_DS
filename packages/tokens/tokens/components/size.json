@@ -252,5 +252,27 @@
         "$value": "{spacing.control.width.xl}"
       }
     }
+  },
+  "switch": {
+    "track-width": {
+      "md": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.2xs}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$extensions": {
+          "com.figma": {
+            "collection": "components/size"
+          }
+        },
+        "$value": "{spacing.control.width.3xs}"
+      }
+    }
   }
 }

@@ -539,6 +539,10 @@ S;spacing/control/width/lg;F;@dimension/180;
 S;spacing/control/width/xl;F;@dimension/200;
 CC;color/field/helper/limit;C;@color/interactive/warning/solid/bg/default;
 S;spacing/control/height/3xs;F;@dimension/12;
+S;spacing/control/width/2xs;F;@dimension/32;
+S;spacing/control/width/3xs;F;@dimension/24;
+CS;switch/track-width/md;F;@spacing/control/width/2xs;
+CS;switch/track-width/sm;F;@spacing/control/width/3xs;
 E;shadow/container;d,0,0,1,0,@color/environment/shadow/8,|d,0,0,2,0,@color/environment/shadow/4,|d,0,0,3,0,@color/environment/shadow/6,
 E;shadow/elevation;d,0,10,49,0,@color/environment/shadow/7,|d,0,8,24,0,@color/environment/shadow/3,|d,0,3,8,0,@color/environment/shadow/8,|d,0,2,2,0,@color/environment/shadow/4,|d,0,0,1,0,@color/environment/shadow/17,
 E;shadow/interactive-default;d,0,0,1,0,@color/environment/shadow/8,|d,0,1,2,0,@color/environment/shadow/4,|d,0,1,3,0,@color/environment/shadow/6,

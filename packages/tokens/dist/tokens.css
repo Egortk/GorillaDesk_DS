@@ -743,6 +743,8 @@
   --spacing-control-width-md: 10rem;
   --spacing-control-width-lg: 11.25rem;
   --spacing-control-width-xl: 12.5rem;
+  --spacing-control-width-2xs: 2rem;
+  --spacing-control-width-3xs: 1.5rem;
   --spacing-icon-md: 1.5rem;
   --spacing-icon-sm: 1.25rem;
   --spacing-icon-xs: 1rem;
@@ -871,6 +873,8 @@
   --field-label-width-md: var(--spacing-control-width-md);
   --field-label-width-lg: var(--spacing-control-width-lg);
   --field-label-width-xl: var(--spacing-control-width-xl);
+  --switch-track-width-md: var(--spacing-control-width-2xs);
+  --switch-track-width-sm: var(--spacing-control-width-3xs);
   --shadow-container: 0 0 1px 0 var(--color-environment-shadow-8), 0 0 2px 0 var(--color-environment-shadow-4), 0 0 3px 0 var(--color-environment-shadow-6);
   --shadow-elevation: 0 10px 49px 0 var(--color-environment-shadow-7), 0 8px 24px 0 var(--color-environment-shadow-3), 0 3px 8px 0 var(--color-environment-shadow-8), 0 2px 2px 0 var(--color-environment-shadow-4), 0 0 1px 0 var(--color-environment-shadow-17);
   --shadow-interactive-default: 0 0 1px 0 var(--color-environment-shadow-8), 0 1px 2px 0 var(--color-environment-shadow-4), 0 1px 3px 0 var(--color-environment-shadow-6);

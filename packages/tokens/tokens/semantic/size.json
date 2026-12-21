@@ -120,6 +120,24 @@
             }
           },
           "$value": "{dimension.200}"
+        },
+        "2xs": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.32}"
+        },
+        "3xs": {
+          "$type": "dimension",
+          "$extensions": {
+            "com.figma": {
+              "collection": "semantic/size"
+            }
+          },
+          "$value": "{dimension.24}"
         }
       }
     },

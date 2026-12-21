@@ -52,7 +52,7 @@ for (const theme of ['light', 'dark']) {
   const EMPH = ['solid', 'subtle', 'transparent'], PROP = ['bg', 'border', 'text', 'icon'], STATE = ['default', 'hover', 'active', 'selected', 'disabled'];
   const LEVEL = ['strong', 'default', 'muted', 'faint'];
   // Components with their own tokens. Add the component here when it gets its first token.
-  const COMPONENTS = ['button', 'input', 'field', 'link', 'avatar', 'avatar-group', 'list-item', 'search-field'];
+  const COMPONENTS = ['button', 'input', 'field', 'link', 'avatar', 'avatar-group', 'list-item', 'search-field', 'switch'];
   const grammar = [
     new RegExp(`^color/interactive/(${INTENTS.join('|')})/(${EMPH.join('|')})/(${PROP.join('|')})/(${STATE.join('|')})$`),
     new RegExp(`^color/content/(${[...INTENTS.filter((i) => i !== 'neutral'), 'neutral', 'inverse'].join('|')})/(${PROP.join('|')})/(${LEVEL.join('|')})$`),
