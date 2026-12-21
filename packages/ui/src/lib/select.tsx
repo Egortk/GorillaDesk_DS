@@ -1,6 +1,6 @@
 import { cx } from './cx';
 
-// Look of a select trigger, shared by Select and the hours / minutes cells of TimeInput. Not exported from the package.
+// Look of a select trigger, shared by Select and the hours / minutes cells of TimeInput and DurationInput. Not exported from the package.
 
 export type SelectMode = 'normal' | 'invalid' | 'readonly' | 'disabled';
 

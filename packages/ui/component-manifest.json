@@ -2023,6 +2023,54 @@
       },
       "note": "Figma name 'Time' → code TimeInput. Two _timeSelect and SegmentedControl (AM / PM) with InputGroup's joining rules; keeps its own width. AM / PM is disabled in readOnly. Label, helper and error are the field label props (in Figma: Field with Time in the slot)."
     },
+    "DurationInput": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "TimeDuration",
+        "key": "a20a9962567d6123ea6b63a072d80b31eb125dc9",
+        "nodeId": "489:9875",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "DurationInput",
+        "source": "packages/ui/src/components/DurationInput/DurationInput.tsx"
+      },
+      "props": {
+        "state": {
+          "map": {
+            "default": null,
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            },
+            "readOnly": {
+              "prop": "isReadOnly",
+              "value": true
+            },
+            "invalid": {
+              "prop": "isInvalid",
+              "value": true
+            }
+          }
+        }
+      },
+      "extraProps": {
+        "value": {
+          "note": "Number of minutes, 90 = 01 h 30 m (or defaultValue); null = empty, shown as 00 00."
+        },
+        "onChange": {
+          "note": "Minutes. The first choice in either menu sets the value; the other part counts as 00."
+        },
+        "minuteStep": {
+          "note": "Default 5, as in _menuMinutes."
+        },
+        "isRequired": {}
+      },
+      "note": "Figma name 'TimeDuration' → code DurationInput. Two _timeSelect with InputGroup's joining rules; keeps its own width. Label, helper and error are the field label props (in Figma: Field with TimeDuration in the slot)."
+    },
     "_timeSelect": {
       "status": "draft",
       "layer": "internal",
@@ -2034,7 +2082,7 @@
       },
       "code": {
         "name": "TimeSelect",
-        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx",
+        "source": "packages/ui/src/components/TimeInput/TimeSelect.tsx",
         "exported": false
       },
       "props": {
@@ -2074,7 +2122,7 @@
           }
         }
       },
-      "note": "Select styles from src/lib/select.tsx. Code follows Select where Figma differs: arrow colours in focus and invalid, addon colour in disabled."
+      "note": "Shared by TimeInput and DurationInput. Select styles from src/lib/select.tsx. Code follows Select where Figma differs: arrow colours in focus and invalid, addon colour in disabled."
     },
     "_menuHours": {
       "status": "draft",
@@ -2087,11 +2135,28 @@
       },
       "code": {
         "name": "TimeSelect",
-        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx",
+        "source": "packages/ui/src/components/TimeInput/TimeSelect.tsx",
         "exported": false
       },
       "props": {},
       "note": "Popover + ListBox, 01–12. The chosen row has the selected background only, no check."
+    },
+    "_durationMenuHours": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "6550ca3f2b5698e385486cda55f4685099aeb324",
+        "nodeId": "489:10835",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "TimeSelect",
+        "source": "packages/ui/src/components/TimeInput/TimeSelect.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Popover + ListBox, 00–23; a longer value from outside is added as a row."
     },
     "_menuMinutes": {
       "status": "draft",
@@ -2104,11 +2169,11 @@
       },
       "code": {
         "name": "TimeSelect",
-        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx",
+        "source": "packages/ui/src/components/TimeInput/TimeSelect.tsx",
         "exported": false
       },
       "props": {},
-      "note": "Popover + ListBox, 00–55; the step is minuteStep."
+      "note": "Popover + ListBox, 00–55; the step is minuteStep. Shared by TimeInput and DurationInput."
     },
     "Field": {
       "status": "draft",
@@ -2137,6 +2202,7 @@
             "AddressInput",
             "PhoneInput",
             "TimeInput",
+            "DurationInput",
             "CheckboxGroup",
             "RadioGroup"
           ]
@@ -2221,6 +2287,7 @@
             "AddressInput",
             "PhoneInput",
             "TimeInput",
+            "DurationInput",
             "CheckboxGroup",
             "RadioGroup"
           ]

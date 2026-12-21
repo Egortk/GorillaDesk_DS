@@ -5,6 +5,10 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-21 | ListBox scrolls itself (`overflow-y-auto`), not the Popover around it. | React Aria scrolls the selected or focused option into view inside the list only; long menus opened at the top with the chosen row out of sight. |
+| 2026-12-21 | Figma TimeDuration is `DurationInput` in code; the value is a number of minutes (`90`), `null` while empty. Unlike TimeInput, either menu sets the value at once: 00 is a real hour here. | A number is easy to add, compare and store. "30 minutes" must not need a choice of hours. |
+| 2026-12-21 | DurationInput offers hours 00–23. A longer value from outside is shown and added to the menu instead of being cut. | Designer's choice of range; stored data must not change just because it is shown. |
+| 2026-12-21 | The hours / minutes cell and the joined group moved to `TimeInput/TimeSelect.tsx`, shared by TimeInput and DurationInput; not exported. | One look and behaviour for both. |
 | 2026-12-21 | TimeInput takes and returns one 24-hour string (`"14:30"`) although it shows 12 hours. Empty is `null` and looks like 00 00 AM in the normal value colour; it stays `null` until an hour is picked, then the minutes are 00 and AM applies. | One value is easy to store and compare. The empty look is the designer's choice; screen readers hear "not selected" for the hour. |
 | 2026-12-21 | Hours and minutes are menus (Select), not typed segments (React Aria TimeField). Rows mark the chosen number by background only. 12-hour only for now. | Designer's choice. A check does not fit the 69 px menu; typing digits still jumps to a row. |
 | 2026-12-21 | Trigger styles of Select moved to `src/lib/select.tsx`, shared with TimeInput; not exported. Where Figma `_timeSelect` keeps the default arrow or placeholder addon colour (focus, invalid, disabled), code uses the state colours of Select. | One look for every select. Designer left `_timeSelect` as it is. |
