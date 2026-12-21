@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "2026-11-07",
-  "notes": "Keys, node ids and property names come from Figma Components. 'prop: null' = not passed to code (CSS state, default, or Figma-only axis). 'enabledBy' = the Figma boolean that shows the slot; in code the slot shows when its prop is passed. 'status' tracks the code: draft until the component passes the definition of done in docs/components.md. 'code.fixedProps' = props the code always passes for this Figma component (several Figma components can map to one code component).",
+  "notes": "Keys, node ids and property names come from Figma Components. 'prop: null' = not passed to code (CSS state, default, or Figma-only axis). 'enabledBy' = the Figma boolean that shows the slot; in code the slot shows when its prop is passed. 'status' tracks the code: draft until the component passes the definition of done in docs/components.md. 'code.fixedProps' = props the code always passes for this Figma component (several Figma components can map to one code component). 'code.slotControl' = when the named slot holds exactly one of these fields, the wrapper has no component of its own in code: its props go on that field (`<Input label=\"…\" />`).",
   "components": {
     "Button": {
       "status": "draft",
@@ -853,7 +853,7 @@
             "Checkbox"
           ],
           "minItems": 2,
-          "note": "Stacked with space/md. No visible label: aria-label or aria-labelledby is required. errorMessage (code only) shows one error under the group while isInvalid; isDisabled / isReadOnly / isInvalid apply to every item."
+          "note": "Stacked with space/md. Named by the code prop `label` (Figma Field around the group) or aria-label. errorMessage (code only) shows one error under the group while isInvalid; isDisabled / isReadOnly / isInvalid apply to every item."
         }
       }
     },
@@ -1005,7 +1005,7 @@
             "Radio"
           ],
           "minItems": 2,
-          "note": "Stacked with space/md, vertical. No visible label: aria-label or aria-labelledby is required. errorMessage (code only) shows one error under the group while isInvalid; isDisabled / isReadOnly / isInvalid apply to every item. value / defaultValue / onChange hold the selected Radio's value."
+          "note": "Stacked with space/md, vertical. Named by the code prop `label` (Figma Field around the group) or aria-label. errorMessage (code only) shows one error under the group while isInvalid; isDisabled / isReadOnly / isInvalid apply to every item. value / defaultValue / onChange hold the selected Radio's value."
         }
       }
     },
@@ -1835,13 +1835,27 @@
         "source": "packages/ui/src/components/Field/Field.tsx",
         "fixedProps": {
           "labelPosition": "top"
+        },
+        "slotControl": {
+          "slot": "input",
+          "fields": [
+            "Input",
+            "TextArea",
+            "Select",
+            "SearchField",
+            "NumberField",
+            "AddressInput",
+            "PhoneInput",
+            "CheckboxGroup",
+            "RadioGroup"
+          ]
         }
       },
       "props": {
         "input": {
           "prop": "children",
           "slot": true,
-          "note": "Any content: one field, several fields stacked space/md apart, field + button. State (isDisabled / isReadOnly / isInvalid / isRequired) is set on Field and passed to every field in the slot through FieldContext (src/lib/field.tsx); the label names them (aria-labelledby)."
+          "note": "One field: write that field with the label props, no Field. Several fields (stacked space/md apart), field + button, only a Switch or a button: Field, a named group; its state goes to the fields, Checkbox and Switch inside through FieldContext (src/lib/field.tsx)."
         },
         "hasHelper": {
           "prop": null,
@@ -1851,7 +1865,7 @@
         "label": {
           "prop": "label",
           "on": "_field-label",
-          "note": "Text span linked to the field with aria-labelledby; clicking it focuses the field."
+          "note": "Text span linked with aria-labelledby (one field: names the field; Field with several elements: names the group). Clicking it focuses the first field."
         },
         "hasRequired": {
           "prop": "isRequired",
@@ -1887,7 +1901,7 @@
           "note": "Any element at the end of the label row (menu, segmented control, toggle, badge)."
         }
       },
-      "note": "Figma Field and FieldInline are one code component Field (decisions 2026-12-01). This one = labelPosition=\"top\"."
+      "note": "Figma Field and FieldInline differ in labelPosition only; this one = labelPosition=\"top\". One field in the slot → props on the field itself: <Input label=\"…\" labelPosition=\"top\" />. Several elements → <Field label=\"…\" labelPosition=\"top\">. SearchField has no errorMessage. (decisions 2026-12-21)"
     },
     "FieldInline": {
       "status": "draft",
@@ -1904,13 +1918,27 @@
         "source": "packages/ui/src/components/Field/Field.tsx",
         "fixedProps": {
           "labelPosition": "side"
+        },
+        "slotControl": {
+          "slot": "input",
+          "fields": [
+            "Input",
+            "TextArea",
+            "Select",
+            "SearchField",
+            "NumberField",
+            "AddressInput",
+            "PhoneInput",
+            "CheckboxGroup",
+            "RadioGroup"
+          ]
         }
       },
       "props": {
         "input": {
           "prop": "children",
           "slot": true,
-          "note": "Any content: one field, several fields stacked space/md apart, field + button. State (isDisabled / isReadOnly / isInvalid / isRequired) is set on Field and passed to every field in the slot through FieldContext (src/lib/field.tsx); the label names them (aria-labelledby)."
+          "note": "One field: write that field with the label props, no Field. Several fields (stacked space/md apart), field + button, only a Switch or a button: Field, a named group; its state goes to the fields, Checkbox and Switch inside through FieldContext (src/lib/field.tsx)."
         },
         "hasHelper": {
           "prop": null,
@@ -1920,7 +1948,7 @@
         "label": {
           "prop": "label",
           "on": "_field-label",
-          "note": "Text span linked to the field with aria-labelledby; clicking it focuses the field."
+          "note": "Text span linked with aria-labelledby (one field: names the field; Field with several elements: names the group). Clicking it focuses the first field."
         },
         "hasRequired": {
           "prop": "isRequired",
@@ -1969,7 +1997,7 @@
           "default": "sm"
         }
       },
-      "note": "Figma Field and FieldInline are one code component Field (decisions 2026-12-01). This one = labelPosition=\"side\"."
+      "note": "Figma Field and FieldInline differ in labelPosition only; this one = labelPosition=\"side\". One field in the slot → props on the field itself: <Input label=\"…\" labelPosition=\"side\" />. Several elements → <Field label=\"…\" labelPosition=\"side\">. SearchField has no errorMessage. (decisions 2026-12-21)"
     },
     "_field-label": {
       "status": "draft",
@@ -1982,47 +2010,47 @@
       },
       "code": {
         "name": "FieldLabel",
-        "source": "packages/ui/src/components/Field/Field.tsx",
+        "source": "packages/ui/src/components/Field/FieldShell.tsx",
         "exported": false
       },
       "props": {
         "position": {
           "prop": null,
-          "setBy": "Field",
+          "setBy": "the field with label, or Field",
           "note": "top = Figma Field, side = Figma FieldInline (code labelPosition)."
         },
         "size": {
           "prop": null,
-          "setBy": "Field",
+          "setBy": "the field with label, or Field",
           "note": "Only for position=side; see FieldInline.size. position=top keeps size=md (not used)."
         },
         "label": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         },
         "hasRequired": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         },
         "hasIcon": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         },
         "icon": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         },
         "hasTooltip": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         },
         "hasTrailing": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         },
         "trailing": {
           "prop": null,
-          "setBy": "Field"
+          "setBy": "the field with label, or Field"
         }
       },
       "note": "No states: label and marker always use color/field/label/default and color/field/required/default (decisions 2026-12-01)."
@@ -2055,7 +2083,7 @@
       },
       "code": {
         "name": "FieldHelper",
-        "source": "packages/ui/src/components/Field/Field.tsx",
+        "source": "packages/ui/src/components/Field/FieldShell.tsx",
         "exported": false
       },
       "props": {
@@ -2065,7 +2093,7 @@
         },
         "description": {
           "prop": "description",
-          "setBy": "Field",
+          "setBy": "the field with label, or Field",
           "note": "React Aria Text slot=\"description\"."
         },
         "hasError": {
@@ -2075,7 +2103,7 @@
         },
         "errorMessage": {
           "prop": "errorMessage",
-          "setBy": "Field",
+          "setBy": "the field with label, or Field",
           "note": "React Aria FieldError."
         },
         "hasCounter": {
@@ -2085,7 +2113,7 @@
         },
         "maxCount": {
           "prop": "maxLength",
-          "setBy": "Field",
+          "setBy": "the field with label, or Field",
           "note": "Also passed to the text field as its native maxLength."
         },
         "countValue": {
@@ -2094,7 +2122,7 @@
         },
         "counterLabel": {
           "prop": "counterLabel",
-          "setBy": "Field",
+          "setBy": "the field with label, or Field",
           "note": "Default 'Number of characters'."
         }
       },

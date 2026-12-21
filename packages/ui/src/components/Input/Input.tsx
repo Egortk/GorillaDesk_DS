@@ -4,10 +4,12 @@ import { cx } from '../../lib/cx';
 import { FIELD_FOCUS_RING, FIELD_FRAME, FIELD_ICON, FIELD_INPUT, FIELD_ROOT, FIELD_TEXT, fieldShape, type FieldMode } from '../../lib/input';
 import { ICON_SLOT } from '../../lib/styles';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { CountedFieldProps } from '../Field/labelProps';
 
 export type InputVariant = 'box' | 'inline';
 
-export interface InputProps extends Omit<TextFieldProps, 'children' | 'className' | 'style'> {
+export interface InputProps extends Omit<TextFieldProps, 'children' | 'className' | 'style'>, CountedFieldProps {
   /** box = standalone field; inline = table cell or input-group item (no radius, no resting shadow). */
   variant?: InputVariant;
   placeholder?: string;
@@ -47,8 +49,7 @@ export function Addon({ position, variant, invalid, children }: { position: 'sta
   );
 }
 
-/** Single-line field for entering or editing a value. */
-export function Input(inputProps: InputProps) {
+function InputControl(inputProps: Omit<InputProps, keyof CountedFieldProps>) {
   const { variant = 'box', placeholder, icon, startAddon, endAddon, className, ...props } = useFieldProps(inputProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired', 'maxLength']);
   const { isDisabled, isReadOnly, isInvalid } = props;
   const mode: FieldMode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
@@ -75,4 +76,9 @@ export function Input(inputProps: InputProps) {
     </TextField>
     </FieldBoundary>
   );
+}
+
+/** Single-line field for entering or editing a value. */
+export function Input(props: InputProps) {
+  return <LabelledField props={props} control={InputControl} />;
 }

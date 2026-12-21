@@ -3,6 +3,8 @@ import { cx } from '../../lib/cx';
 import { FIELD_FOCUS_RING, FIELD_FRAME, FIELD_ICON, FIELD_INPUT, FIELD_ROOT, FIELD_TEXT, fieldShape, type FieldMode } from '../../lib/input';
 import { ICON_SLOT } from '../../lib/styles';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { FieldLabelProps } from '../Field/labelProps';
 import { DismissButton } from '../DismissButton/DismissButton';
 
 // embedded: the Popover surface shows through, one bottom border edge to edge, padding lines the icon up with the
@@ -17,7 +19,8 @@ const EMBEDDED_ICON: Record<'normal' | 'disabled', string> = {
 export type SearchFieldVariant = 'box' | 'inline' | 'embedded';
 
 export interface SearchFieldProps
-  extends Omit<RACSearchFieldProps, 'children' | 'className' | 'style' | 'isInvalid' | 'isReadOnly' | 'validate' | 'validationBehavior'> {
+  extends Omit<RACSearchFieldProps, 'children' | 'className' | 'style' | 'isInvalid' | 'isReadOnly' | 'validate' | 'validationBehavior'>,
+    FieldLabelProps {
   /**
    * box = standalone field; inline = table cell or filter bar (no radius, no resting shadow);
    * embedded = first item in a Popover above the list (no fill, bottom border only, no focus ring).
@@ -36,11 +39,7 @@ function SearchIcon() {
   );
 }
 
-/**
- * Field that searches or filters as the user types. The clear button shows while there is a value;
- * it and Escape empty the field and keep focus. No invalid or readonly state: a query is never wrong.
- */
-export function SearchField(searchFieldProps: SearchFieldProps) {
+function SearchFieldControl(searchFieldProps: Omit<SearchFieldProps, keyof FieldLabelProps>) {
   // No invalid or read-only state: only disabled and required come from Field.
   const { variant = 'box', placeholder, className, ...props } = useFieldProps(searchFieldProps, ['isDisabled', 'isRequired']);
   const mode: FieldMode = props.isDisabled ? 'disabled' : 'normal';
@@ -67,4 +66,12 @@ export function SearchField(searchFieldProps: SearchFieldProps) {
     </RACSearchField>
     </FieldBoundary>
   );
+}
+
+/**
+ * Field that searches or filters as the user types. The clear button shows while there is a value;
+ * it and Escape empty the field and keep focus. No invalid or readonly state: a query is never wrong.
+ */
+export function SearchField(props: SearchFieldProps) {
+  return <LabelledField props={props} control={SearchFieldControl} />;
 }

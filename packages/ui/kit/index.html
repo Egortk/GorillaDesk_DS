@@ -27,7 +27,7 @@
     import { createElement, useState } from 'react';
     import { createRoot } from 'react-dom/client';
     import htm from 'htm';
-    import { Button, Checkbox, Field, Input, ListBoxItem, Lozenge, NumberField, Select } from '@gorilladesk/ui';
+    import { Button, Checkbox, Input, ListBoxItem, Lozenge, NumberField, Select } from '@gorilladesk/ui';
     const html = htm.bind(createElement);
 
     const SERVICES = ['General pest control', 'Termite inspection', 'Lawn care', 'Mosquito treatment'];
@@ -59,17 +59,11 @@
               <h2 class="font-ui text-heading-sm">New job</h2>
               ${saved && html`<${Lozenge} intent="success">Saved<//>`}
             </div>
-            <${Field} label="Customer" isRequired>
-              <${Input} value=${name} onChange=${setName} placeholder="Jane Cooper" />
+            <${Input} label="Customer" isRequired value=${name} onChange=${setName} placeholder="Jane Cooper" />
+            <${Select} label="Service" placeholder="Choose a service" selectedKey=${service} onSelectionChange=${setService}>
+              ${SERVICES.map((s) => html`<${ListBoxItem} key=${s} id=${s}>${s}<//>`)}
             <//>
-            <${Field} label="Service">
-              <${Select} aria-label="Service" placeholder="Choose a service" selectedKey=${service} onSelectionChange=${setService}>
-                ${SERVICES.map((s) => html`<${ListBoxItem} key=${s} id=${s}>${s}<//>`)}
-              <//>
-            <//>
-            <${Field} label="Visits per year">
-              <${NumberField} minValue=${1} maxValue=${52} value=${visits} onChange=${setVisits} />
-            <//>
+            <${NumberField} label="Visits per year" minValue=${1} maxValue=${52} value=${visits} onChange=${setVisits} />
             <${Checkbox}>Send a confirmation email<//>
             <div class="flex justify-end gap-(--space-md)">
               <${Button} variant="default-subtle" onPress=${() => { setName(''); setService(null); setVisits(1); setSaved(false); }}>Reset<//>

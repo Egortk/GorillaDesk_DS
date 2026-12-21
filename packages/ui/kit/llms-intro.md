@@ -38,7 +38,7 @@ Load `ui.css` and the fonts. Use an import map for React, then import components
     import { createElement, useState } from 'react';
     import { createRoot } from 'react-dom/client';
     import htm from 'htm';
-    import { Button, Field, Input } from '@gorilladesk/ui';
+    import { Button, Input } from '@gorilladesk/ui';
     const html = htm.bind(createElement);
 
     function App() {
@@ -46,9 +46,7 @@ Load `ui.css` and the fonts. Use an import map for React, then import components
       return html`
         <div class="mx-auto flex max-w-md flex-col gap-(--space-lg) p-(--space-xl)">
           <h1 class="font-ui text-heading-lg">New customer</h1>
-          <${Field} label="Name" isRequired>
-            <${Input} value=${name} onChange=${setName} placeholder="Jane Cooper" />
-          <//>
+          <${Input} label="Name" isRequired value=${name} onChange=${setName} placeholder="Jane Cooper" />
           <${Button} variant="primary" onPress=${() => alert(name)}>Save<//>
         </div>`;
     }
@@ -65,7 +63,11 @@ Load `ui.css` and the fonts. Use an import map for React, then import components
 3. **Interaction props follow React Aria.**
    - `onPress` (not `onClick`), `onChange(value)` (it receives the value, not an event), `isDisabled`, `isInvalid`, `isReadOnly`, `isRequired`, `isPending`.
    - Hover, focus and pressed states are built in. Do not add them yourself.
-4. **Forms:** wrap a control in `Field` to add the label, description, error and counter. Inputs fill the width of their container.
+4. **Forms:** every field has its own label props. Fields fill the width of their container.
+   - `<Input label="Email" isRequired description="…" errorMessage="…" isInvalid={…} />`. The same props work on TextArea, Select, SearchField, NumberField, PhoneInput, AddressInput, CheckboxGroup and RadioGroup. SearchField has no error.
+   - `labelPosition="side"` puts the label in a column on the left; `labelWidth` (`xs`…`xl`) sets the column width. Use one width per form.
+   - `maxLength` on a labelled Input or TextArea shows a character counter.
+   - Use `Field` only for a row that is not one field: several fields, a field and a button, only a Switch or a button. Give each field inside its own `aria-label` or `label`.
 5. **Dark theme:** put `data-theme="dark"` on `<html>` or on any element, and `data-theme="light"` switches a subtree back. Do not use `prefers-color-scheme` or `dark:` classes. The tokens change by themselves.
 6. **Icons:**
    - The system has no icon set yet. Pass inline 24×24 SVGs that use `currentColor`. Components size and colour them.

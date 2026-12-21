@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Force, Matrix } from '../../docs/helpers';
-import { Field } from '../Field/Field';
+import { LABEL_ARGS, LABEL_CONTROLS, Force, Matrix } from '../../docs/helpers';
 import { NumberField } from './NumberField';
 
 const meta = {
@@ -15,6 +14,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** The field with its own label, hint and error (Figma Field / FieldInline). */
+export const WithLabel: Story = {
+  ...LABEL_CONTROLS,
+  args: { ...LABEL_ARGS, errorMessage: 'Error message' },
+};
 
 const STATES = ['default', 'hover', 'focused', 'disabled', 'readonly', 'invalid', 'invalid-hover', 'invalid-focused'] as const;
 
@@ -65,16 +70,12 @@ export const Formats: Story = {
 };
 
 /** Inside Field: label, required, helper and state come from Field. */
-export const InField: Story = {
+export const Labels: Story = {
   decorators: [(Story) => <div className="w-130">{Story()}</div>],
   render: () => (
     <div className="flex flex-col gap-(--space-section-sm)">
-      <Field label="Technicians" isRequired description="How many people go to the job">
-        <NumberField placeholder="0" minValue={1} />
-      </Field>
-      <Field label="Duration" labelPosition="side" isInvalid errorMessage="Up to 12 hours">
-        <NumberField defaultValue={14} minValue={0} endAddon="hrs" />
-      </Field>
+      <NumberField label="Technicians" isRequired description="How many people go to the job" placeholder="0" minValue={1} />
+      <NumberField label="Duration" labelPosition="side" isInvalid errorMessage="Up to 12 hours" defaultValue={14} minValue={0} endAddon="hrs" />
     </div>
   ),
 };

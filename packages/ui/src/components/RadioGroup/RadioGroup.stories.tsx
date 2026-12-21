@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Matrix } from '../../docs/helpers';
+import { LABEL_ARGS, LABEL_CONTROLS, Matrix } from '../../docs/helpers';
 import { Radio } from '../Radio/Radio';
 import { RadioGroup } from './RadioGroup';
 
@@ -23,6 +23,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** The field with its own label, hint and error (Figma Field / FieldInline). */
+export const WithLabel: Story = {
+  ...LABEL_CONTROLS,
+  args: { ...LABEL_ARGS, errorMessage: 'Error message' },
+};
 
 /** Group states apply to every item; the group shows one error under the list. */
 export const States: Story = {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AccountIcon, Force, iconControl, Matrix } from '../../docs/helpers';
+import { LABEL_ARGS, LABEL_CONTROLS, AccountIcon, Force, iconControl, Matrix } from '../../docs/helpers';
 import { Input } from './Input';
 
 const meta = {
@@ -14,6 +14,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** The field with its own label, hint and error (Figma Field / FieldInline). */
+export const WithLabel: Story = {
+  ...LABEL_CONTROLS,
+  args: { ...LABEL_ARGS, errorMessage: 'Error message' },
+};
 
 const STATES = ['default', 'hover', 'focused', 'disabled', 'readonly', 'invalid', 'invalid-hover', 'invalid-focused'] as const;
 

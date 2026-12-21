@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { LabelledFieldProps } from '../Field/labelProps';
 import { Input } from '../Input/Input';
 import { InputGroup } from '../InputGroup/InputGroup';
 import { ListBoxItem } from '../ListBox/ListBoxItem';
 import { Select } from '../Select/Select';
 
-export interface PhoneInputProps {
+export interface PhoneInputProps extends LabelledFieldProps {
   /** Controlled number: digits only, up to 10 (US). Shown as (000) 000 - 0000. */
   value?: string;
   defaultValue?: string;
@@ -21,7 +23,9 @@ export interface PhoneInputProps {
   isDisabled?: boolean;
   isReadOnly?: boolean;
   isInvalid?: boolean;
-  /** Names the group for screen readers. Default "Phone number" (a Field label replaces it). */
+  /** Makes the number required and shows the marker after the label. */
+  isRequired?: boolean;
+  /** Names the group for screen readers. Default "Phone number" (`label` or a Field label replaces it). */
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
@@ -39,8 +43,7 @@ export function formatPhone(digits: string) {
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)} - ${d.slice(6)}`;
 }
 
-/** Phone number with its type (Mobile, Home, Work…): Input and Select joined as an InputGroup. */
-export function PhoneInput(phoneProps: PhoneInputProps) {
+function PhoneInputControl(phoneProps: Omit<PhoneInputProps, keyof LabelledFieldProps>) {
   const {
   value,
   defaultValue = '',
@@ -52,11 +55,12 @@ export function PhoneInput(phoneProps: PhoneInputProps) {
   isDisabled,
   isReadOnly,
   isInvalid,
+  isRequired,
   className,
   'aria-label': ariaLabel = 'Phone number',
   'aria-labelledby': ariaLabelledby,
   'aria-describedby': ariaDescribedby,
-  } = useFieldProps(phoneProps, ['isDisabled', 'isInvalid', 'isReadOnly']);
+  } = useFieldProps(phoneProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired']);
   const [innerDigits, setInnerDigits] = useState(() => defaultValue.replace(/\D/g, '').slice(0, 10));
   const [innerType, setInnerType] = useState(() => defaultType ?? types[0]);
   const digits = value ?? innerDigits;
@@ -86,6 +90,7 @@ export function PhoneInput(phoneProps: PhoneInputProps) {
         isDisabled={isDisabled}
         isReadOnly={isReadOnly}
         isInvalid={isInvalid}
+        isRequired={isRequired}
       />
       <Select
         variant="inline"
@@ -109,4 +114,9 @@ export function PhoneInput(phoneProps: PhoneInputProps) {
     </InputGroup>
     </FieldBoundary>
   );
+}
+
+/** Phone number with its type (Mobile, Home, Work…): Input and Select joined as an InputGroup. */
+export function PhoneInput(props: PhoneInputProps) {
+  return <LabelledField props={props} control={PhoneInputControl} />;
 }

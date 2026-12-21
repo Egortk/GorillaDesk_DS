@@ -9,6 +9,8 @@ import {
 import { cx } from '../../lib/cx';
 import { ICON_SLOT } from '../../lib/styles';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { LabelledFieldProps } from '../Field/labelProps';
 import { ListBox } from '../ListBox/ListBox';
 import { Popover } from '../Popover/Popover';
 import { Tag } from '../Tag/Tag';
@@ -27,7 +29,8 @@ export interface SelectedOption<T> {
 }
 
 export interface SelectProps<T extends object, M extends SelectionMode = 'single'>
-  extends Omit<RACSelectProps<T, M>, 'children' | 'className' | 'style'> {
+  extends Omit<RACSelectProps<T, M>, 'children' | 'className' | 'style'>,
+    LabelledFieldProps {
   /** box = standalone field; inline = table cell or filter bar (no radius, no resting shadow, values on one line). */
   variant?: SelectVariant;
   /** ListBoxItem elements, or a function of each item when `items` is passed. */
@@ -169,8 +172,7 @@ function OverflowRow({ chips, moreKind }: { chips: ReactNode[]; moreKind: Select
   );
 }
 
-/** Lets the user pick one or several values from a list that opens under the field. */
-export function Select<T extends object, M extends SelectionMode = 'single'>(selectProps: SelectProps<T, M>) {
+function SelectControl<T extends object, M extends SelectionMode = 'single'>(selectProps: Omit<SelectProps<T, M>, keyof LabelledFieldProps>) {
   const {
   variant = 'box',
   children,
@@ -242,4 +244,9 @@ export function Select<T extends object, M extends SelectionMode = 'single'>(sel
     </RACSelect>
     </FieldBoundary>
   );
+}
+
+/** Lets the user pick one or several values from a list that opens under the field. */
+export function Select<T extends object, M extends SelectionMode = 'single'>(props: SelectProps<T, M>) {
+  return <LabelledField props={props} control={SelectControl} />;
 }
