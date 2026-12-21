@@ -11,6 +11,15 @@ export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox';
 export { CheckboxGroup, type CheckboxGroupProps } from './components/CheckboxGroup/CheckboxGroup';
 export { Radio, type RadioProps } from './components/Radio/Radio';
 export { RadioGroup, type RadioGroupProps } from './components/RadioGroup/RadioGroup';
+export {
+  SegmentedControl,
+  SegmentedControlDivider,
+  SegmentedControlItem,
+  type SegmentedControlItemProps,
+  type SegmentedControlItemVariant,
+  type SegmentedControlProps,
+  type SegmentedControlSize,
+} from './components/SegmentedControl/SegmentedControl';
 export { Switch, type SwitchLabelVariant, type SwitchProps, type SwitchShape, type SwitchSize, type SwitchVariant } from './components/Switch/Switch';
 export { CustomerAvatar, type CustomerAvatarProps } from './components/Avatar/CustomerAvatar';
 export { DismissButton, type DismissButtonProps, type DismissButtonShape, type DismissButtonSize } from './components/DismissButton/DismissButton';
