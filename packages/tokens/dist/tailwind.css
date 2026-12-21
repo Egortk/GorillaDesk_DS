@@ -750,6 +750,8 @@
   --spacing-control-width-md: 10rem;
   --spacing-control-width-lg: 11.25rem;
   --spacing-control-width-xl: 12.5rem;
+  --spacing-control-width-2xs: 2rem;
+  --spacing-control-width-3xs: 1.5rem;
   --spacing-icon-md: 1.5rem;
   --spacing-icon-sm: 1.25rem;
   --spacing-icon-xs: 1rem;
@@ -894,6 +896,8 @@
   --field-label-width-md: var(--spacing-control-width-md);
   --field-label-width-lg: var(--spacing-control-width-lg);
   --field-label-width-xl: var(--spacing-control-width-xl);
+  --switch-track-width-md: var(--spacing-control-width-2xs);
+  --switch-track-width-sm: var(--spacing-control-width-3xs);
 }
 
 [data-theme="dark"] {

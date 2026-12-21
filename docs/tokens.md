@@ -8,12 +8,12 @@ The Figma file **Tokens** (`MQgY3hAxEgE9YUItxgUx6w`) is the source. It also carr
 |---|---|---|---|
 | `primitives` | Default | 209 | No (hidden) |
 | `semantic/color` | Light, Dark | 747 (incl. 100 `alpha/*`) | Yes, except `alpha/*` |
-| `semantic/size` | Desktop | 55 | Yes |
+| `semantic/size` | Desktop | 57 | Yes |
 | `semantic/font` | Desktop | 50 | Yes |
 | `semantic/motion` | Default | 8 | Yes |
 | `semantic/layer` | Default | 9 | Yes |
 | `components/color` | Default | 76 | Yes |
-| `components/size` | Default | 25 | Yes |
+| `components/size` | Default | 27 | Yes |
 
 Effect styles (8) and text styles (24) are built from these variables.
 
@@ -61,7 +61,7 @@ Many semantic colours are a primitive colour plus an opacity taken from a hidden
 | `space/overlap/md` | −1 px: joins borders of group items | outside theme, px: `ms-(--space-overlap-md)` on every item but the first |
 | `space/overlap/stack/{xs…xl}` | −4 … −12 px: items that overlap by part of their size (avatar group) | outside theme, rem: through a component token, e.g. `ms-(--avatar-group-overlap-md)` |
 | `spacing/control/height/{3xs…2xl}` | control heights (12–56 px) | theme: `h-control-height-md` |
-| `spacing/control/width/{xs…xl}` | fixed control widths (128–200 px), e.g. a side label | theme: `w-control-width-md` |
+| `spacing/control/width/{3xs…xl}` | fixed control widths (24–200 px): a side label, a switch track | theme: `w-control-width-md` |
 | `spacing/icon/{2xs…2xl}` | icon sizes (12–48 px) | theme: `size-icon-md` |
 | `radius/{none,xs…3xl,full}` | corner radius | theme: `rounded-md` |
 | `border-width/{none,md,lg,xl,focus}` | stroke widths, focus ring width | outside theme, px: `border-(length:--border-width-md)` |
@@ -79,6 +79,7 @@ Why `space` and `spacing` are separate: Tailwind v4 reads named `--spacing-*` ke
 | `list-item/radius` | `--list-item-radius` | `rounded-(--list-item-radius)` |
 | `avatar-group/overlap/md` | `--avatar-group-overlap-md` | `ms-(--avatar-group-overlap-md)` |
 | `field/label-width/md` | `--field-label-width-md` | `w-(--field-label-width-md)` |
+| `switch/track-width/md` | `--switch-track-width-md` | `w-(--switch-track-width-md)` |
 
 They stay outside the Tailwind theme, so the `space` / `spacing` split above does not apply to them. They alias semantic tokens only. Component colours keep the `color/` prefix (`color/input/bg/default`) because Tailwind builds `bg-*` / `text-*` classes from it. A new component must be added to `COMPONENTS` in `packages/tokens/scripts/lint.mjs`.
 

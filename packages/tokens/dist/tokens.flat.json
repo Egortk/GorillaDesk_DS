@@ -3823,6 +3823,16 @@
     "light": "12.5rem",
     "dark": "12.5rem"
   },
+  "spacing-control-width-2xs": {
+    "type": "dimension",
+    "light": "2rem",
+    "dark": "2rem"
+  },
+  "spacing-control-width-3xs": {
+    "type": "dimension",
+    "light": "1.5rem",
+    "dark": "1.5rem"
+  },
   "spacing-icon-md": {
     "type": "dimension",
     "light": "1.5rem",
@@ -4487,6 +4497,16 @@
     "type": "dimension",
     "light": "var(--spacing-control-width-xl)",
     "dark": "var(--spacing-control-width-xl)"
+  },
+  "switch-track-width-md": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-2xs)",
+    "dark": "var(--spacing-control-width-2xs)"
+  },
+  "switch-track-width-sm": {
+    "type": "dimension",
+    "light": "var(--spacing-control-width-3xs)",
+    "dark": "var(--spacing-control-width-3xs)"
   },
   "shadow-container": {
     "type": "shadow",
