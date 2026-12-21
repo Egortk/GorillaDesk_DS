@@ -1681,8 +1681,8 @@
         "devStatus": "READY_FOR_DEV"
       },
       "code": {
-        "name": "Arrow",
-        "source": "packages/ui/src/components/Select/Select.tsx",
+        "name": "SelectArrow",
+        "source": "packages/ui/src/lib/select.tsx",
         "exported": false
       },
       "props": {
@@ -1975,6 +1975,141 @@
       },
       "note": "InputGroup of Input type=tel (number) and Select (type), exposed nested instances number / type. Both items share the width (Figma 179 / 140 is not a rule). US format only for now."
     },
+    "TimeInput": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "Time",
+        "key": "a45a2fb64c910ef47e9bb6e8e9d6d117c1215ed5",
+        "nodeId": "480:5748",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "TimeInput",
+        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx"
+      },
+      "props": {
+        "state": {
+          "map": {
+            "default": null,
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            },
+            "readOnly": {
+              "prop": "isReadOnly",
+              "value": true
+            },
+            "invalid": {
+              "prop": "isInvalid",
+              "value": true
+            }
+          }
+        }
+      },
+      "extraProps": {
+        "value": {
+          "note": "24-hour string \"14:30\" (or defaultValue); null = empty, shown as 00 00 AM until an hour is picked."
+        },
+        "onChange": {
+          "note": "Always \"HH:mm\"; not called while no hour is picked."
+        },
+        "minuteStep": {
+          "note": "Default 5, as in _menuMinutes."
+        },
+        "isRequired": {}
+      },
+      "note": "Figma name 'Time' → code TimeInput. Two _timeSelect and SegmentedControl (AM / PM) with InputGroup's joining rules; keeps its own width. AM / PM is disabled in readOnly. Label, helper and error are the field label props (in Figma: Field with Time in the slot)."
+    },
+    "_timeSelect": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "b15eca305d6417d15a1a55bb7c9525fb9ad83e9b",
+        "nodeId": "480:5702",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "TimeSelect",
+        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx",
+        "exported": false
+      },
+      "props": {
+        "value": {
+          "prop": "value",
+          "note": "Two digits."
+        },
+        "addon": {
+          "prop": "unit",
+          "note": "h or m."
+        },
+        "state": {
+          "map": {
+            "default": null,
+            "hover": null,
+            "focus": null,
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            },
+            "readOnly": {
+              "prop": "isReadOnly",
+              "value": true
+            },
+            "invalid": {
+              "prop": "isInvalid",
+              "value": true
+            },
+            "invalid-hover": {
+              "prop": "isInvalid",
+              "value": true
+            },
+            "invalid-focus": {
+              "prop": "isInvalid",
+              "value": true
+            }
+          }
+        }
+      },
+      "note": "Select styles from src/lib/select.tsx. Code follows Select where Figma differs: arrow colours in focus and invalid, addon colour in disabled."
+    },
+    "_menuHours": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "6958ecc67397a322f67d34496f4e8afc6be0801f",
+        "nodeId": "480:6624",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "TimeSelect",
+        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Popover + ListBox, 01–12. The chosen row has the selected background only, no check."
+    },
+    "_menuMinutes": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "6a20ecb77df6ebdcc6cf7daa5daaf4b8a92ebf99",
+        "nodeId": "480:6625",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "TimeSelect",
+        "source": "packages/ui/src/components/TimeInput/TimeInput.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Popover + ListBox, 00–55; the step is minuteStep."
+    },
     "Field": {
       "status": "draft",
       "layer": "component",
@@ -2001,6 +2136,7 @@
             "NumberField",
             "AddressInput",
             "PhoneInput",
+            "TimeInput",
             "CheckboxGroup",
             "RadioGroup"
           ]
@@ -2084,6 +2220,7 @@
             "NumberField",
             "AddressInput",
             "PhoneInput",
+            "TimeInput",
             "CheckboxGroup",
             "RadioGroup"
           ]
