@@ -1,11 +1,13 @@
 import { Group, TextArea as RACTextArea, TextField, type TextFieldProps } from 'react-aria-components';
 import { cx } from '../../lib/cx';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { CountedFieldProps } from '../Field/labelProps';
 import { FIELD_FOCUS_RING, FIELD_FRAME, FIELD_ROOT_BASE, FIELD_TEXT, fieldShape, type FieldMode } from '../../lib/input';
 
 export type TextAreaVariant = 'box' | 'inline';
 
-export interface TextAreaProps extends Omit<TextFieldProps, 'children' | 'className' | 'style'> {
+export interface TextAreaProps extends Omit<TextFieldProps, 'children' | 'className' | 'style'>, CountedFieldProps {
   /** box = standalone field (resizable vertically); inline = table cell (no radius, no resting shadow, no resize). */
   variant?: TextAreaVariant;
   placeholder?: string;
@@ -14,11 +16,7 @@ export interface TextAreaProps extends Omit<TextFieldProps, 'children' | 'classN
   className?: string;
 }
 
-/**
- * Multi-line field for longer text: notes, comments, job descriptions. Text wraps and starts at the top.
- * In variant=box the field can be resized vertically while it is editable (Figma `_resize-handle`: the browser draws it).
- */
-export function TextArea(textAreaProps: TextAreaProps) {
+function TextAreaControl(textAreaProps: Omit<TextAreaProps, keyof CountedFieldProps>) {
   const { variant = 'box', placeholder, rows = 6, className, ...props } = useFieldProps(textAreaProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired', 'maxLength']);
   const { isDisabled, isReadOnly, isInvalid } = props;
   const mode: FieldMode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
@@ -47,4 +45,12 @@ export function TextArea(textAreaProps: TextAreaProps) {
     </TextField>
     </FieldBoundary>
   );
+}
+
+/**
+ * Multi-line field for longer text: notes, comments, job descriptions. Text wraps and starts at the top.
+ * In variant=box the field can be resized vertically while it is editable (Figma `_resize-handle`: the browser draws it).
+ */
+export function TextArea(props: TextAreaProps) {
+  return <LabelledField props={props} control={TextAreaControl} />;
 }

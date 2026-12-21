@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { cx } from '../../lib/cx';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { LabelledFieldProps } from '../Field/labelProps';
 import { Input } from '../Input/Input';
 import { GROUP_ITEM_LAYERS, GROUP_ROW } from '../InputGroup/InputGroup';
 
@@ -14,7 +16,7 @@ export interface Address {
 
 export type AddressField = keyof Address;
 
-export interface AddressInputProps {
+export interface AddressInputProps extends LabelledFieldProps {
   /** Controlled value. Missing fields are empty. */
   value?: Partial<Address>;
   /** Uncontrolled initial value. */
@@ -25,7 +27,9 @@ export interface AddressInputProps {
   invalidFields?: AddressField[];
   isDisabled?: boolean;
   isReadOnly?: boolean;
-  /** Names the block for screen readers. Default "Address" (a Field label replaces it). */
+  /** Makes every field but Street 2 required and shows the marker after the label. */
+  isRequired?: boolean;
+  /** Names the block for screen readers. Default "Address" (`label` or a Field label replaces it). */
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
@@ -41,11 +45,7 @@ const NAME: Record<AddressField, string> = { street1: 'Street 1', street2: 'Stre
 /** Overlap on the inline axis inside a row, on the block axis between rows. */
 const ROW = cx('flex', GROUP_ROW, GROUP_ITEM_LAYERS);
 
-/**
- * Postal address in one block: Street 1, Street 2, then City, State and Zip on one row.
- * Built from Input variant="inline" joined like InputGroup; only the outer corners are rounded.
- */
-export function AddressInput(addressProps: AddressInputProps) {
+function AddressInputControl(addressProps: Omit<AddressInputProps, keyof LabelledFieldProps>) {
   const {
   value,
   defaultValue,
@@ -53,11 +53,12 @@ export function AddressInput(addressProps: AddressInputProps) {
   invalidFields = [],
   isDisabled,
   isReadOnly,
+  isRequired,
   className,
   'aria-label': ariaLabel = 'Address',
   'aria-labelledby': ariaLabelledby,
   'aria-describedby': ariaDescribedby,
-  } = useFieldProps(addressProps, ['isDisabled', 'isReadOnly']);
+  } = useFieldProps(addressProps, ['isDisabled', 'isReadOnly', 'isRequired']);
   const [inner, setInner] = useState<Address>(() => ({ ...EMPTY, ...defaultValue }));
   const address: Address = value ? { ...EMPTY, ...value } : inner;
 
@@ -76,6 +77,7 @@ export function AddressInput(addressProps: AddressInputProps) {
         isInvalid={invalidFields.includes(key)}
         isDisabled={isDisabled}
         isReadOnly={isReadOnly}
+        isRequired={isRequired && key !== 'street2'}
       />
     </div>
   );
@@ -106,4 +108,12 @@ export function AddressInput(addressProps: AddressInputProps) {
     </div>
     </FieldBoundary>
   );
+}
+
+/**
+ * Postal address in one block: Street 1, Street 2, then City, State and Zip on one row.
+ * Built from Input variant="inline" joined like InputGroup; only the outer corners are rounded.
+ */
+export function AddressInput(props: AddressInputProps) {
+  return <LabelledField props={props} control={AddressInputControl} isInvalid={Boolean(props.invalidFields?.length)} />;
 }

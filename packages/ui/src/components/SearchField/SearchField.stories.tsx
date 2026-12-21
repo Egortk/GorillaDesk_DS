@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Autocomplete, Dialog, DialogTrigger, useFilter } from 'react-aria-components';
-import { Force, Matrix } from '../../docs/helpers';
+import { LABEL_ARGS, LABEL_CONTROLS, Force, Matrix } from '../../docs/helpers';
 import { Button } from '../Button/Button';
 import { ListBox } from '../ListBox/ListBox';
 import { ListBoxItem } from '../ListBox/ListBoxItem';
@@ -24,6 +24,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** The field with its own label, hint and error (Figma Field / FieldInline). */
+export const WithLabel: Story = {
+  ...LABEL_CONTROLS,
+  args: { ...LABEL_ARGS },
+};
 
 const STATES = ['default', 'hover', 'focused', 'disabled'] as const;
 const COLS = ['box', 'box + value', 'inline', 'inline + value', 'embedded', 'embedded + value'] as const;

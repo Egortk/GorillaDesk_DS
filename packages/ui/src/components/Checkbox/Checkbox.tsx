@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { Checkbox as RACCheckbox, type CheckboxProps as RACCheckboxProps, type CheckboxRenderProps } from 'react-aria-components';
 import { cx } from '../../lib/cx';
+import { useFieldProps } from '../../lib/field';
 
 export interface CheckboxProps extends Omit<RACCheckboxProps, 'children' | 'className' | 'style'> {
   /** Label (Figma hasLabel + label). Without it, pass aria-label. */
@@ -133,7 +134,9 @@ export function CheckboxIndicator({ value, mode, context = 'checkbox' }: { value
 const TEXT = 'font-ui text-body-sm font-normal';
 
 /** Turns one option on or off, or shows that a group is partly selected. */
-export function Checkbox({ children, description, errorMessage, className, ...props }: CheckboxProps) {
+export function Checkbox(checkboxProps: CheckboxProps) {
+  // Directly inside a Field: takes its state; without own text it is also named by the Field label.
+  const { children, description, errorMessage, className, ...props } = useFieldProps(checkboxProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired'], checkboxProps.children != null);
   const id = useId();
   const descriptionId = description ? `${id}-description` : undefined;
   const errorId = errorMessage ? `${id}-error` : undefined;

@@ -7,13 +7,16 @@ import { Checkbox } from '../Checkbox/Checkbox';
 import { CheckboxGroup } from '../CheckboxGroup/CheckboxGroup';
 import { Input } from '../Input/Input';
 import { ListBoxItem } from '../ListBox/ListBoxItem';
+import { NumberField } from '../NumberField/NumberField';
 import { PhoneInput } from '../PhoneInput/PhoneInput';
 import { Radio } from '../Radio/Radio';
 import { RadioGroup } from '../RadioGroup/RadioGroup';
 import { SearchField } from '../SearchField/SearchField';
 import { Select } from '../Select/Select';
+import { Switch } from '../Switch/Switch';
 import { TextArea } from '../TextArea/TextArea';
 import { Field } from './Field';
+import { LABEL_CONTROLS } from '../../docs/helpers';
 
 /** Story-only 24 px icon (the icon library is not in code yet). */
 function UserIcon() {
@@ -28,8 +31,8 @@ const meta = {
   title: 'Components/Field',
   component: Field,
   args: {
-    label: 'Field Label',
-    labelPosition: 'top',
+    label: 'Phones',
+    labelPosition: 'side',
     labelWidth: 'sm',
     description: 'Description',
     errorMessage: 'Error message',
@@ -39,62 +42,96 @@ const meta = {
     isInvalid: false,
     children: null,
   },
-  argTypes: {
-    labelPosition: { control: 'inline-radio', options: ['top', 'side'] },
-    labelWidth: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
-  },
-  parameters: { layout: 'padded', controls: { include: ['label', 'labelPosition', 'labelWidth', 'description', 'errorMessage', 'maxLength', 'isRequired', 'isDisabled', 'isReadOnly', 'isInvalid'] } },
+  ...LABEL_CONTROLS,
   decorators: [(Story) => <div className="w-130">{Story()}</div>],
 } satisfies Meta<typeof Field>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Several fields under one label. A single field needs no Field: use its own `label`. */
 export const Playground: Story = {
   render: (args) => (
     <Field {...args}>
-      <Input placeholder="Placeholder" />
+      <PhoneInput aria-label="Main phone" />
+      <PhoneInput aria-label="Second phone" defaultType="Work" />
     </Field>
   ),
 };
 
-/** Figma Field: label above. Each field from the slot's preferred values. */
+/** Rows that are not one field: several fields, a field and a button, only a Switch, only a button. */
+export const Rows: Story = {
+  render: () => (
+    <div className="flex flex-col gap-(--space-section-xs)">
+      <Input label="First name" labelPosition="side" labelWidth="md" isRequired placeholder="Placeholder" />
+      <Field label="Phone" labelPosition="side" labelWidth="md">
+        <PhoneInput />
+        <div>
+          <Button size="sm">Add phone</Button>
+        </div>
+      </Field>
+      <Field label="Visit window" labelPosition="side" labelWidth="md" isRequired description="Local time of the customer">
+        <Input aria-label="From" placeholder="From" />
+        <Input aria-label="To" placeholder="To" />
+      </Field>
+      <Field label="Billing address" labelPosition="side" labelWidth="md">
+        <Switch defaultSelected>Same as service address</Switch>
+      </Field>
+      <Field label="Active" labelPosition="side" labelWidth="md">
+        <Switch />
+      </Field>
+      <Field label="Payment" labelPosition="side" labelWidth="md">
+        <div>
+          <Button size="sm">Add card</Button>
+        </div>
+      </Field>
+    </div>
+  ),
+};
+
+/** Fields inside may have their own labels; state set on Field reaches them. */
+export const NestedLabels: Story = {
+  render: () => (
+    <div className="flex flex-col gap-(--space-section-sm)">
+      <Field label="Contact" labelPosition="side" labelWidth="md">
+        <Input label="First name" isRequired placeholder="Placeholder" />
+        <Input label="Last name" placeholder="Placeholder" />
+      </Field>
+      <Field label="Contact (disabled)" labelPosition="side" labelWidth="md" isDisabled>
+        <Input label="First name" placeholder="Placeholder" />
+        <Checkbox>Primary contact</Checkbox>
+        <Switch>Send updates</Switch>
+      </Field>
+      <Field label="Contact (invalid)" labelPosition="side" labelWidth="md" isInvalid errorMessage="Enter a first or last name">
+        <Input aria-label="First name" placeholder="First name" />
+        <Input aria-label="Last name" placeholder="Last name" />
+      </Field>
+    </div>
+  ),
+};
+
+/** Figma Field: label above. Every field with its own `label`. */
 export const Top: Story = {
   render: () => (
     <div className="flex flex-col gap-(--space-section-sm)">
-      <Field label="First name" isRequired>
-        <Input placeholder="Placeholder" />
-      </Field>
-      <Field label="Source">
-        <Select placeholder="Select">
-          <ListBoxItem id="web">Website</ListBoxItem>
-          <ListBoxItem id="ref">Referral</ListBoxItem>
-        </Select>
-      </Field>
-      <Field label="Customer">
-        <SearchField placeholder="Search" />
-      </Field>
-      <Field label="Notes" maxLength={200}>
-        <TextArea placeholder="Placeholder" rows={3} />
-      </Field>
-      <Field label="Service address">
-        <AddressInput />
-      </Field>
-      <Field label="Phone">
-        <PhoneInput />
-      </Field>
-      <Field label="Notify by">
-        <CheckboxGroup defaultValue={['email']}>
-          <Checkbox value="email">Email</Checkbox>
-          <Checkbox value="sms">SMS</Checkbox>
-        </CheckboxGroup>
-      </Field>
-      <Field label="Billing">
-        <RadioGroup defaultValue="monthly">
-          <Radio value="monthly">Monthly</Radio>
-          <Radio value="yearly">Yearly</Radio>
-        </RadioGroup>
-      </Field>
+      <Input label="First name" isRequired placeholder="Placeholder" />
+      <Select label="Source" placeholder="Select">
+        <ListBoxItem id="web">Website</ListBoxItem>
+        <ListBoxItem id="ref">Referral</ListBoxItem>
+      </Select>
+      <SearchField label="Customer" placeholder="Search" />
+      <NumberField label="Technicians" placeholder="0" minValue={0} />
+      <TextArea label="Notes" maxLength={200} placeholder="Placeholder" rows={3} />
+      <AddressInput label="Service address" />
+      <PhoneInput label="Phone" />
+      <CheckboxGroup label="Notify by" defaultValue={['email']}>
+        <Checkbox value="email">Email</Checkbox>
+        <Checkbox value="sms">SMS</Checkbox>
+      </CheckboxGroup>
+      <RadioGroup label="Billing" defaultValue="monthly">
+        <Radio value="monthly">Monthly</Radio>
+        <Radio value="yearly">Yearly</Radio>
+      </RadioGroup>
     </div>
   ),
 };
@@ -104,13 +141,9 @@ export const Side: Story = {
   render: () => (
     <div className="flex flex-col gap-(--space-section-xs)">
       {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((w) => (
-        <Field key={w} label={`labelWidth="${w}"`} labelPosition="side" labelWidth={w}>
-          <Input placeholder="Placeholder" />
-        </Field>
+        <Input key={w} label={`labelWidth="${w}"`} labelPosition="side" labelWidth={w} placeholder="Placeholder" />
       ))}
-      <Field label="Notes" labelPosition="side" labelWidth="md" description="Visible to the technician" maxLength={200}>
-        <TextArea placeholder="Placeholder" rows={3} />
-      </Field>
+      <TextArea label="Notes" labelPosition="side" labelWidth="md" description="Visible to the technician" maxLength={200} placeholder="Placeholder" rows={3} />
     </div>
   ),
 };
@@ -119,25 +152,18 @@ export const Side: Story = {
 export const LabelParts: Story = {
   render: () => (
     <div className="flex flex-col gap-(--space-section-sm)">
-      <Field label="Assigned to" labelIcon={<UserIcon />}>
-        <Input placeholder="Placeholder" />
-      </Field>
-      <Field label="Email" isRequired>
-        <Input placeholder="Placeholder" />
-      </Field>
-      <Field
+      <Input label="Assigned to" labelIcon={<UserIcon />} placeholder="Placeholder" />
+      <Input label="Email" isRequired placeholder="Placeholder" />
+      <Input
         label="Tags"
         labelTrailing={
           <Button size="sm" variant="default-subtle">
             Manage
           </Button>
         }
-      >
-        <Input placeholder="Placeholder" />
-      </Field>
-      <Field label="Open jobs" labelPosition="side" labelIcon={<UserIcon />} isRequired labelTrailing={<Badge>3</Badge>} labelWidth="lg">
-        <Input placeholder="Placeholder" />
-      </Field>
+        placeholder="Placeholder"
+      />
+      <Input label="Open jobs" labelPosition="side" labelIcon={<UserIcon />} isRequired labelTrailing={<Badge>3</Badge>} labelWidth="lg" placeholder="Placeholder" />
     </div>
   ),
 };
@@ -148,45 +174,38 @@ export const Helper: Story = {
     const [value, setValue] = useState('Gate code 4512');
     return (
       <div className="flex flex-col gap-(--space-section-sm)">
-        <Field label="Description" description="Shown on the invoice">
-          <Input placeholder="Placeholder" />
-        </Field>
-        <Field label="Email" isInvalid errorMessage="Enter a valid email address" description="We send the receipt here">
-          <Input defaultValue="john@" />
-        </Field>
-        <Field label="Notes" maxLength={200} description="Controlled value: the counter follows it">
-          <TextArea value={value} onChange={setValue} rows={3} />
-        </Field>
-        <Field label="Notes" maxLength={200} isInvalid errorMessage="Error message" description="Description">
-          <Input defaultValue="All three lines" />
-        </Field>
+        <Input label="Description" description="Shown on the invoice" placeholder="Placeholder" />
+        <Input label="Email" isInvalid errorMessage="Enter a valid email address" description="We send the receipt here" defaultValue="john@" />
+        <TextArea label="Notes" maxLength={200} description="Controlled value: the counter follows it" value={value} onChange={setValue} rows={3} />
+        <Input label="Notes" maxLength={200} isInvalid errorMessage="Error message" description="Description" defaultValue="All three lines" />
       </div>
     );
   },
 };
 
-/** State is set on Field and passed to the field. */
+/** The error comes and goes with the value; the input keeps focus. */
+export const LiveError: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('');
+    const error = value.length > 3 ? 'Up to 3 characters' : undefined;
+    return <Input label="Code" value={value} onChange={setValue} isInvalid={error != null} errorMessage={error} />;
+  },
+};
+
+/** Field states with a label. */
 export const States: Story = {
   render: () => (
     <div className="flex flex-col gap-(--space-section-sm)">
-      <Field label="Disabled" isDisabled description="Description">
-        <Input defaultValue="Value" />
-      </Field>
-      <Field label="Read-only" isReadOnly>
-        <Select defaultValue="web">
-          <ListBoxItem id="web">Website</ListBoxItem>
-          <ListBoxItem id="ref">Referral</ListBoxItem>
-        </Select>
-      </Field>
-      <Field label="Invalid" isInvalid isRequired errorMessage="This field is required">
-        <Input placeholder="Placeholder" />
-      </Field>
-      <Field label="Invalid group" isInvalid errorMessage="Pick at least one">
-        <CheckboxGroup>
-          <Checkbox value="email">Email</Checkbox>
-          <Checkbox value="sms">SMS</Checkbox>
-        </CheckboxGroup>
-      </Field>
+      <Input label="Disabled" isDisabled description="Description" defaultValue="Value" />
+      <Select label="Read-only" isReadOnly defaultValue="web">
+        <ListBoxItem id="web">Website</ListBoxItem>
+        <ListBoxItem id="ref">Referral</ListBoxItem>
+      </Select>
+      <Input label="Invalid" isInvalid isRequired errorMessage="This field is required" placeholder="Placeholder" />
+      <CheckboxGroup label="Invalid group" isInvalid errorMessage="Pick at least one">
+        <Checkbox value="email">Email</Checkbox>
+        <Checkbox value="sms">SMS</Checkbox>
+      </CheckboxGroup>
     </div>
   ),
 };
@@ -195,11 +214,10 @@ export const States: Story = {
 export const Dark: Story = {
   render: () => (
     <div data-theme="dark" className="flex flex-col gap-(--space-section-sm) bg-environment-surface-default p-(--space-xl)">
-      <Field label="Email" isRequired description="Description" labelIcon={<UserIcon />}>
-        <Input placeholder="Placeholder" />
-      </Field>
-      <Field label="Notes" labelPosition="side" maxLength={200} isInvalid errorMessage="Error message">
-        <Input defaultValue="Value" />
+      <Input label="Email" isRequired description="Description" labelIcon={<UserIcon />} placeholder="Placeholder" />
+      <Field label="Phones" labelPosition="side" isInvalid errorMessage="Error message">
+        <PhoneInput aria-label="Main phone" />
+        <PhoneInput aria-label="Second phone" />
       </Field>
     </div>
   ),

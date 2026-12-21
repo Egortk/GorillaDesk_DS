@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { Switch as RACSwitch, type SwitchProps as RACSwitchProps } from 'react-aria-components';
 import { cx } from '../../lib/cx';
+import { useFieldProps } from '../../lib/field';
 
 export type SwitchVariant = 'default' | 'success';
 export type SwitchLabelVariant = 'default' | 'colored';
@@ -102,7 +103,9 @@ function SwitchControl({ variant, size, shape, isDisabled }: { variant: SwitchVa
 }
 
 /** Turns one setting on or off; the change applies at once. */
-export function Switch({ children, description, variant = 'default', labelVariant = 'default', size = 'md', shape = 'square', className, ...props }: SwitchProps) {
+export function Switch(switchProps: SwitchProps) {
+  // Directly inside a Field: takes isDisabled; without own text it is also named by the Field label.
+  const { children, description, variant = 'default', labelVariant = 'default', size = 'md', shape = 'square', className, ...props } = useFieldProps(switchProps, ['isDisabled'], switchProps.children != null);
   const id = useId();
   const descriptionId = description != null ? `${id}-description` : undefined;
   const hasContent = children != null || description != null;

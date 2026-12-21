@@ -9,12 +9,14 @@ import {
 } from 'react-aria-components';
 import { cx } from '../../lib/cx';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
+import { LabelledField } from '../Field/FieldShell';
+import type { LabelledFieldProps } from '../Field/labelProps';
 import { FIELD_FOCUS_RING, FIELD_FRAME, FIELD_ROOT, FIELD_TEXT, fieldShape, type FieldMode } from '../../lib/input';
 import { ICON_SLOT } from '../../lib/styles';
 import { BUTTON_BASE, buttonLook } from '../Button/buttonStyles';
 import { Addon } from '../Input/Input';
 
-export interface NumberFieldProps extends Omit<RACNumberFieldProps, 'children' | 'className' | 'style'> {
+export interface NumberFieldProps extends Omit<RACNumberFieldProps, 'children' | 'className' | 'style'>, LabelledFieldProps {
   /** Shown while the field is empty (Figma hasPlaceholder + placeholder). */
   placeholder?: string;
   /** Fixed text before the value, e.g. "$" (Figma hasStartAddon). */
@@ -114,8 +116,7 @@ function Steppers({ placeholder, startAddon, endAddon, mode, invalid }: Pick<Num
   );
 }
 
-/** Field for a number, with − and + buttons that step the value. Arrow keys and the mouse wheel step it too. */
-export function NumberField(numberFieldProps: NumberFieldProps) {
+function NumberFieldControl(numberFieldProps: Omit<NumberFieldProps, keyof LabelledFieldProps>) {
   const { placeholder, startAddon, endAddon, className, ...props } = useFieldProps(numberFieldProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired']);
   const { isDisabled, isReadOnly, isInvalid } = props;
   const mode: FieldMode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
@@ -133,4 +134,9 @@ export function NumberField(numberFieldProps: NumberFieldProps) {
       </RACNumberField>
     </FieldBoundary>
   );
+}
+
+/** Field for a number, with − and + buttons that step the value. Arrow keys and the mouse wheel step it too. */
+export function NumberField(props: NumberFieldProps) {
+  return <LabelledField props={props} control={NumberFieldControl} />;
 }

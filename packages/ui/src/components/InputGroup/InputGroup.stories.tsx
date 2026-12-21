@@ -57,6 +57,7 @@ export const Address: Story = {
     <div className="flex w-80 flex-col gap-(--space-xl)">
       <AddressInput />
       <AddressInput defaultValue={{ street1: '1200 Main St', city: 'Austin', state: 'TX', zip: '7870' }} invalidFields={['zip']} />
+      <AddressInput label="Service address" errorMessage="Enter a 5-digit zip" defaultValue={{ zip: '7870' }} invalidFields={['zip']} />
     </div>
   ),
 };
@@ -67,6 +68,7 @@ export const Phone: Story = {
     <div className="flex w-80 flex-col gap-(--space-xl)">
       <PhoneInput />
       <PhoneInput defaultValue="5125550147" defaultType="Work" />
+      <PhoneInput label="Phone" isRequired description="US numbers only" />
     </div>
   ),
 };

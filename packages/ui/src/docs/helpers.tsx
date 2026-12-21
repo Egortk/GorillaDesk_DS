@@ -99,3 +99,17 @@ export const iconControl = {
   mapping: { none: undefined, plus: <PlusIcon />, 'more-vertical': <MoreVerticalIcon />, account: <AccountIcon /> },
   control: { type: 'select' },
 } as const;
+
+/** Controls of the "With label" story: the label props every field has. */
+export const LABEL_CONTROLS = {
+  argTypes: {
+    labelPosition: { control: 'inline-radio', options: ['top', 'side'] },
+    labelWidth: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+  },
+  parameters: {
+    layout: 'padded',
+    controls: { include: ['label', 'labelPosition', 'labelWidth', 'description', 'errorMessage', 'maxLength', 'isRequired', 'isDisabled', 'isReadOnly', 'isInvalid'] },
+  },
+} as const;
+
+export const LABEL_ARGS = { 'aria-label': undefined, label: 'Field label', labelPosition: 'top', labelWidth: 'sm', description: 'Description', isRequired: false } as const;
