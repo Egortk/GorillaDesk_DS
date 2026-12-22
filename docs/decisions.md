@@ -5,6 +5,11 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | Side navigation is `Sidebar` + `SidebarSection` + `NavItem`: a list of links, not a Menu or tabs. | The rows open pages: new tab, Back and screen readers work as for any link. `Menu` is for actions. |
+| 2026-12-22 | A NavItem with nested rows (`items`) only opens and closes them; it has no page of its own. | One click area with one meaning; a second button in the row is not needed. |
+| 2026-12-22 | The nested list opens by itself when a row in it becomes the current page; the user can close it again. | The menu must show where the user is. |
+| 2026-12-22 | NavItem "?" is not in code until Tooltip exists; the prop will be `info`, as on Field. Drag handle, `dragging`, `placeholder` and header buttons are a later stage. | Same as the 2026-12-07 decision: no temporary tooltip. Designer's choice for the header buttons. |
+| 2026-12-22 | A disabled NavItem turns its Badge neutral subtle. | Drawn so in Figma; Badge has no disabled state. |
 | 2026-12-22 | `Calendar`, `CalendarPanel` and `DatePicker` take `range` instead of having a second component for ranges. | Same as the Figma property. TypeScript ties the type of `value` to `range`. |
 | 2026-12-22 | Dates in props are strings (`"2026-12-22"`), a range is `{ start, end }`; empty DatePicker = `null`. `@internationalized/date` stays inside. | Easy to store, compare and send; no time zone shifts as with `Date`. Same idea as TimeInput. |
 | 2026-12-22 | Default `locale` is `en-US`, not the browser's; `today` can be passed in. | The mockup is MM/DD/YYYY with the week from Sunday; the field must not change by device. A fixed `today` keeps previews and visual tests stable. |
