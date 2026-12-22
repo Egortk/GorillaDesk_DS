@@ -1,6 +1,6 @@
 {
   "name": "@gorilladesk/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "GorillaDesk design system React components (React Aria + Tailwind v4)",
   "repository": {
     "type": "git",
@@ -36,7 +36,7 @@
     "build-kit": "npm run build && node kit/build.mjs"
   },
   "dependencies": {
-    "@gorilladesk/tokens": "0.2.0",
+    "@gorilladesk/tokens": "0.3.0",
     "@internationalized/date": "^3.12.4",
     "react-aria": "^3.53.1",
     "react-aria-components": "^1.22.1"

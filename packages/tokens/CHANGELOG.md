@@ -1,5 +1,11 @@
 # @gorilladesk/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- f3daa2d: Add `spacing/control/width/2xs` (32 px) and `3xs` (24 px), and component tokens `switch/track-width/md` and `sm`.
+
 ## 0.2.0
 
 ### Minor Changes
