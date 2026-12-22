@@ -2427,6 +2427,181 @@
       "props": {},
       "note": "Ten years before and after the year shown, cut by minValue / maxValue."
     },
+    "Sidebar": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "7e8cd058d53346f253eba07c572559cb4af1313c",
+        "nodeId": "519:21849",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Sidebar",
+        "source": "packages/ui/src/components/Sidebar/Sidebar.tsx"
+      },
+      "props": {
+        "sections": {
+          "prop": "children",
+          "slot": true,
+          "anyOf": [
+            "SidebarSection",
+            "NavItem"
+          ]
+        }
+      },
+      "note": "nav landmark: aria-label is required. Fills its container; 240 px is the Figma width only."
+    },
+    "SidebarSection": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "d1c7389dd34c818de4158dfda3b92704bd83e287",
+        "nodeId": "519:21496",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "SidebarSection",
+        "source": "packages/ui/src/components/Sidebar/Sidebar.tsx"
+      },
+      "props": {
+        "hasSectionHeader": {
+          "prop": null,
+          "controls": "title"
+        },
+        "ListHeader.label": {
+          "prop": "title",
+          "enabledBy": "hasSectionHeader",
+          "note": "Names the list. Without a title pass aria-label."
+        },
+        "hasSectionDivider": {
+          "prop": "hasSectionDivider",
+          "note": "Default true. Off for the last section."
+        },
+        "list": {
+          "prop": "children",
+          "slot": true,
+          "anyOf": [
+            "NavItem"
+          ],
+          "minItems": 1
+        }
+      },
+      "note": "Draws its own title and line with the ListHeader / ListSeparator tokens: those two are React Aria collection parts and only work inside ListBox or Menu. The line does not overhang."
+    },
+    "NavItem": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "ffff77c37234c3343366d6f978696fba808043d4",
+        "nodeId": "519:20975",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "NavItem",
+        "source": "packages/ui/src/components/Sidebar/NavItem.tsx"
+      },
+      "props": {
+        "state": {
+          "map": {
+            "default": null,
+            "hover": {
+              "prop": null,
+              "note": "CSS: data-hovered."
+            },
+            "active": {
+              "prop": null,
+              "note": "CSS: data-pressed."
+            },
+            "focused": {
+              "prop": null,
+              "note": "CSS: data-focus-visible."
+            },
+            "selected": {
+              "prop": "isSelected",
+              "value": true,
+              "note": "The current page: aria-current=page. Selected hover / active use interactive/subsidiary/solid/bg/{hover,active}."
+            },
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            },
+            "dragging": {
+              "prop": null,
+              "note": "Design only: reordering is a later stage."
+            },
+            "placeholder": {
+              "prop": null,
+              "note": "Design only: reordering is a later stage."
+            }
+          }
+        },
+        "_list-label": {
+          "prop": "children",
+          "note": "Exposed instance, content=text without a description."
+        },
+        "hasLeadingIcon": {
+          "prop": null,
+          "controls": "leadingIcon"
+        },
+        "leadingIcon": {
+          "prop": "icon",
+          "enabledBy": "hasLeadingIcon"
+        },
+        "hasTooltip": {
+          "prop": null,
+          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+        },
+        "hasTrailing": {
+          "prop": null,
+          "controls": "trailing"
+        },
+        "trailing": {
+          "prop": "trailing",
+          "enabledBy": "hasTrailing",
+          "slot": true,
+          "note": "Non-interactive content only."
+        },
+        "hasBadge": {
+          "prop": null,
+          "controls": "Badge"
+        },
+        "Badge": {
+          "prop": "badge",
+          "enabledBy": "hasBadge",
+          "note": "Exposed instance: a Badge element. In a disabled row the code makes it neutral subtle, as in Figma."
+        },
+        "hasDragHandle": {
+          "prop": null,
+          "note": "Design only: reordering is a later stage."
+        },
+        "expandable": {
+          "prop": null,
+          "controls": "items",
+          "note": "Code: `items` = the nested NavItem rows. The chevron shows when it is passed; the row is then a button, not a link."
+        },
+        "expanded": {
+          "map": {
+            "false": null,
+            "true": {
+              "prop": "isExpanded",
+              "value": true,
+              "note": "Or defaultExpanded; onExpandedChange."
+            }
+          }
+        },
+        "isNested": {
+          "prop": null,
+          "note": "Set by nesting: rows in `items` get the arrow."
+        }
+      },
+      "note": "React Aria Link, or Disclosure with `items`."
+    },
     "Field": {
       "status": "draft",
       "layer": "component",
