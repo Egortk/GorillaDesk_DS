@@ -1,5 +1,22 @@
 # @gorilladesk/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- af2e46b: Add DatePicker (one date or `range`, typed or chosen in a calendar), Calendar and CalendarPanel (two months, ready-made ranges). Dates are strings such as `"2026-12-22"`.
+- e926cc5: Add DurationInput (hours and minutes; value is a number of minutes, `minuteStep`, the same label props as every field). Long lists in Select and TimeInput now open at the selected option.
+- 81a483a: Every field has its own label props: `label`, `labelPosition`, `labelWidth`, `labelIcon`, `labelTrailing`, `description`, `errorMessage` (and the counter with `maxLength` on Input and TextArea). `Field` is now for rows of several elements: it is a named group, and its state also reaches Checkbox and Switch. PhoneInput and AddressInput get `isRequired`.
+- 0414157: Add SegmentedControl with SegmentedControlItem and SegmentedControlDivider (pick one of a few options: size md / sm, full width, lead icon, badge, danger option).
+- 943e472: Add Sidebar, SidebarSection and NavItem: side navigation with sections, icons, badges and nested rows.
+- f3daa2d: Add Switch (on/off setting: variant default / success, labelVariant colored, size md / sm, shape square / pill, label and description on the left).
+- 516b96a: Add TimeInput (12-hour time: hours, minutes and AM / PM; value is a 24-hour string, `minuteStep`, the same label props as every field). An open Select in an input group shows its whole focus ring.
+
+### Patch Changes
+
+- Updated dependencies [f3daa2d]
+  - @gorilladesk/tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
