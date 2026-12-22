@@ -1121,6 +1121,161 @@
         }
       }
     },
+    "SegmentedControl": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "4f3a0e12f3ca07ddf6be6dec2f1d4fa422daf2bf",
+        "nodeId": "472:2372",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "SegmentedControl",
+        "source": "packages/ui/src/components/SegmentedControl/SegmentedControl.tsx"
+      },
+      "props": {
+        "items": {
+          "prop": "children",
+          "slot": true,
+          "anyOf": [
+            "_segmentedItem",
+            "_segmentedDivider"
+          ],
+          "minItems": 2,
+          "note": "The selected item is set here: value + onChange, or defaultValue. Name the control with aria-label, or put it in a Field."
+        },
+        "size": {
+          "prop": "size",
+          "note": "Reaches every item and divider."
+        },
+        "fullWidth": {
+          "prop": "isFullWidth",
+          "map": {
+            "False": null,
+            "True": {
+              "prop": "isFullWidth",
+              "value": true
+            }
+          },
+          "note": "Items share the width equally."
+        },
+        "disabled": {
+          "map": {
+            "False": null,
+            "True": {
+              "prop": "isDisabled",
+              "value": true
+            }
+          }
+        }
+      }
+    },
+    "_segmentedItem": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "ce75e61b5d43448e029af3074adeff0f23aee4de",
+        "nodeId": "471:2061",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "SegmentedControlItem",
+        "source": "packages/ui/src/components/SegmentedControl/SegmentedControl.tsx"
+      },
+      "props": {
+        "hasLabel": {
+          "prop": null,
+          "controls": "label"
+        },
+        "label": {
+          "prop": "children",
+          "enabledBy": "hasLabel",
+          "note": "Without children pass aria-label."
+        },
+        "hasLeadIcon": {
+          "prop": null,
+          "controls": "leadIcon"
+        },
+        "leadIcon": {
+          "prop": "leadIcon",
+          "slot": true,
+          "enabledBy": "hasLeadIcon"
+        },
+        "hasBadge": {
+          "prop": "badge",
+          "slot": true,
+          "note": "The nested Badge with its own intent and emphasis: badge={<Badge intent=\"neutral\">16</Badge>}. Keep emphasis solid on the selected item: a subtle badge is dark on dark in Light."
+        },
+        "variant": {
+          "prop": "variant",
+          "map": {
+            "Default": {
+              "prop": "variant",
+              "value": "default"
+            },
+            "Danger": {
+              "prop": "variant",
+              "value": "danger"
+            }
+          },
+          "note": "danger = the option that turns the setting off as a whole; red only while selected."
+        },
+        "size": {
+          "prop": null,
+          "setBy": "SegmentedControl"
+        },
+        "isSelected": {
+          "prop": null,
+          "setBy": "SegmentedControl",
+          "note": "From value / defaultValue; the item has its own `value`, the option id."
+        },
+        "disabled": {
+          "map": {
+            "False": null,
+            "True": {
+              "prop": "isDisabled",
+              "value": true
+            }
+          },
+          "note": "On one item, or on the control for all."
+        },
+        "state": {
+          "map": {
+            "default": null,
+            "hover": null,
+            "active": null,
+            "focused": null
+          },
+          "note": "CSS. A selected item has no hover / active look; keyboard focus adds the ring to it."
+        }
+      }
+    },
+    "_segmentedDivider": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "8d360f8573b2dee703b58a214a7179c3747b16de",
+        "nodeId": "472:2370",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "SegmentedControlDivider",
+        "source": "packages/ui/src/components/SegmentedControl/SegmentedControl.tsx"
+      },
+      "props": {
+        "size": {
+          "prop": null,
+          "setBy": "SegmentedControl",
+          "note": "The divider stretches to the control height."
+        }
+      }
+    },
     "UserChip": {
       "status": "draft",
       "layer": "component",
