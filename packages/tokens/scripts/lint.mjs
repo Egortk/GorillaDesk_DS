@@ -52,7 +52,7 @@ for (const theme of ['light', 'dark']) {
   const EMPH = ['solid', 'subtle', 'transparent'], PROP = ['bg', 'border', 'text', 'icon'], STATE = ['default', 'hover', 'active', 'selected', 'disabled'];
   const LEVEL = ['strong', 'default', 'muted', 'faint'];
   // Components with their own tokens. Add the component here when it gets its first token.
-  const COMPONENTS = ['button', 'input', 'field', 'link', 'avatar', 'avatar-group', 'list-item', 'search-field', 'switch'];
+  const COMPONENTS = ['button', 'input', 'field', 'link', 'avatar', 'avatar-group', 'list-item', 'search-field', 'switch', 'tooltip'];
   const grammar = [
     new RegExp(`^color/interactive/(${INTENTS.join('|')})/(${EMPH.join('|')})/(${PROP.join('|')})/(${STATE.join('|')})$`),
     new RegExp(`^color/content/(${[...INTENTS.filter((i) => i !== 'neutral'), 'neutral', 'inverse'].join('|')})/(${PROP.join('|')})/(${LEVEL.join('|')})$`),
@@ -89,7 +89,7 @@ for (const theme of ['light', 'dark']) {
   for (const n of all.keys()) if (n.startsWith('spacing/')) {
     const key = n.slice(8).replace(/\//g, '-');
     if (containers.includes(key)) err(`${n}: --spacing-${key} would override max-w-${key}; use space/* for padding and gap`);
-    if (!/^(control|icon)\//.test(n.slice(8))) warn(`${n}: spacing/* is reserved for element sizes (control, icon)`);
+    if (!/^(control|icon|container)\//.test(n.slice(8))) warn(`${n}: spacing/* is reserved for element sizes (control, icon, container)`);
   }
 
   // border overlaps must cancel exactly one border: space/overlap/X == -border-width/X.

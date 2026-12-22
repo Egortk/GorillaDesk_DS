@@ -274,5 +274,17 @@
         "$value": "{spacing.control.width.3xs}"
       }
     }
+  },
+  "tooltip": {
+    "max-width": {
+      "$type": "dimension",
+      "$description": "A longer tooltip text wraps at this width.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "components/size"
+        }
+      },
+      "$value": "{spacing.container.xs}"
+    }
   }
 }

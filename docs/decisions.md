@@ -5,6 +5,10 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | **Tooltip** has no variants, states or arrow. `TooltipTrigger` waits 500 ms on hover (React Aria: 1500); keyboard focus shows it at once. | Designer's choice for the look. 1.5 s feels broken on icon buttons; half a second still avoids flicker when the pointer passes by. |
+| 2026-12-22 | "?" next to a label = `info` on every field and NavItem (internal InfoTip, not exported). It is a button: shows the tooltip at once on hover, on focus and on press. Replaces the 2026-12-07 deferral. | The icon has no other purpose, so no delay. React Aria tooltips do not open on touch; the press does it there. |
+| 2026-12-22 | In NavItem the "?" is a sibling of the link, right after the label, and still works in a disabled row. | A button inside a link is invalid HTML. The hint may say why the row is disabled. |
+| 2026-12-22 | New width tokens: `spacing/container/xs` (320 px) and `tooltip/max-width` over it. | Control widths end at 200 px; floating surfaces need their own scale (dialogs will use it too). |
 | 2026-12-22 | Side navigation is `Sidebar` + `SidebarSection` + `NavItem`: a list of links, not a Menu or tabs. | The rows open pages: new tab, Back and screen readers work as for any link. `Menu` is for actions. |
 | 2026-12-22 | A NavItem with nested rows (`items`) only opens and closes them; it has no page of its own. | One click area with one meaning; a second button in the row is not needed. |
 | 2026-12-22 | The nested list opens by itself when a row in it becomes the current page; the user can close it again. | The menu must show where the user is. |

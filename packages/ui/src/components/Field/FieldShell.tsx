@@ -2,6 +2,7 @@ import { Children, useContext, useId, useLayoutEffect, useMemo, useRef, useState
 import { cx } from '../../lib/cx';
 import { FieldContext, type FieldContextValue } from '../../lib/field';
 import { ICON_SLOT } from '../../lib/styles';
+import { InfoTip } from '../Tooltip/InfoTip';
 import type { CountedFieldProps, FieldLabelPosition, FieldLabelWidth } from './labelProps';
 
 /** Figma field/label-width/* via the label column. Class names written out in full so Tailwind can find them. */
@@ -24,7 +25,7 @@ function focusField(content: HTMLElement | null) {
 }
 
 /**
- * Internal (Figma `_field-label`): icon, label, required marker, trailing slot. No states: the field shows them.
+ * Internal (Figma `_field-label`): icon, label, required marker, "?" with a tooltip, trailing slot. No states: the field shows them.
  * The label text does not wrap and the marker follows it (decisions 2026-12-07).
  */
 function FieldLabel({
@@ -32,6 +33,7 @@ function FieldLabel({
   position,
   labelWidth,
   icon,
+  info,
   trailing,
   isRequired,
   onPress,
@@ -41,6 +43,7 @@ function FieldLabel({
   position: FieldLabelPosition;
   labelWidth: FieldLabelWidth;
   icon?: ReactNode;
+  info?: ReactNode;
   trailing?: ReactNode;
   isRequired?: boolean;
   onPress: () => void;
@@ -62,6 +65,7 @@ function FieldLabel({
         </span>
         {/* Screen readers get "required" from the field (isRequired). */}
         {isRequired && <span aria-hidden className="font-ui text-body-md font-normal text-field-required-default">*</span>}
+        {info != null && <InfoTip labelId={id}>{info}</InfoTip>}
       </div>
       {trailing != null && <div className="flex shrink-0 items-center">{trailing}</div>}
     </div>
@@ -147,6 +151,7 @@ export function FieldShell({
   labelPosition = 'top',
   labelWidth = 'sm',
   labelIcon,
+  info,
   labelTrailing,
   isRequired,
   description,
@@ -205,6 +210,7 @@ export function FieldShell({
           position={labelPosition}
           labelWidth={labelWidth}
           icon={labelIcon}
+          info={info}
           trailing={labelTrailing}
           isRequired={isRequired}
           onPress={() => focusField(ref.current)}
@@ -268,7 +274,7 @@ export function LabelledField({
   /** The control shows errorMessage itself when there is no label or description (CheckboxGroup, RadioGroup). */
   ownError?: boolean;
 }) {
-  const { label, labelPosition, labelWidth, labelIcon, labelTrailing, description, errorMessage, counterLabel, ...control } = props;
+  const { label, labelPosition, labelWidth, labelIcon, info, labelTrailing, description, errorMessage, counterLabel, ...control } = props;
   const labelled = 'label' in props || 'description' in props || (!ownError && 'errorMessage' in props);
   if (!labelled) return <Control {...control} {...(ownError && { errorMessage })} />;
 
@@ -276,7 +282,7 @@ export function LabelledField({
   const { isRequired, isDisabled, isReadOnly, maxLength } = rest;
   return (
     <FieldShell
-      {...{ label, labelPosition, labelWidth, labelIcon, labelTrailing, description, errorMessage, counterLabel }}
+      {...{ label, labelPosition, labelWidth, labelIcon, info, labelTrailing, description, errorMessage, counterLabel }}
       {...{ isRequired, isDisabled, isReadOnly, isInvalid, maxLength, className }}
     >
       <Control {...rest} />

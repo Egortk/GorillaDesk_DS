@@ -138,7 +138,7 @@ export const Nested: Story = {
   ),
 };
 
-/** Trailing content, long labels, rows without an icon, a section without a title. */
+/** Trailing content, "?" with a tooltip, long labels, rows without an icon, a section without a title. */
 export const Content: Story = {
   render: () => (
     <Sidebar aria-label="Customers">
@@ -150,6 +150,18 @@ export const Content: Story = {
           Leads
         </NavItem>
         <NavItem href="#long" icon={<AccountIcon />} badge={count(7)}>
+          Agreements expiring in less than 60 days
+        </NavItem>
+        <NavItem href="#info" icon={<AccountIcon />} info="Customers without a visit in the last 12 months" badge={count(4)}>
+          Inactive
+        </NavItem>
+        <NavItem href="#info-selected" icon={<AccountIcon />} info="Customers with an active agreement" isSelected>
+          Agreements
+        </NavItem>
+        <NavItem href="#info-disabled" icon={<AccountIcon />} info="Ask an administrator for access" isDisabled>
+          Archive
+        </NavItem>
+        <NavItem info="Lists that your team shares" items={<NavItem href="#shared">Shared</NavItem>}>
           Agreements expiring in less than 60 days
         </NavItem>
       </SidebarSection>

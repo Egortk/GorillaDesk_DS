@@ -752,6 +752,7 @@
   --spacing-icon-xl: 2.5rem;
   --spacing-icon-2xl: 3rem;
   --spacing-icon-2xs: 0.75rem;
+  --spacing-container-xs: 20rem;
   --radius-md: 0.25rem;
   --radius-sm: 0.125rem;
   --radius-xs: 0.0625rem;
@@ -875,6 +876,7 @@
   --field-label-width-xl: var(--spacing-control-width-xl);
   --switch-track-width-md: var(--spacing-control-width-2xs);
   --switch-track-width-sm: var(--spacing-control-width-3xs);
+  --tooltip-max-width: var(--spacing-container-xs);
   --shadow-container: 0 0 1px 0 var(--color-environment-shadow-8), 0 0 2px 0 var(--color-environment-shadow-4), 0 0 3px 0 var(--color-environment-shadow-6);
   --shadow-elevation: 0 10px 49px 0 var(--color-environment-shadow-7), 0 8px 24px 0 var(--color-environment-shadow-3), 0 3px 8px 0 var(--color-environment-shadow-8), 0 2px 2px 0 var(--color-environment-shadow-4), 0 0 1px 0 var(--color-environment-shadow-17);
   --shadow-interactive-default: 0 0 1px 0 var(--color-environment-shadow-8), 0 1px 2px 0 var(--color-environment-shadow-4), 0 1px 3px 0 var(--color-environment-shadow-6);
