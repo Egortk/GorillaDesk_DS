@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { ListBoxItem } from 'react-aria-components';
 import { cx } from '../../lib/cx';
-import { BG_SELECTED, BG_UNSELECTED } from './ListBoxItem';
+import { BG_SELECTED } from './ListBoxItem';
+import { BG_UNSELECTED } from './listItem';
 
 /**
  * Internal: a row of the small menus (hours, minutes, month, year). As in Figma, the chosen row is marked by its

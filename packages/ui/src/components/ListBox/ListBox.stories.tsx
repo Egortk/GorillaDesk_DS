@@ -5,8 +5,10 @@ import { UserAvatar } from '../Avatar/UserAvatar';
 import { Badge } from '../Badge/Badge';
 import { Tag } from '../Tag/Tag';
 import { UserChip } from '../UserChip/UserChip';
-import { ListBox } from './ListBox';
+import { ListBox, ListBoxSection } from './ListBox';
 import { ListBoxItem } from './ListBoxItem';
+import { ListHeader } from './ListHeader';
+import { ListSeparator } from './ListSeparator';
 
 const meta = {
   title: 'Components/ListBox',
@@ -86,5 +88,27 @@ export const Content: Story = {
       </ListBoxItem>
       <ListBoxItem id="long">A very long option label that does not fit on one line and truncates</ListBoxItem>
     </ListBox>
+  ),
+};
+
+/** Groups of options: ListBoxSection with a ListHeader; ListSeparator between groups runs edge to edge. */
+export const Sections: Story = {
+  render: () => (
+    <div className="w-60 rounded-lg bg-environment-surface-overlay shadow-elevation">
+      <ListBox aria-label="Technician" selectionMode="single" defaultSelectedKeys={['zane']}>
+        <ListBoxSection>
+          <ListHeader>Recent</ListHeader>
+          <ListBoxItem id="zane">Zane Cooper</ListBoxItem>
+          <ListBoxItem id="rebecca">Rebecca Moore</ListBoxItem>
+        </ListBoxSection>
+        <ListBoxSection>
+          <ListHeader>All technicians</ListHeader>
+          <ListBoxItem id="alex">Alex Tran</ListBoxItem>
+          <ListBoxItem id="maria">Maria Lopez</ListBoxItem>
+        </ListBoxSection>
+        <ListSeparator />
+        <ListBoxItem id="unassigned">Unassigned</ListBoxItem>
+      </ListBox>
+    </div>
   ),
 };
