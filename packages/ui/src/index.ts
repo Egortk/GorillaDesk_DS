@@ -41,6 +41,10 @@ export { InputGroup, type InputGroupProps } from './components/InputGroup/InputG
 export { PhoneInput, formatPhone, type PhoneInputProps } from './components/PhoneInput/PhoneInput';
 export { TimeInput, type TimeInputProps } from './components/TimeInput/TimeInput';
 export { DurationInput, type DurationInputProps } from './components/DurationInput/DurationInput';
+export { Calendar, type CalendarProps } from './components/Calendar/Calendar';
+export { CalendarPanel, type CalendarPanelProps } from './components/Calendar/CalendarPanel';
+export { DatePicker, type DatePickerProps } from './components/DatePicker/DatePicker';
+export type { DateLimits, DateRange, DateRangePreset } from './lib/date';
 export { TextArea, type TextAreaProps, type TextAreaVariant } from './components/TextArea/TextArea';
 export { Field, type FieldProps } from './components/Field/Field';
 export type { CountedFieldProps, FieldLabelPosition, FieldLabelProps, FieldLabelWidth, LabelledFieldProps } from './components/Field/labelProps';

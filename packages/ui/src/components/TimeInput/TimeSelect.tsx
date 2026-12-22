@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { Button, ListBoxItem, Select, SelectValue, type Key } from 'react-aria-components';
+import { Button, Select, SelectValue, type Key } from 'react-aria-components';
 import { cx } from '../../lib/cx';
 import { SELECT_FRAME, SELECT_FRAME_OPEN, SELECT_FOCUS_RING, SELECT_ICON, SELECT_ICON_OPEN, SELECT_VALUE_TEXT, SelectArrow, type SelectMode } from '../../lib/select';
 import { ICON_SLOT } from '../../lib/styles';
 import { GROUP_ITEM_LAYERS } from '../InputGroup/InputGroup';
 import { ListBox } from '../ListBox/ListBox';
-import { BG_SELECTED, BG_UNSELECTED } from '../ListBox/ListBoxItem';
+import { PlainOption } from '../ListBox/PlainOption';
 import { Popover } from '../Popover/Popover';
 
 // Parts shared by TimeInput and DurationInput. Not exported from the package.
@@ -78,20 +78,9 @@ export function TimeSelect({
             <Popover placement="bottom start">
               <ListBox>
                 {options.map((n) => (
-                  // As in Figma, the chosen number is marked by its background only: a check does not fit this width.
-                  <ListBoxItem
-                    key={n}
-                    id={n}
-                    textValue={pad(n)}
-                    className={({ isSelected }) =>
-                      cx(
-                        'flex h-control-height-md shrink-0 cursor-default items-center rounded-(--list-item-radius) px-(--list-item-padding-x) font-ui text-label-md text-interactive-neutral-transparent-text-default tabular-nums outline-none',
-                        isSelected ? BG_SELECTED : BG_UNSELECTED,
-                      )
-                    }
-                  >
+                  <PlainOption key={n} id={n} textValue={pad(n)}>
                     {pad(n)}
-                  </ListBoxItem>
+                  </PlainOption>
                 ))}
               </ListBox>
             </Popover>

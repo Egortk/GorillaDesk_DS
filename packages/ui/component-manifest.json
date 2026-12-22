@@ -2175,6 +2175,258 @@
       "props": {},
       "note": "Popover + ListBox, 00–55; the step is minuteStep. Shared by TimeInput and DurationInput."
     },
+    "Calendar": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "Calendar",
+        "key": "c2588a6e9db7e00ac63847f3ee08ec124492940b",
+        "nodeId": "501:13356",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Calendar",
+        "source": "packages/ui/src/components/Calendar/Calendar.tsx"
+      },
+      "props": {
+        "range": {
+          "prop": "range",
+          "map": {
+            "false": null,
+            "true": {
+              "prop": "range",
+              "value": true
+            }
+          }
+        },
+        "fullWidth": {
+          "prop": "isFullWidth",
+          "map": {
+            "false": null,
+            "true": {
+              "prop": "isFullWidth",
+              "value": true
+            }
+          }
+        }
+      },
+      "extraProps": [
+        "value",
+        "defaultValue",
+        "onChange",
+        "minValue",
+        "maxValue",
+        "isDateUnavailable",
+        "today",
+        "locale",
+        "isDisabled",
+        "isReadOnly",
+        "autoFocus"
+      ],
+      "note": "Dates are strings, 2026-12-22; a range is { start, end }. Weekday names are always Sun, Mon (Figma fullWidth=true draws Su, Mo)."
+    },
+    "CalendarPanel": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "CalendarPanel",
+        "key": "6f2fe687db637ac211e21725a7726a307aefc945",
+        "nodeId": "502:15578",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "CalendarPanel",
+        "source": "packages/ui/src/components/Calendar/CalendarPanel.tsx"
+      },
+      "props": {
+        "rangePresetList": {
+          "prop": "rangePresetList",
+          "note": "true / false, or an array of { label, start, end } instead of the default list. Only with range."
+        },
+        "secondCalendar": {
+          "prop": "secondCalendar",
+          "note": "Default: true with range, false for one date."
+        }
+      },
+      "extraProps": [
+        "range",
+        "value",
+        "defaultValue",
+        "onChange",
+        "minValue",
+        "maxValue",
+        "isDateUnavailable",
+        "today",
+        "locale",
+        "isDisabled",
+        "isReadOnly",
+        "autoFocus"
+      ],
+      "note": "Rows of the list look like Figma MenuItem but are buttons in a toolbar: MenuItem works only inside a menu."
+    },
+    "DatePicker": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "Date Picker",
+        "key": "da9f2de872ec0828d7098e1d9ca2f9bde9cfafbe",
+        "nodeId": "489:8496",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "DatePicker",
+        "source": "packages/ui/src/components/DatePicker/DatePicker.tsx"
+      },
+      "props": {
+        "startDate": {
+          "prop": "value",
+          "note": "The date, or value.start with range."
+        },
+        "endDate": {
+          "prop": "value",
+          "note": "value.end with range."
+        },
+        "range": {
+          "prop": "range",
+          "map": {
+            "false": null,
+            "true": {
+              "prop": "range",
+              "value": true
+            }
+          }
+        },
+        "variant": {
+          "prop": "variant"
+        },
+        "filled": {
+          "prop": null,
+          "note": "Follows from the value."
+        },
+        "state": {
+          "map": {
+            "default": null,
+            "hover": null,
+            "focused": null,
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            },
+            "readonly": {
+              "prop": "isReadOnly",
+              "value": true
+            },
+            "invalid": {
+              "prop": "isInvalid",
+              "value": true
+            },
+            "invalid-hover": null,
+            "invalid-focused": null
+          }
+        }
+      },
+      "extraProps": [
+        "defaultValue",
+        "onChange",
+        "minValue",
+        "maxValue",
+        "isDateUnavailable",
+        "today",
+        "locale",
+        "secondCalendar",
+        "rangePresetList",
+        "isRequired",
+        "autoFocus",
+        "isOpen",
+        "onOpenChange",
+        "label",
+        "labelPosition",
+        "labelWidth",
+        "labelIcon",
+        "labelTrailing",
+        "description",
+        "errorMessage"
+      ],
+      "note": "The popover is CalendarPanel. While it is open the field keeps the focused look."
+    },
+    "_dayButton": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "_dayButton",
+        "key": "f429dfe50f233dc38c064057d91fd94cc06bbff1",
+        "nodeId": "498:11106",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "Day",
+        "source": "packages/ui/src/components/Calendar/CalendarBase.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "All properties follow from the date, the value and React Aria states."
+    },
+    "_columnLabel": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "_columnLabel",
+        "key": "024b1dd2545d1d378650ecc089132c1cca0ee0c7",
+        "nodeId": "499:11607",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "Month",
+        "source": "packages/ui/src/components/Calendar/CalendarBase.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Weekday names from the locale."
+    },
+    "_menuMonthSelect": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "_menuMonthSelect",
+        "key": "873bad9150377af6b3a085d6a29269f7978564f8",
+        "nodeId": "507:19281",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "HeaderSelect",
+        "source": "packages/ui/src/components/Calendar/CalendarBase.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Month names from the locale; months outside the limits are disabled."
+    },
+    "_menuYearSelect": {
+      "status": "draft",
+      "layer": "internal",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "name": "_menuYearSelect",
+        "key": "e51e991cf7761efdf93cda931a2385a3455be2af",
+        "nodeId": "507:19499",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "name": "HeaderSelect",
+        "source": "packages/ui/src/components/Calendar/CalendarBase.tsx",
+        "exported": false
+      },
+      "props": {},
+      "note": "Ten years before and after the year shown, cut by minValue / maxValue."
+    },
     "Field": {
       "status": "draft",
       "layer": "component",
@@ -2203,6 +2455,7 @@
             "PhoneInput",
             "TimeInput",
             "DurationInput",
+            "DatePicker",
             "CheckboxGroup",
             "RadioGroup"
           ]
@@ -2288,6 +2541,7 @@
             "PhoneInput",
             "TimeInput",
             "DurationInput",
+            "DatePicker",
             "CheckboxGroup",
             "RadioGroup"
           ]
