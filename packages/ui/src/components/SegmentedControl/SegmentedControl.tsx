@@ -121,7 +121,7 @@ export function SegmentedControlItem({ value, children, leadIcon, badge, variant
             </span>
           )}
           {children != null && (
-            <span className={cx('z-1 min-w-0 truncate', BODY_SIZE[size].label, isSelected ? 'text-interactive-subsidiary-solid-text-default' : LABEL)}>{children}</span>
+            <span data-segment-label className={cx('z-1 min-w-0 truncate', BODY_SIZE[size].label, isSelected ? 'text-interactive-subsidiary-solid-text-default' : LABEL)}>{children}</span>
           )}
           {badge != null && <span className="z-1 flex shrink-0 pr-(--space-xs) pl-(--space-2xs)">{badge}</span>}
           {/* Above the neighbours: the ring is wider than the gap between two items. */}

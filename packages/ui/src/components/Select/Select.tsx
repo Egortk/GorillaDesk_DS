@@ -7,6 +7,7 @@ import {
   type SelectProps as RACSelectProps,
 } from 'react-aria-components';
 import { cx } from '../../lib/cx';
+import { SELECT_FRAME, SELECT_FRAME_OPEN, SELECT_FOCUS_RING, SELECT_ICON, SELECT_ICON_OPEN, SELECT_VALUE_TEXT, SelectArrow, type SelectMode } from '../../lib/select';
 import { ICON_SLOT } from '../../lib/styles';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
 import { LabelledField } from '../Field/FieldShell';
@@ -49,53 +50,6 @@ export interface SelectProps<T extends object, M extends SelectionMode = 'single
   /** Look of the "+N" counter when values do not fit (inline only). Use pill with UserChip values. */
   moreKind?: SelectMoreKind;
   className?: string;
-}
-
-type Mode = 'normal' | 'invalid' | 'readonly' | 'disabled';
-
-// Class names are written out in full so Tailwind can find them. The trigger Button is the "group".
-// Hover applies only while not focused; keyboard focus and the open list both use the focused look.
-const FRAME: Record<Mode, string> = {
-  normal:
-    'bg-input-bg-default inset-ring-input-border-default data-hovered:not-data-focus-visible:bg-input-bg-hover data-hovered:not-data-focus-visible:inset-ring-input-border-hover data-focus-visible:bg-input-bg-focus data-focus-visible:inset-ring-input-border-focus',
-  invalid:
-    'bg-input-bg-invalid inset-ring-input-border-invalid data-hovered:not-data-focus-visible:bg-input-bg-invalid-hover data-hovered:not-data-focus-visible:inset-ring-input-border-invalid-hover data-focus-visible:bg-input-bg-invalid-focus data-focus-visible:inset-ring-input-border-invalid-focus',
-  readonly: 'bg-input-bg-readonly inset-ring-input-border-readonly',
-  disabled: 'bg-input-bg-disabled inset-ring-input-border-disabled',
-};
-const FRAME_OPEN: Record<'normal' | 'invalid', string> = {
-  normal: 'bg-input-bg-focus inset-ring-input-border-focus shadow-interactive-focus',
-  invalid: 'bg-input-bg-invalid-focus inset-ring-input-border-invalid-focus shadow-interactive-focus-invalid',
-};
-const FOCUS_RING: Record<Mode, string> = {
-  normal: 'data-focus-visible:shadow-interactive-focus',
-  invalid: 'data-focus-visible:shadow-interactive-focus-invalid',
-  readonly: 'data-focus-visible:shadow-interactive-focus',
-  disabled: '',
-};
-const ICON: Record<Mode, string> = {
-  normal:
-    'text-input-icon-default group-data-hovered:not-group-data-focus-visible:text-input-icon-hover group-data-focus-visible:text-input-icon-focus',
-  invalid:
-    'text-input-icon-invalid group-data-hovered:not-group-data-focus-visible:text-input-icon-invalid-hover group-data-focus-visible:text-input-icon-invalid-focus',
-  readonly: 'text-input-icon-readonly',
-  disabled: 'text-input-icon-disabled',
-};
-const ICON_OPEN: Record<'normal' | 'invalid', string> = { normal: 'text-input-icon-focus', invalid: 'text-input-icon-invalid-focus' };
-const VALUE_TEXT: Record<Mode, string> = {
-  normal: 'text-input-text-value',
-  invalid: 'text-input-text-value',
-  readonly: 'text-input-text-readonly',
-  disabled: 'text-input-text-disabled',
-};
-
-/** Internal (Figma `_select-arrow`): chevron, down when closed and up when open. The 1.3 px stroke is icon geometry. */
-function Arrow({ isOpen }: { isOpen: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" className={cx('size-full', isOpen && 'rotate-180')}>
-      <path d="M8.5 10.5L12 14L15.5 10.5" />
-    </svg>
-  );
 }
 
 /** Internal (Figma `_more`): "+N" for values that do not fit. Not a Tag in a TagGroup, just a label. */
@@ -186,7 +140,7 @@ function SelectControl<T extends object, M extends SelectionMode = 'single'>(sel
   ...props
   } = useFieldProps(selectProps, ['isDisabled', 'isInvalid', 'isReadOnly', 'isRequired']);
   const { isDisabled, isInvalid } = props;
-  const mode: Mode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
+  const mode: SelectMode = isDisabled ? 'disabled' : isReadOnly ? 'readonly' : isInvalid ? 'invalid' : 'normal';
   // Read-only: keep the first value and never open.
   const [frozen] = useState(() => props.value ?? props.defaultValue);
   const readOnlyProps = isReadOnly ? { value: frozen, onChange: () => {}, isOpen: false, onOpenChange: () => {} } : {};
@@ -203,11 +157,11 @@ function SelectControl<T extends object, M extends SelectionMode = 'single'>(sel
               className={cx(
                 'group relative flex min-h-control-height-md w-full items-center px-(--input-padding-x) text-start outline-none inset-ring-(length:--border-width-md)',
                 mode === 'disabled' ? 'cursor-default' : 'cursor-pointer',
-                open ? FRAME_OPEN[mode as 'normal' | 'invalid'] : cx(FRAME[mode], FOCUS_RING[mode]),
+                open ? SELECT_FRAME_OPEN[mode as 'normal' | 'invalid'] : cx(SELECT_FRAME[mode], SELECT_FOCUS_RING[mode]),
                 variant === 'box' && cx('rounded-md', !open && mode !== 'disabled' && 'shadow-interactive-default'),
               )}
             >
-              {icon && <span aria-hidden className={cx(ICON_SLOT, open ? ICON_OPEN[mode as 'normal' | 'invalid'] : ICON[mode])}>{icon}</span>}
+              {icon && <span aria-hidden className={cx(ICON_SLOT, open ? SELECT_ICON_OPEN[mode as 'normal' | 'invalid'] : SELECT_ICON[mode])}>{icon}</span>}
               <SelectValue<T>
                 className={cx(
                   'flex min-w-0 flex-1 items-center gap-(--space-2xs) py-(--space-xs) pe-(--input-label-inset)',
@@ -217,7 +171,7 @@ function SelectControl<T extends object, M extends SelectionMode = 'single'>(sel
                 {({ isPlaceholder, selectedText, state }) => {
                   const text = 'truncate px-(--space-xs) font-ui text-body-md font-normal';
                   if (isPlaceholder) return <span className={cx(text, 'text-input-text-placeholder')}>{placeholder}</span>;
-                  if (state.selectionManager.selectionMode !== 'multiple') return <span className={cx(text, VALUE_TEXT[mode])}>{selectedText}</span>;
+                  if (state.selectionManager.selectionMode !== 'multiple') return <span className={cx(text, SELECT_VALUE_TEXT[mode])}>{selectedText}</span>;
                   const options: SelectedOption<T>[] = [...state.selectionManager.selectedKeys].map((key) => {
                     const node = state.collection.getItem(key);
                     return { key, textValue: node?.textValue ?? String(key), value: (node?.value as T) ?? null };
@@ -231,8 +185,8 @@ function SelectControl<T extends object, M extends SelectionMode = 'single'>(sel
                   ));
                 }}
               </SelectValue>
-              <span aria-hidden className={cx(ICON_SLOT, open ? ICON_OPEN[mode as 'normal' | 'invalid'] : ICON[mode])}>
-                <Arrow isOpen={open} />
+              <span aria-hidden className={cx(ICON_SLOT, open ? SELECT_ICON_OPEN[mode as 'normal' | 'invalid'] : SELECT_ICON[mode])}>
+                <SelectArrow isOpen={open} />
               </span>
             </Button>
             <Popover placement="bottom start">

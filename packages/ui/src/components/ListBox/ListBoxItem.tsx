@@ -22,9 +22,9 @@ export interface ListBoxItemProps<T> extends Omit<RACListBoxItemProps<T>, 'child
 }
 
 // Hover and keyboard focus look the same in a list (Figma state=hover): focus is virtual, the row is the control.
-const BG_UNSELECTED =
+export const BG_UNSELECTED =
   'data-hovered:not-data-pressed:bg-list-item-bg-default-hover data-focused:not-data-pressed:bg-list-item-bg-default-hover data-pressed:bg-list-item-bg-default-active';
-const BG_SELECTED =
+export const BG_SELECTED =
   'bg-list-item-bg-selected-default data-hovered:not-data-pressed:bg-list-item-bg-selected-hover data-focused:not-data-pressed:bg-list-item-bg-selected-hover data-pressed:bg-list-item-bg-selected-active';
 
 const CHECK_COLOR =

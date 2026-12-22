@@ -39,6 +39,7 @@ export { Select, type SelectedOption, type SelectMoreKind, type SelectProps, typ
 export { AddressInput, type Address, type AddressField, type AddressInputProps } from './components/AddressInput/AddressInput';
 export { InputGroup, type InputGroupProps } from './components/InputGroup/InputGroup';
 export { PhoneInput, formatPhone, type PhoneInputProps } from './components/PhoneInput/PhoneInput';
+export { TimeInput, type TimeInputProps } from './components/TimeInput/TimeInput';
 export { TextArea, type TextAreaProps, type TextAreaVariant } from './components/TextArea/TextArea';
 export { Field, type FieldProps } from './components/Field/Field';
 export type { CountedFieldProps, FieldLabelPosition, FieldLabelProps, FieldLabelWidth, LabelledFieldProps } from './components/Field/labelProps';
