@@ -1,16 +1,10 @@
 import { useState } from 'react';
-import { Button, ListBoxItem, Select, SelectValue, type Key } from 'react-aria-components';
-import { cx } from '../../lib/cx';
 import { FieldBoundary, useFieldProps } from '../../lib/field';
-import { SELECT_FRAME, SELECT_FRAME_OPEN, SELECT_FOCUS_RING, SELECT_ICON, SELECT_ICON_OPEN, SELECT_VALUE_TEXT, SelectArrow, type SelectMode } from '../../lib/select';
-import { ICON_SLOT } from '../../lib/styles';
+import type { SelectMode } from '../../lib/select';
 import { LabelledField } from '../Field/FieldShell';
 import type { LabelledFieldProps } from '../Field/labelProps';
-import { GROUP_ITEM_LAYERS } from '../InputGroup/InputGroup';
-import { ListBox } from '../ListBox/ListBox';
-import { BG_SELECTED, BG_UNSELECTED } from '../ListBox/ListBoxItem';
-import { Popover } from '../Popover/Popover';
 import { SegmentedControl, SegmentedControlItem } from '../SegmentedControl/SegmentedControl';
+import { TimeGroup, TimeSelect, minuteOptions, pad } from './TimeSelect';
 
 export interface TimeInputProps extends LabelledFieldProps {
   /** Controlled time as a 24-hour string, "14:30" for 02:30 PM; null = empty. */
@@ -43,7 +37,6 @@ interface Parts {
 
 const EMPTY: Parts = { hour: null, minute: 0, period: 'am' };
 const HOURS = Array.from({ length: 12 }, (_, i) => i + 1);
-const pad = (n: number) => String(n).padStart(2, '0');
 
 /** "14:30" (seconds are ignored) → 2, 30, pm. Anything that is not a time of day is an empty field. */
 function parseTime(value: string | null | undefined): Parts | null {
@@ -57,95 +50,6 @@ function parseTime(value: string | null | undefined): Parts | null {
 
 function formatTime(hour: number, minute: number, period: Period) {
   return `${pad((hour % 12) + (period === 'pm' ? 12 : 0))}:${pad(minute)}`;
-}
-
-function minuteOptions(step: number, current: number) {
-  const safeStep = Math.max(1, Math.floor(step) || 1);
-  const options = Array.from({ length: Math.ceil(60 / safeStep) }, (_, i) => i * safeStep);
-  return options.includes(current) ? options : [...options, current].sort((a, b) => a - b);
-}
-
-/** Internal (Figma `_timeSelect` with `_menuHours` / `_menuMinutes`): two digits, the unit and a menu of numbers. */
-function TimeSelect({
-  label,
-  unit,
-  options,
-  value,
-  onChange,
-  mode,
-  isRequired,
-  className,
-}: {
-  label: string;
-  unit: string;
-  options: number[];
-  value: number | null;
-  onChange: (value: number) => void;
-  mode: SelectMode;
-  isRequired?: boolean;
-  className?: string;
-}) {
-  const isReadOnly = mode === 'readonly';
-  return (
-    <Select
-      // An empty hour looks like 00; only the name tells it apart.
-      aria-label={value === null ? `${label}, not selected` : label}
-      value={value}
-      onChange={(key: Key | null) => {
-        if (key != null && !isReadOnly) onChange(Number(key));
-      }}
-      isDisabled={mode === 'disabled'}
-      isInvalid={mode === 'invalid'}
-      isRequired={isRequired}
-      {...(isReadOnly && { isOpen: false, onOpenChange: () => {} })}
-      className="shrink-0"
-    >
-      {({ isOpen }) => {
-        const open = isOpen && (mode === 'normal' || mode === 'invalid') ? mode : null;
-        return (
-          <>
-            <Button
-              className={cx(
-                'group relative flex h-control-height-md items-center gap-(--space-2xs) ps-(--space-md) pe-(--input-label-inset) font-ui text-body-md font-normal whitespace-nowrap outline-none inset-ring-(length:--border-width-md)',
-                mode === 'disabled' ? 'cursor-default' : 'cursor-pointer',
-                open ? SELECT_FRAME_OPEN[open] : cx(SELECT_FRAME[mode], SELECT_FOCUS_RING[mode]),
-                className,
-              )}
-            >
-              {/* The unit is part of the value, so the accessible name contains the visible text: "09 h Hours". */}
-              <SelectValue className={cx('flex items-center gap-(--space-2xs) tabular-nums', SELECT_VALUE_TEXT[mode])}>
-                <span>{pad(value ?? 0)}</span>
-                <span className={mode === 'disabled' ? 'text-input-text-disabled' : 'text-input-text-placeholder'}>{unit}</span>
-              </SelectValue>
-              <span aria-hidden className={cx(ICON_SLOT, open ? SELECT_ICON_OPEN[open] : SELECT_ICON[mode])}>
-                <SelectArrow isOpen={open !== null} />
-              </span>
-            </Button>
-            <Popover placement="bottom start">
-              <ListBox>
-                {options.map((n) => (
-                  // As in Figma, the chosen number is marked by its background only: a check does not fit this width.
-                  <ListBoxItem
-                    key={n}
-                    id={n}
-                    textValue={pad(n)}
-                    className={({ isSelected }) =>
-                      cx(
-                        'flex h-control-height-md shrink-0 cursor-default items-center rounded-(--list-item-radius) px-(--list-item-padding-x) font-ui text-label-md text-interactive-neutral-transparent-text-default tabular-nums outline-none',
-                        isSelected ? BG_SELECTED : BG_UNSELECTED,
-                      )
-                    }
-                  >
-                    {pad(n)}
-                  </ListBoxItem>
-                ))}
-              </ListBox>
-            </Popover>
-          </>
-        );
-      }}
-    </Select>
-  );
 }
 
 function TimeInputControl(timeProps: Omit<TimeInputProps, keyof LabelledFieldProps>) {
@@ -184,18 +88,12 @@ function TimeInputControl(timeProps: Omit<TimeInputProps, keyof LabelledFieldPro
 
   return (
     <FieldBoundary>
-      <div
-        role="group"
-        aria-label={ariaLabelledby ? undefined : ariaLabel}
+      <TimeGroup
+        aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         aria-describedby={ariaDescribedby}
-        // InputGroup's joining rules, but the parts keep their own width instead of sharing the row.
-        className={cx(
-          'isolate flex w-fit rounded-md [&>:not(template)~:not(template)]:ms-(--space-overlap-md)',
-          GROUP_ITEM_LAYERS,
-          !isStatic && 'shadow-interactive-default',
-          className,
-        )}
+        isStatic={isStatic}
+        className={className}
       >
         <TimeSelect
           label="Hours"
@@ -220,7 +118,7 @@ function TimeInputControl(timeProps: Omit<TimeInputProps, keyof LabelledFieldPro
           <SegmentedControlItem value="am">AM</SegmentedControlItem>
           <SegmentedControlItem value="pm">PM</SegmentedControlItem>
         </SegmentedControl>
-      </div>
+      </TimeGroup>
     </FieldBoundary>
   );
 }

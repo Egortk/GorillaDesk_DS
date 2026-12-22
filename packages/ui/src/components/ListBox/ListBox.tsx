@@ -10,5 +10,6 @@ export interface ListBoxProps<T> extends Omit<RACListBoxProps<T>, 'className' | 
  * Inside Select it comes built in. On its own, give it aria-label and a selectionMode.
  */
 export function ListBox<T extends object>({ className, ...props }: ListBoxProps<T>) {
-  return <RACListBox {...props} className={cx('flex flex-col gap-(--space-3xs) p-(--space-xs) outline-none', className)} />;
+  // The list scrolls, not the popover around it: React Aria brings the selected option into view only inside the list.
+  return <RACListBox {...props} className={cx('flex min-h-0 flex-col gap-(--space-3xs) overflow-y-auto p-(--space-xs) outline-none', className)} />;
 }

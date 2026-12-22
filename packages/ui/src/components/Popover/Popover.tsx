@@ -8,7 +8,7 @@ export interface PopoverProps extends Omit<RACPopoverProps, 'className' | 'style
 /**
  * Floating surface anchored to a trigger (Figma `Popover`): overlay background, radius lg, elevation shadow.
  * No padding of its own; the content sets it (ListBox has space/xs). At least as wide as the trigger;
- * React Aria limits the height to the space in the viewport and the content scrolls.
+ * React Aria limits the height to the space in the viewport; a ListBox inside, or else the popover, scrolls.
  * Select builds it in. Use it directly with DialogTrigger or MenuTrigger.
  */
 export function Popover({ className, offset = 4, ...props }: PopoverProps) {

@@ -64,7 +64,7 @@ Load `ui.css` and the fonts. Use an import map for React, then import components
    - `onPress` (not `onClick`), `onChange(value)` (it receives the value, not an event), `isDisabled`, `isInvalid`, `isReadOnly`, `isRequired`, `isPending`.
    - Hover, focus and pressed states are built in. Do not add them yourself.
 4. **Forms:** every field has its own label props. Fields fill the width of their container.
-   - `<Input label="Email" isRequired description="…" errorMessage="…" isInvalid={…} />`. The same props work on TextArea, Select, SearchField, NumberField, PhoneInput, TimeInput, AddressInput, CheckboxGroup and RadioGroup. SearchField has no error.
+   - `<Input label="Email" isRequired description="…" errorMessage="…" isInvalid={…} />`. The same props work on TextArea, Select, SearchField, NumberField, PhoneInput, TimeInput, DurationInput, AddressInput, CheckboxGroup and RadioGroup. SearchField has no error.
    - `labelPosition="side"` puts the label in a column on the left; `labelWidth` (`xs`…`xl`) sets the column width. Use one width per form.
    - `maxLength` on a labelled Input or TextArea shows a character counter.
    - Use `Field` only for a row that is not one field: several fields, a field and a button, only a Switch or a button. Give each field inside its own `aria-label` or `label`.
