@@ -5,6 +5,14 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | `Calendar`, `CalendarPanel` and `DatePicker` take `range` instead of having a second component for ranges. | Same as the Figma property. TypeScript ties the type of `value` to `range`. |
+| 2026-12-22 | Dates in props are strings (`"2026-12-22"`), a range is `{ start, end }`; empty DatePicker = `null`. `@internationalized/date` stays inside. | Easy to store, compare and send; no time zone shifts as with `Date`. Same idea as TimeInput. |
+| 2026-12-22 | Default `locale` is `en-US`, not the browser's; `today` can be passed in. | The mockup is MM/DD/YYYY with the week from Sunday; the field must not change by device. A fixed `today` keeps previews and visual tests stable. |
+| 2026-12-22 | Both months of CalendarPanel keep their arrows and menus, and each turns the two months together, by one month. | Designer's choice to keep the arrows; two independent months could overlap or swap. |
+| 2026-12-22 | Year menu = ten years either side of the year shown, cut by `minValue` / `maxValue`. | A short list that still reaches any year. |
+| 2026-12-22 | A half-chosen range is dropped when the user leaves the calendar, but stays while a month or year menu is open. | React Aria would end it at the last hovered day, which nobody chose. A range may start and end in distant months. |
+| 2026-12-22 | DatePicker checks its limits itself and shows `errorMessage`. | A typed date can break them; the field turned red without a reason. |
+| 2026-12-22 | Rows of the ready-made ranges are buttons in a toolbar, not MenuItem. The small-menu row (hours, minutes, month, year) moved to `ListBox/PlainOption.tsx`. | MenuItem works only inside a menu. One row look for all small menus. |
 | 2026-12-21 | ListBox scrolls itself (`overflow-y-auto`), not the Popover around it. | React Aria scrolls the selected or focused option into view inside the list only; long menus opened at the top with the chosen row out of sight. |
 | 2026-12-21 | Figma TimeDuration is `DurationInput` in code; the value is a number of minutes (`90`), `null` while empty. Unlike TimeInput, either menu sets the value at once: 00 is a real hour here. | A number is easy to add, compare and store. "30 minutes" must not need a choice of hours. |
 | 2026-12-21 | DurationInput offers hours 00–23. A longer value from outside is shown and added to the menu instead of being cut. | Designer's choice of range; stored data must not change just because it is shown. |

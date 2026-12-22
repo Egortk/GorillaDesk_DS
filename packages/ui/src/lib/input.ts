@@ -33,6 +33,13 @@ export const FIELD_FOCUS_RING: Record<FieldMode, string> = {
   disabled: '',
 };
 
+/** Look while the field's popover is open: the focus is then in the popover (DatePicker). */
+export const FIELD_OPEN: Record<'normal' | 'invalid', string> = {
+  normal: 'bg-input-bg-focus after:inset-ring-input-border-focus shadow-interactive-focus',
+  invalid: 'bg-input-bg-invalid-focus after:inset-ring-input-border-invalid-focus shadow-interactive-focus-invalid',
+};
+export const FIELD_ICON_OPEN: Record<'normal' | 'invalid', string> = { normal: 'text-input-icon-focus', invalid: 'text-input-icon-invalid-focus' };
+
 /** box: radius and resting shadow; inline: neither. */
 export function fieldShape(variant: 'box' | 'inline', mode: FieldMode) {
   return variant === 'box' ? (mode === 'disabled' ? 'rounded-md' : 'rounded-md shadow-interactive-default') : '';
