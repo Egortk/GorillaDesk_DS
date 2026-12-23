@@ -20,6 +20,7 @@ export {
   type SegmentedControlProps,
   type SegmentedControlSize,
 } from './components/SegmentedControl/SegmentedControl';
+export { FormActions, type FormActionsProps } from './components/FormActions/FormActions';
 export { NavItem, type NavItemProps } from './components/Sidebar/NavItem';
 export { Sidebar, SidebarSection, type SidebarProps, type SidebarSectionProps } from './components/Sidebar/Sidebar';
 export { Switch, type SwitchLabelVariant, type SwitchProps, type SwitchShape, type SwitchSize, type SwitchVariant } from './components/Switch/Switch';
