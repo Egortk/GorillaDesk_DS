@@ -5,6 +5,9 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-23 | The component is `Tabs` (Figma) = `Tabs`, `TabList`, `Tab`, `TabPanel` (code). Tab has the build of `_segmentedItem` without `danger`; the selected tab is marked by a line, not a plate. | Designer's choice; the names are the usual ones in React. |
+| 2026-12-23 | Tabs that do not fit scroll sideways, without a visible scrollbar. | Not drawn in Figma. Cut labels would hide what a tab is; the selected tab is always scrolled into view. |
+| 2026-12-23 | The 2 px line under the selected tab is a fill with the height of `border-width/lg`. | No size token for it yet; replace with `tab/indicator-height` if the designer adds one. |
 | 2026-12-22 | Side navigation is `Sidebar` + `SidebarSection` + `NavItem`: a list of links, not a Menu or tabs. | The rows open pages: new tab, Back and screen readers work as for any link. `Menu` is for actions. |
 | 2026-12-22 | A NavItem with nested rows (`items`) only opens and closes them; it has no page of its own. | One click area with one meaning; a second button in the row is not needed. |
 | 2026-12-22 | The nested list opens by itself when a row in it becomes the current page; the user can close it again. | The menu must show where the user is. |
