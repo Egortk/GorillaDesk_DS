@@ -1,0 +1,13 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./jsx-runtime-MKhVqBIO.js";import{a as n,i as r,l as i,r as a}from"./helpers-BwdB2KoS.js";import{a as o,t as s}from"./Checkbox-D830_8K1.js";import{n as c,t as l}from"./CheckboxGroup-CjLiTB1M.js";var u,d,f,p,m,h;function g(){return(g=e((()=>{i(),o(),c(),u=t(),d={title:`Components/CheckboxGroup`,component:l,args:{"aria-label":`Notify by`,defaultValue:[`email`],errorMessage:`Pick at least one channel`,isInvalid:!1,isDisabled:!1,isReadOnly:!1,children:null},parameters:{controls:{include:[`aria-label`,`errorMessage`,`isInvalid`,`isDisabled`,`isReadOnly`]}},render:e=>(0,u.jsxs)(l,{...e,children:[(0,u.jsx)(s,{value:`sms`,description:`Text messages to the customer's phone`,children:`SMS`}),(0,u.jsx)(s,{value:`email`,children:`Email`}),(0,u.jsx)(s,{value:`push`,children:`Push notification`})]})},f={},p={...r,args:{...a,errorMessage:`Error message`}},m={render:()=>(0,u.jsx)(n,{rows:[`default`,`invalid`,`disabled`,`read-only`],cols:[`group`],render:e=>(0,u.jsxs)(l,{"aria-label":`Notify by (${e})`,defaultValue:[`email`],isInvalid:e===`invalid`,isDisabled:e===`disabled`,isReadOnly:e===`read-only`,errorMessage:`Pick at least one channel`,children:[(0,u.jsx)(s,{value:`sms`,children:`SMS`}),(0,u.jsx)(s,{value:`email`,children:`Email`}),(0,u.jsx)(s,{value:`push`,children:`Push notification`})]})})},h=[`Playground`,`WithLabel`,`States`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  ...LABEL_CONTROLS,
+  args: {
+    ...LABEL_ARGS,
+    errorMessage: 'Error message'
+  }
+}`,...p.parameters?.docs?.source},description:{story:`The field with its own label, hint and error (Figma Field / FieldInline).`,...p.parameters?.docs?.description}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  render: () => <Matrix rows={['default', 'invalid', 'disabled', 'read-only'] as const} cols={['group'] as const} render={state => <CheckboxGroup aria-label={\`Notify by (\${state})\`} defaultValue={['email']} isInvalid={state === 'invalid'} isDisabled={state === 'disabled'} isReadOnly={state === 'read-only'} errorMessage="Pick at least one channel">
+          <Checkbox value="sms">SMS</Checkbox>
+          <Checkbox value="email">Email</Checkbox>
+          <Checkbox value="push">Push notification</Checkbox>
+        </CheckboxGroup>} />
+}`,...m.parameters?.docs?.source},description:{story:`Group states apply to every item; the group shows one error under the list.`,...m.parameters?.docs?.description}}}})))()}g();export{f as Playground,m as States,p as WithLabel,h as __namedExportsOrder,d as default};

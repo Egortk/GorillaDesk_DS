@@ -1,0 +1,1816 @@
+# GorillaDesk Design System 0.5.0: prototype kit
+
+React components and design tokens for GorillaDesk, a field-service business app (scheduling, jobs, customers, invoices).
+Use this file to build GorillaDesk interfaces and interactive prototypes.
+
+Base URL: https://egortk.github.io/GorillaDesk_DS/kit/
+Storybook (every component and state, live): https://egortk.github.io/GorillaDesk_DS/
+
+## Setup: a single HTML file
+
+Load `ui.css` and the fonts. Use an import map for React, then import components from `ui.js`.
+`htm` lets you write JSX-like markup without a build step. In a project with a bundler, write JSX and import the same names.
+
+```html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="https://egortk.github.io/GorillaDesk_DS/kit/ui.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19.3.1",
+      "react/jsx-runtime": "https://esm.sh/react@19.3.1/jsx-runtime",
+      "react-dom": "https://esm.sh/react-dom@19.3.1",
+      "react-dom/client": "https://esm.sh/react-dom@19.3.1/client",
+      "htm": "https://esm.sh/htm@3.1.1",
+      "@gorilladesk/ui": "https://egortk.github.io/GorillaDesk_DS/kit/ui.js"
+    }
+  }
+  </script>
+</head>
+<body class="bg-environment-surface-canvas font-ui text-content-neutral-text-default">
+  <div id="root"></div>
+  <script type="module">
+    import { createElement, useState } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import htm from 'htm';
+    import { Button, Input } from '@gorilladesk/ui';
+    const html = htm.bind(createElement);
+
+    function App() {
+      const [name, setName] = useState('');
+      return html`
+        <div class="mx-auto flex max-w-md flex-col gap-(--space-lg) p-(--space-xl)">
+          <h1 class="font-ui text-heading-lg">New customer</h1>
+          <${Input} label="Name" isRequired value=${name} onChange=${setName} placeholder="Jane Cooper" />
+          <${Button} variant="primary" onPress=${() => alert(name)}>Save<//>
+        </div>`;
+    }
+    createRoot(document.getElementById('root')).render(html`<${App} />`);
+  </script>
+</body>
+</html>
+```
+
+## Rules
+
+1. **Use the components first.** Build with the components below before writing your own markup. Their props are listed in the API section. Do not restyle components with `className`, except for layout (width, margin, grid placement).
+2. **Use only tokens, never raw values.** Do not write hex colours, `px` sizes or Tailwind default colours (`bg-blue-500`, `p-4`). Use the utilities listed below, or the CSS variables in `var(--…)` form.
+3. **Interaction props follow React Aria.**
+   - `onPress` (not `onClick`), `onChange(value)` (it receives the value, not an event), `isDisabled`, `isInvalid`, `isReadOnly`, `isRequired`, `isPending`.
+   - Hover, focus and pressed states are built in. Do not add them yourself.
+4. **Forms:** every field has its own label props. Fields fill the width of their container.
+   - `<Input label="Email" isRequired description="…" errorMessage="…" isInvalid={…} />`. The same props work on TextArea, Select, SearchField, NumberField, PhoneInput, TimeInput, DurationInput, DatePicker, AddressInput, CheckboxGroup and RadioGroup. SearchField has no error.
+   - `labelPosition="side"` puts the label in a column on the left; `labelWidth` (`xs`…`xl`) sets the column width. Use one width per form.
+   - `maxLength` on a labelled Input or TextArea shows a character counter.
+   - Use `Field` only for a row that is not one field: several fields, a field and a button, only a Switch or a button. Give each field inside its own `aria-label` or `label`.
+5. **Dark theme:** put `data-theme="dark"` on `<html>` or on any element, and `data-theme="light"` switches a subtree back. Do not use `prefers-color-scheme` or `dark:` classes. The tokens change by themselves.
+6. **Icons:**
+   - The system has no icon set yet. Pass inline 24×24 SVGs that use `currentColor`. Components size and colour them.
+   - `lucide-react` from esm.sh is fine as a stand-in for prototypes.
+7. **Font:** Inter (`font-ui`). Set text with the text-style classes below, not with `text-sm` or `font-bold` alone.
+
+## Utilities in ui.css
+
+`ui.css` is compiled ahead of time. Only the classes listed here exist. Anything else needs a `style` attribute with `var(--token)`.
+
+**Layout:**
+- display and flex: `flex`, `inline-flex`, `grid`, `hidden`, `flex-col`, `flex-wrap`, `flex-1`, `shrink-0`
+- alignment: `items-*`, `justify-*` (`start`, `center`, `end`, `between`, `stretch`, `baseline`)
+- grid: `grid-cols-1…12`, `col-span-1…12`
+- sizes: `w-full`, `h-full`, `min-h-screen`, `w-fit`, `max-w-{xs…7xl}`, `mx-auto`
+- position: `relative`, `absolute`, `fixed`, `sticky`, `inset-0`, `top-0`, `z-(--z-index-{raised,dropdown,sticky,overlay,modal,popover,toast,tooltip})`
+- overflow and text: `overflow-auto`, `overflow-hidden`, `truncate`, `whitespace-nowrap`, `text-{left,center,right}`
+
+**Space** (padding, gap, margin):
+- `{p,px,py,pt,pr,pb,pl,m,mx,my,mt,mr,mb,ml,gap,gap-x,gap-y}-(--space-{none,3xs,2xs,xs,sm,md,lg,xl,2xl,3xl})`
+- Scale: none 0, 3xs 1, 2xs 2, xs 4, sm 6, md 8, lg 12, xl 16, 2xl 20, 3xl 24 px.
+- Page sections: `{p,px,py,pt,pb,gap}-(--space-section-{xs,sm,md,lg,xl})`.
+
+**Element sizes:**
+- control heights: `h-control-height-{3xs,2xs,xs,sm,md,lg,xl,2xl}` (md = 32 px, the default control)
+- control widths: `w-control-width-{xs…xl}`
+
+**Radius, border, shadow:**
+- radius: `rounded-{none,xs,sm,md,lg,xl,2xl,3xl,full}`
+- border: `border`, `border-{t,r,b,l}`, `border-(length:--border-width-{md,lg,xl})`, `divide-y`
+- shadow: `shadow-container` for cards and panels, `shadow-elevation` for floating layers
+
+**Text styles** (class lists):
+- heading/2xl: `font-ui text-heading-2xl`
+- heading/xl: `font-ui text-heading-xl`
+- heading/lg: `font-ui text-heading-lg`
+- heading/md: `font-ui text-heading-md`
+- heading/sm: `font-ui text-heading-sm`
+- body/lg/normal: `font-ui text-body-lg font-normal`
+- body/lg/light: `font-ui text-body-lg font-light`
+- body/lg/medium: `font-ui text-body-lg font-medium`
+- body/lg/bold: `font-ui text-body-lg font-bold`
+- body/md/normal: `font-ui text-body-md font-normal`
+- body/md/light: `font-ui text-body-md font-light`
+- body/md/medium: `font-ui text-body-md font-medium`
+- body/md/bold: `font-ui text-body-md font-bold`
+- body/sm/normal: `font-ui text-body-sm font-normal`
+- body/sm/light: `font-ui text-body-sm font-light`
+- body/sm/medium: `font-ui text-body-sm font-medium`
+- body/sm/bold: `font-ui text-body-sm font-bold`
+- body/xs/normal: `font-ui text-body-xs font-normal`
+- body/xs/light: `font-ui text-body-xs font-light`
+- body/xs/medium: `font-ui text-body-xs font-medium`
+- body/xs/bold: `font-ui text-body-xs font-bold`
+- label/lg: `font-ui text-label-lg`
+- label/md: `font-ui text-label-md`
+- label/sm: `font-ui text-label-sm`
+
+**Environment colours** (page structure):
+- Surfaces:
+  - `canvas`: the app background.
+  - `default`: cards and panels.
+  - `raised`: a surface on top of `default`.
+  - `sunken`: wells.
+  - `overlay`: popovers.
+  - `inverse`: dark tooltips.
+- Borders: `default`, `muted`, `strong`.
+- Scrim: behind modals.
+
+- border-environment-border-default
+- border-environment-border-muted
+- border-environment-border-strong
+- bg-environment-scrim-default
+- bg-environment-scrim-subtle
+- bg-environment-surface-canvas
+- bg-environment-surface-default
+- bg-environment-surface-inverse
+- bg-environment-surface-overlay
+- bg-environment-surface-raised
+- bg-environment-surface-sunken
+
+**Content colours** (text, icons and tinted fills in content):
+- Intents: `neutral` for normal text, `primary` for brand purple, `secondary`, `subsidiary`, `accent` (yellow), `success`, `warning`, `danger`, `inverse`.
+- Each intent has `bg`, `border`, `text` and `icon`, in steps from `faint` to `strong`.
+- Body text is `text-content-neutral-text-default`; secondary text is `text-content-neutral-text-muted`.
+
+- bg-content-accent-bg-default
+- bg-content-accent-bg-faint
+- bg-content-accent-bg-muted
+- bg-content-accent-bg-strong
+- border-content-accent-border-default
+- border-content-accent-border-faint
+- border-content-accent-border-muted
+- border-content-accent-border-strong
+- text-content-accent-icon-default
+- text-content-accent-icon-faint
+- text-content-accent-icon-muted
+- text-content-accent-icon-strong
+- text-content-accent-text-default
+- text-content-accent-text-faint
+- text-content-accent-text-muted
+- text-content-accent-text-strong
+- bg-content-danger-bg-default
+- bg-content-danger-bg-faint
+- bg-content-danger-bg-muted
+- bg-content-danger-bg-strong
+- border-content-danger-border-default
+- border-content-danger-border-faint
+- border-content-danger-border-muted
+- border-content-danger-border-strong
+- text-content-danger-icon-default
+- text-content-danger-icon-faint
+- text-content-danger-icon-muted
+- text-content-danger-icon-strong
+- text-content-danger-text-default
+- text-content-danger-text-faint
+- text-content-danger-text-muted
+- text-content-danger-text-strong
+- bg-content-inverse-bg-default
+- bg-content-inverse-bg-faint
+- bg-content-inverse-bg-muted
+- bg-content-inverse-bg-strong
+- border-content-inverse-border-default
+- border-content-inverse-border-faint
+- border-content-inverse-border-muted
+- border-content-inverse-border-strong
+- text-content-inverse-icon-default
+- text-content-inverse-icon-faint
+- text-content-inverse-icon-muted
+- text-content-inverse-icon-strong
+- text-content-inverse-text-default
+- text-content-inverse-text-faint
+- text-content-inverse-text-muted
+- text-content-inverse-text-strong
+- bg-content-neutral-bg-default
+- bg-content-neutral-bg-faint
+- bg-content-neutral-bg-muted
+- bg-content-neutral-bg-strong
+- border-content-neutral-border-default
+- border-content-neutral-border-faint
+- border-content-neutral-border-muted
+- border-content-neutral-border-strong
+- text-content-neutral-icon-default
+- text-content-neutral-icon-faint
+- text-content-neutral-icon-muted
+- text-content-neutral-icon-strong
+- text-content-neutral-text-default
+- text-content-neutral-text-faint
+- text-content-neutral-text-muted
+- text-content-neutral-text-strong
+- bg-content-primary-bg-default
+- bg-content-primary-bg-faint
+- bg-content-primary-bg-muted
+- bg-content-primary-bg-strong
+- border-content-primary-border-default
+- border-content-primary-border-faint
+- border-content-primary-border-muted
+- border-content-primary-border-strong
+- text-content-primary-icon-default
+- text-content-primary-icon-faint
+- text-content-primary-icon-muted
+- text-content-primary-icon-strong
+- text-content-primary-text-default
+- text-content-primary-text-faint
+- text-content-primary-text-muted
+- text-content-primary-text-strong
+- bg-content-secondary-bg-default
+- bg-content-secondary-bg-faint
+- bg-content-secondary-bg-muted
+- bg-content-secondary-bg-strong
+- border-content-secondary-border-default
+- border-content-secondary-border-faint
+- border-content-secondary-border-muted
+- border-content-secondary-border-strong
+- text-content-secondary-icon-default
+- text-content-secondary-icon-faint
+- text-content-secondary-icon-muted
+- text-content-secondary-icon-strong
+- text-content-secondary-text-default
+- text-content-secondary-text-faint
+- text-content-secondary-text-muted
+- text-content-secondary-text-strong
+- bg-content-subsidiary-bg-default
+- bg-content-subsidiary-bg-faint
+- bg-content-subsidiary-bg-muted
+- bg-content-subsidiary-bg-strong
+- border-content-subsidiary-border-default
+- border-content-subsidiary-border-faint
+- border-content-subsidiary-border-muted
+- border-content-subsidiary-border-strong
+- text-content-subsidiary-icon-default
+- text-content-subsidiary-icon-faint
+- text-content-subsidiary-icon-muted
+- text-content-subsidiary-icon-strong
+- text-content-subsidiary-text-default
+- text-content-subsidiary-text-faint
+- text-content-subsidiary-text-muted
+- text-content-subsidiary-text-strong
+- bg-content-success-bg-default
+- bg-content-success-bg-faint
+- bg-content-success-bg-muted
+- bg-content-success-bg-strong
+- border-content-success-border-default
+- border-content-success-border-faint
+- border-content-success-border-muted
+- border-content-success-border-strong
+- text-content-success-icon-default
+- text-content-success-icon-faint
+- text-content-success-icon-muted
+- text-content-success-icon-strong
+- text-content-success-text-default
+- text-content-success-text-faint
+- text-content-success-text-muted
+- text-content-success-text-strong
+- bg-content-warning-bg-default
+- bg-content-warning-bg-faint
+- bg-content-warning-bg-muted
+- bg-content-warning-bg-strong
+- border-content-warning-border-default
+- border-content-warning-border-faint
+- border-content-warning-border-muted
+- border-content-warning-border-strong
+- text-content-warning-icon-default
+- text-content-warning-icon-faint
+- text-content-warning-icon-muted
+- text-content-warning-icon-strong
+- text-content-warning-text-default
+- text-content-warning-text-faint
+- text-content-warning-text-muted
+- text-content-warning-text-strong
+
+## Component API
+
+The TypeScript declarations of every exported component. Props not listed are passed through to the React Aria component the type extends (for example `aria-label`, `autoFocus`, `name`).
+
+### lib/palette
+
+```ts
+export type Intent = 'primary' | 'secondary' | 'subsidiary' | 'accent' | 'success' | 'warning' | 'danger' | 'neutral';
+export declare const INTENTS: Intent[];
+/** Figma emphasis → token tone. `subtle` components use the `transparent` interactive tokens. */
+export type Emphasis = 'solid' | 'subtle';
+export type Tone = 'solid' | 'transparent';
+export declare const toneOf: (emphasis: Emphasis) => Tone;
+type Property = 'bg' | 'border' | 'text' | 'icon';
+type Utility = 'bg' | 'bg-over' | 'inset-ring' | 'text';
+/** Only the default state. */
+export declare function rest(util: Utility, i: Intent, t: Tone, p: Property): string;
+/**
+ * Default plus hover / pressed / disabled, driven by React Aria data attributes.
+ * `self`: attributes on the same element (data-hovered). `group`: on an ancestor with class "group".
+ */
+export declare function stateful(util: Utility, i: Intent, t: Tone, p: Property, on?: 'self' | 'group'): string;
+```
+
+### components/Avatar/avatarBase
+
+```ts
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export declare const AVATAR_SIZES: readonly ["xs", "sm", "md", "lg", "xl"];
+/** Background the avatars sit on; sets the ring colour (color/avatar/ring/*). */
+export type AvatarBackground = 'default' | 'canvas';
+/** Set by AvatarGroup: every avatar inside takes the group size and gets the ring. */
+export declare const AvatarGroupContext: import("react").Context<{
+    size: AvatarSize;
+    background: AvatarBackground;
+} | null>;
+/** Size and ring of an avatar: inside a group the group decides, outside it the avatar's own `size`. */
+export declare function useAvatarLayout(size: AvatarSize | undefined): {
+    size: AvatarSize;
+    ring: string | undefined;
+};
+/** Initials of the first and last word; size xs shows one letter (20 px is too small for two). */
+export declare function initialsOf(name: string, size: AvatarSize): string;
+/** Tracks a failed image so the avatar can fall back; resets when `src` changes. */
+export declare function useImage(src: string | undefined): {
+    show: boolean;
+    onError: () => void;
+};
+export declare function AvatarImage({ src, onError, className }: {
+    src: string;
+    onError?: () => void;
+    className?: string;
+}): import("react").JSX.Element;
+/** The round frame every avatar shares. `label` is the accessible name (role="img"). */
+export declare function AvatarFrame({ size, ring, label, className, children, }: {
+    size: AvatarSize;
+    ring?: string;
+    label: string;
+    className?: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
+```
+
+### components/AvatarGroup/AvatarGroup
+
+```ts
+export interface AvatarGroupProps {
+    /** Size of every avatar in the group (it overrides their own `size`). */
+    size?: AvatarSize;
+    /** How many avatars show before the counter. Without it all avatars show. */
+    max?: number;
+    /** What the group sits on: sets the ring colour (color/avatar/ring/default or /canvas). Code-only, not a Figma property. */
+    background?: AvatarBackground;
+    /** CustomerAvatar, UserAvatar or BranchAvatar elements. */
+    children: ReactNode;
+    /** Accessible name of the counter. Default "{count} more". */
+    counterLabel?: (count: number) => string;
+    'aria-label'?: string;
+    className?: string;
+}
+/** Several people in an overlapping stack, with a counter for the ones that do not fit. */
+export declare function AvatarGroup({ size, max, background, children, counterLabel, 'aria-label': ariaLabel, className, }: AvatarGroupProps): import("react").JSX.Element;
+```
+
+### components/Badge/Badge
+
+```ts
+export type BadgeVariant = 'count' | 'dot';
+export interface BadgeProps {
+    /** count shows `children`; dot is a 6 px indicator without text. */
+    variant?: BadgeVariant;
+    intent?: Intent;
+    emphasis?: Emphasis;
+    /** The count. Not rendered when variant="dot". */
+    children?: ReactNode;
+    /** Accessible name. Needed for variant="dot", which has no text. */
+    'aria-label'?: string;
+    className?: string;
+}
+/** Compact count or small status indicator. */
+export declare function Badge({ variant, intent, emphasis, children, 'aria-label': ariaLabel, className }: BadgeProps): import("react").JSX.Element;
+```
+
+### components/Avatar/BranchAvatar
+
+```ts
+export interface BranchAvatarProps {
+    /** Inside AvatarGroup the group size wins. */
+    size?: AvatarSize;
+    /** Branch name. Initials come from it when there is no logo (one letter in size xs); it is also the accessible name. */
+    name: string;
+    /** Logo URL. Without it, or when it fails to load, the initials show. */
+    src?: string;
+    className?: string;
+}
+/** A company branch: its logo on the surface colour, or initials on the primary colour. */
+export declare function BranchAvatar({ size, name, src, className }: BranchAvatarProps): import("react").JSX.Element;
+```
+
+### components/Button/Button
+
+```ts
+export type { ButtonSize, ButtonVariant };
+export interface ButtonProps extends Omit<RACButtonProps, 'children' | 'className' | 'style'> {
+    variant?: ButtonVariant;
+    /** md = 32 px high, sm = 24 px high. */
+    size?: ButtonSize;
+    /** Label. */
+    children?: ReactNode;
+    /** Icon before the label (Figma hasStartIcon + startIcon). 24 px, coloured with currentColor. */
+    startIcon?: ReactNode;
+    /** Icon after the label (Figma hasEndIcon + endIcon). */
+    endIcon?: ReactNode;
+    className?: string;
+}
+/** Triggers an action on the current screen or flow. */
+export declare function Button({ variant, size, children, startIcon, endIcon, isPending, className, ...props }: ButtonProps): import("react").JSX.Element;
+```
+
+### components/ButtonGroup/ButtonGroup
+
+```ts
+export interface ButtonGroupProps {
+    /** Two or more Button / IconButton elements (Figma slot `items`). Each keeps its own variant and size. */
+    children: ReactNode;
+    /** Names the group for screen readers, e.g. "Calendar view". */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    className?: string;
+}
+/**
+ * Joins related actions into one control. Buttons share their borders (−1 px overlap), only the outer corners are
+ * rounded, and the resting shadow is drawn once for the whole group (none when an item is a borderless variant). For choosing one option use a segmented control.
+ */
+export declare function ButtonGroup({ children, className, ...aria }: ButtonGroupProps): import("react").JSX.Element;
+```
+
+### components/Checkbox/Checkbox
+
+```ts
+export interface CheckboxProps extends Omit<RACCheckboxProps, 'children' | 'className' | 'style'> {
+    /** Label (Figma hasLabel + label). Without it, pass aria-label. */
+    children?: ReactNode;
+    /** Muted text under the label (Figma hasDescription + description). */
+    description?: ReactNode;
+    /** Shown under the label while isInvalid (Figma hasError + errorMessage). Leave it out inside a CheckboxGroup that shows one error. */
+    errorMessage?: ReactNode;
+    className?: string;
+}
+/** Prop-driven part of the Figma `state`. hover / active / focused are CSS on top of it (React Aria data attributes). */
+export type Mode = 'normal' | 'invalid' | 'disabled' | 'read-only';
+export type Value = 'unchecked' | 'checked' | 'indeterminate';
+export declare const SHADOW: Record<Mode, string>;
+export declare const LABEL: Record<Mode, string>;
+/**
+ * Internal (Figma `_checkbox-indicator`): the 16 px box. Visual only.
+ * Put it inside an element with class "group" that carries the React Aria data attributes.
+ * context="checkbox": the click area is extended to 24 px with a pseudo-element, without changing layout.
+ * context="list": inside a ListBoxItem (multiple selection); follows the row's hover / focus / press.
+ */
+export declare function CheckboxIndicator({ value, mode, context }: {
+    value: Value;
+    mode: Mode;
+    context?: 'checkbox' | 'list';
+}): import("react").JSX.Element;
+/** Turns one option on or off, or shows that a group is partly selected. */
+export declare function Checkbox(checkboxProps: CheckboxProps): import("react").JSX.Element;
+```
+
+### components/CheckboxGroup/CheckboxGroup
+
+```ts
+export interface CheckboxGroupProps extends Omit<RACCheckboxGroupProps, 'children' | 'className' | 'style'>, LabelledFieldProps {
+    /** Two or more Checkbox elements, each with a `value` (Figma slot `group`). */
+    children: ReactNode;
+    /** One error for the whole group, shown under it while isInvalid. Leave errorMessage off the items. */
+    errorMessage?: ReactNode;
+    className?: string;
+}
+/**
+ * A vertical list of related Checkboxes; the user can pick several. Name the group
+ * with `label`, or with aria-label when no visible label is needed.
+ * isDisabled, isReadOnly and isInvalid apply to every Checkbox inside.
+ */
+export declare function CheckboxGroup(props: CheckboxGroupProps): import("react").JSX.Element;
+```
+
+### components/Radio/Radio
+
+```ts
+export interface RadioProps extends Omit<RACRadioProps, 'children' | 'className' | 'style'> {
+    /** Label (Figma hasLabel + label). Without it, pass aria-label. */
+    children?: ReactNode;
+    /** Muted text under the label (Figma hasDescription + description). */
+    description?: ReactNode;
+    /** Shown under the label while the group is invalid (Figma hasError + errorMessage). Usually left out: RadioGroup shows one error. */
+    errorMessage?: ReactNode;
+    className?: string;
+}
+/** One option of a RadioGroup. The group holds the selected value. */
+export declare function Radio({ children, description, errorMessage, className, ...props }: RadioProps): import("react").JSX.Element;
+```
+
+### components/RadioGroup/RadioGroup
+
+```ts
+export interface RadioGroupProps extends Omit<RACRadioGroupProps, 'children' | 'className' | 'style' | 'orientation'>, LabelledFieldProps {
+    /** Two or more Radio elements, each with a `value` (Figma slot `group`). */
+    children: ReactNode;
+    /** One error for the whole group, shown under it while isInvalid. Leave errorMessage off the items. */
+    errorMessage?: ReactNode;
+    className?: string;
+}
+/**
+ * A vertical list of Radios; the user picks exactly one. Name the group
+ * with `label`, or with aria-label when no visible label is needed.
+ * isDisabled, isReadOnly and isInvalid apply to every Radio inside. Arrow keys move the selection.
+ */
+export declare function RadioGroup(props: RadioGroupProps): import("react").JSX.Element;
+```
+
+### components/SegmentedControl/SegmentedControl
+
+```ts
+export type SegmentedControlSize = 'md' | 'sm';
+export type SegmentedControlItemVariant = 'default' | 'danger';
+export interface SegmentedControlProps extends Omit<ToggleButtonGroupProps, 'children' | 'className' | 'style' | 'selectionMode' | 'disallowEmptySelection' | 'selectedKeys' | 'defaultSelectedKeys' | 'onSelectionChange' | 'orientation'> {
+    /** Two or more SegmentedControlItem, with SegmentedControlDivider where options need to be set apart (Figma slot `items`). */
+    children: ReactNode;
+    /** Value of the selected item (controlled). Pass value or defaultValue: one option is always selected. */
+    value?: string;
+    /** Value of the item selected at first (uncontrolled). */
+    defaultValue?: string;
+    /** Called with the value of the newly selected item. */
+    onChange?: (value: string) => void;
+    /** md = 32 px high, sm = 24 px high. Applies to every item and divider. */
+    size?: SegmentedControlSize;
+    /** Takes the full width of its container; items share it equally. */
+    isFullWidth?: boolean;
+    className?: string;
+}
+export interface SegmentedControlItemProps extends Omit<ToggleButtonProps, 'children' | 'className' | 'style' | 'id' | 'value' | 'isSelected' | 'defaultSelected' | 'onChange'> {
+    /** Identifies the item in the control's value. */
+    value: string;
+    /** Label (Figma hasLabel + label). Without it, pass aria-label. */
+    children?: ReactNode;
+    /** Icon before the label (Figma hasLeadIcon + leadIcon). 24 px, coloured with currentColor. */
+    leadIcon?: ReactNode;
+    /** A Badge after the label (Figma hasBadge). */
+    badge?: ReactNode;
+    /** danger: for the option that turns the setting off as a whole. Red only while selected. */
+    variant?: SegmentedControlItemVariant;
+    className?: string;
+}
+/** Picks exactly one of a few short options; the choice applies at once. */
+export declare function SegmentedControl(controlProps: SegmentedControlProps): import("react").JSX.Element;
+/** One option of a SegmentedControl. */
+export declare function SegmentedControlItem({ value, children, leadIcon, badge, variant, className, ...props }: SegmentedControlItemProps): import("react").JSX.Element;
+/** A thin line that sets options apart, for example before the option that turns the setting off. Decorative. */
+export declare function SegmentedControlDivider({ className }: {
+    className?: string;
+}): import("react").JSX.Element;
+```
+
+### components/FormActions/FormActions
+
+```ts
+export interface FormActionsProps {
+    /** Closes the form without saving. */
+    onCancel: () => void;
+    cancelLabel?: ReactNode;
+    /** Runs when Save is pressed. Inside a <form> leave it out: Save submits the form, so use the form's onSubmit. */
+    onSave?: () => void;
+    saveLabel?: ReactNode;
+    /** Saving: Save shows a spinner, Cancel and Delete are disabled. */
+    isPending?: boolean;
+    isSaveDisabled?: boolean;
+    /** Id of the form that Save submits, when the row is outside it (a dialog footer). */
+    form?: string;
+    /** Shows Delete at the start of the row (Figma hasDelete). Ask for confirmation before deleting. */
+    onDelete?: () => void;
+    deleteLabel?: ReactNode;
+    /** Secondary actions or short text, after Delete (Figma slot `leading`). Disable your own buttons while saving. */
+    leading?: ReactNode;
+    className?: string;
+}
+/**
+ * Bottom row of a form: Cancel and Save at the end, optional Delete at the start, `leading` between them. Has its own
+ * background, top line and padding: place it edge to edge in a card or dialog.
+ */
+export declare function FormActions({ onCancel, cancelLabel, onSave, saveLabel, isPending, isSaveDisabled, form, onDelete, deleteLabel, leading, className, }: FormActionsProps): import("react").JSX.Element;
+```
+
+### components/Sidebar/NavItem
+
+```ts
+export interface NavItemProps extends Omit<LinkProps, 'children' | 'className' | 'style' | 'slot' | 'aria-current'> {
+    /** Label. One line, truncates. */
+    children: ReactNode;
+    /** Page the row opens. Without it, use onPress to change the page. */
+    href?: string;
+    /** The row of the current page (Figma state=selected). One per Sidebar. Opens the list it is nested in. */
+    isSelected?: boolean;
+    /** Icon before the label (Figma hasLeadingIcon + leadingIcon). 24 px, coloured with currentColor. */
+    icon?: ReactNode;
+    /** Short hint behind a "?" after the label, shown on hover, focus or press (Figma hasTooltip). */
+    info?: ReactNode;
+    /** Non-interactive content at the end of the row (Figma hasTrailing + trailing slot). */
+    trailing?: ReactNode;
+    /** A Badge at the end of the row (Figma hasBadge). */
+    badge?: ReactNode;
+    /**
+     * Nested NavItem rows (Figma expandable). The row then opens and closes them and is not a link: href, onPress and isSelected do nothing.
+     * Two levels at most.
+     */
+    items?: ReactNode;
+    /** The nested rows are open (controlled). */
+    isExpanded?: boolean;
+    /** The nested rows are open at first (uncontrolled). */
+    defaultExpanded?: boolean;
+    /** Called when the nested rows open or close. */
+    onExpandedChange?: (isExpanded: boolean) => void;
+    className?: string;
+}
+/** A row of a Sidebar: a link to a page, or, with `items`, a row that opens and closes nested ones. */
+export declare function NavItem({ children, isSelected, icon, info, trailing, badge, items, isExpanded, defaultExpanded, onExpandedChange, isDisabled, className, ...props }: NavItemProps): import("react").JSX.Element;
+```
+
+### components/Sidebar/Sidebar
+
+```ts
+export interface SidebarProps extends Omit<ComponentProps<'nav'>, 'children' | 'className' | 'style' | 'aria-label'> {
+    /** Name of the navigation for screen readers, e.g. "Settings". */
+    'aria-label': string;
+    /** SidebarSection, or NavItem rows without a group (Figma slot `sections`). */
+    children: ReactNode;
+    className?: string;
+}
+export interface SidebarSectionProps {
+    /** Title of the group (Figma hasSectionHeader + label). One line, truncates. */
+    title?: ReactNode;
+    /** NavItem rows (Figma slot `list`). */
+    children: ReactNode;
+    /** Line below the group. Turn it off for the last section. */
+    hasSectionDivider?: boolean;
+    /** Name of the group for screen readers when there is no title. */
+    'aria-label'?: string;
+    className?: string;
+}
+/** Side navigation of a page or of the app. Fills the width of its container. */
+export declare function Sidebar({ children, className, ...props }: SidebarProps): import("react").JSX.Element;
+/** Group of NavItem rows in a Sidebar, with an optional title and a line below. */
+export declare function SidebarSection({ title, children, hasSectionDivider, 'aria-label': ariaLabel, className }: SidebarSectionProps): import("react").JSX.Element;
+```
+
+### components/Switch/Switch
+
+```ts
+export type SwitchVariant = 'default' | 'success';
+export type SwitchLabelVariant = 'default' | 'colored';
+export type SwitchSize = 'md' | 'sm';
+export type SwitchShape = 'square' | 'pill';
+export interface SwitchProps extends Omit<RACSwitchProps, 'children' | 'className' | 'style' | 'isReadOnly'> {
+    /** Label (Figma hasLabel + label). Without it, pass aria-label. */
+    children?: ReactNode;
+    /** Muted text under the label (Figma hasDescription + description). */
+    description?: ReactNode;
+    /** Track colour while on: default = primary, success = green. */
+    variant?: SwitchVariant;
+    /** colored: the label takes the track colour while on. */
+    labelVariant?: SwitchLabelVariant;
+    /** md = 32 × 20 track, sm = 24 × 16 track. */
+    size?: SwitchSize;
+    shape?: SwitchShape;
+    className?: string;
+}
+/** Turns one setting on or off; the change applies at once. */
+export declare function Switch(switchProps: SwitchProps): import("react").JSX.Element;
+```
+
+### components/Avatar/CustomerAvatar
+
+```ts
+export interface CustomerAvatarProps {
+    /** Inside AvatarGroup the group size wins. */
+    size?: AvatarSize;
+    /** Customer name. Initials come from it (one letter in size xs); it is also the accessible name. */
+    name: string;
+    className?: string;
+}
+/** A customer, shown by initials on the secondary colour. */
+export declare function CustomerAvatar({ size, name, className }: CustomerAvatarProps): import("react").JSX.Element;
+```
+
+### components/DismissButton/DismissButton
+
+```ts
+export type DismissButtonShape = 'square' | 'circle';
+export type DismissButtonSize = 'sm' | 'xs';
+export interface DismissButtonProps extends Omit<ButtonProps, 'children' | 'className' | 'style'> {
+    shape?: DismissButtonShape;
+    /** sm = 24 px, xs = 20 px. */
+    size?: DismissButtonSize;
+    /** Required: the button has no visible text. */
+    'aria-label': string;
+    className?: string;
+}
+/**
+ * @internal `colorClassName` replaces the icon colour (Tag uses its own intent colour).
+ */
+export declare function DismissButtonBase({ shape, size, className, colorClassName, ...props }: DismissButtonProps & {
+    colorClassName?: string;
+}): import("react").JSX.Element;
+/** Removes or closes the element it belongs to. */
+export declare function DismissButton(props: DismissButtonProps): import("react").JSX.Element;
+```
+
+### components/IconButton/IconButton
+
+```ts
+export interface IconButtonProps extends Omit<RACButtonProps, 'children' | 'className' | 'style'> {
+    /** 24 px icon, coloured with currentColor. */
+    icon: ReactNode;
+    variant?: ButtonVariant;
+    /** md = 32 × 32 px, sm = 24 × 24 px. */
+    size?: ButtonSize;
+    /** Required: the button has no visible text. */
+    'aria-label': string;
+    className?: string;
+}
+/** Triggers an action using an icon without a visible label. */
+export declare function IconButton({ icon, variant, size, isPending, className, ...props }: IconButtonProps): import("react").JSX.Element;
+```
+
+### components/Input/Input
+
+```ts
+export type InputVariant = 'box' | 'inline';
+export interface InputProps extends Omit<TextFieldProps, 'children' | 'className' | 'style'>, CountedFieldProps {
+    /** box = standalone field; inline = table cell or input-group item (no radius, no resting shadow). */
+    variant?: InputVariant;
+    placeholder?: string;
+    /** 24 px icon before the value (Figma hasIcon + icon). */
+    icon?: ReactNode;
+    /** Fixed text before the value, e.g. "$" (Figma hasStartAddon). */
+    startAddon?: ReactNode;
+    /** Fixed text after the value, e.g. "USD" (Figma hasEndAddon). */
+    endAddon?: ReactNode;
+    className?: string;
+}
+/** Internal part of Input (Figma `_addon`): fixed text with a border on the side that faces the field. Also used by NumberField; not exported from the package. */
+export declare function Addon({ position, variant, invalid, children }: {
+    position: 'start' | 'end';
+    variant: InputVariant;
+    invalid: boolean;
+    children: ReactNode;
+}): import("react").JSX.Element;
+/** Single-line field for entering or editing a value. */
+export declare function Input(props: InputProps): import("react").JSX.Element;
+```
+
+### components/NumberField/NumberField
+
+```ts
+export interface NumberFieldProps extends Omit<RACNumberFieldProps, 'children' | 'className' | 'style'>, LabelledFieldProps {
+    /** Shown while the field is empty (Figma hasPlaceholder + placeholder). */
+    placeholder?: string;
+    /** Fixed text before the value, e.g. "$" (Figma hasStartAddon). */
+    startAddon?: ReactNode;
+    /** Fixed text after the value, e.g. "hrs" (Figma hasEndAddon). */
+    endAddon?: ReactNode;
+    className?: string;
+}
+/** Field for a number, with − and + buttons that step the value. Arrow keys and the mouse wheel step it too. */
+export declare function NumberField(props: NumberFieldProps): import("react").JSX.Element;
+```
+
+### components/Lozenge/Lozenge
+
+```ts
+export type LozengeSize = 'xs' | 'sm';
+export interface LozengeProps {
+    intent?: Intent;
+    emphasis?: Emphasis;
+    /** xs = 20 px high, sm = 24 px high. */
+    size?: LozengeSize;
+    children: ReactNode;
+    className?: string;
+}
+/** Compact read-only label for object status. */
+export declare function Lozenge({ intent, emphasis, size, children, className }: LozengeProps): import("react").JSX.Element;
+```
+
+### components/Spinner/Spinner
+
+```ts
+export type SpinnerVariant = 'on-solid' | 'on-subtle' | 'neutral';
+export type SpinnerSize = 'sm' | 'xs';
+export interface SpinnerProps {
+    /** Background the spinner sits on. */
+    variant?: SpinnerVariant;
+    /** sm = 24 px box (control/sm), xs = 20 px box (control/xs). */
+    size?: SpinnerSize;
+    /** Accessible name. Default "Loading". */
+    'aria-label'?: string;
+    className?: string;
+}
+/**
+ * The arc alone, coloured by currentColor. Figma `spin`: a 12 px ellipse with a 2 px round-capped stroke,
+ * drawn clockwise from 315° to 180° (225°), centred in the box.
+ * @internal Used by Spinner, Button and IconButton.
+ */
+export declare function SpinnerArc({ size, className }: {
+    size?: SpinnerSize;
+    className?: string;
+}): import("react").JSX.Element;
+/** Shows that a process is in progress. */
+export declare function Spinner({ variant, size, 'aria-label': ariaLabel, className }: SpinnerProps): import("react").JSX.Element;
+```
+
+### components/Tabs/Tabs
+
+```ts
+export type TabsSize = 'md' | 'sm';
+export interface TabsProps extends Omit<RACTabsProps, 'children' | 'className' | 'style' | 'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'orientation'> {
+    /** A TabList and a TabPanel for each tab. */
+    children: ReactNode;
+    /** Value of the selected tab (controlled). */
+    value?: string;
+    /** Value of the tab selected at first (uncontrolled). Without it the first tab is selected. */
+    defaultValue?: string;
+    /** Called with the value of the newly selected tab. */
+    onChange?: (value: string) => void;
+    /** Tab height: md = 32 px, sm = 24 px, plus 2 px for the line. */
+    size?: TabsSize;
+    /** The tabs share the width equally. Without it each tab is as wide as its content, and the row scrolls when it does not fit. */
+    isFullWidth?: boolean;
+    className?: string;
+}
+export interface TabListProps extends Omit<RACTabListProps<object>, 'children' | 'className' | 'style' | 'items' | 'dependencies' | 'render'> {
+    /** Two or more Tab (Figma slot `items`). */
+    children: ReactNode;
+    /** Names the row for screen readers, e.g. "Schedule panel". */
+    'aria-label'?: string;
+    className?: string;
+}
+export interface TabProps extends Omit<RACTabProps, 'children' | 'className' | 'style' | 'id' | 'render'> {
+    /** Identifies the tab; the TabPanel with the same value is its content. */
+    value: string;
+    /** Label (Figma hasLabel + label). Without it, pass aria-label. */
+    children?: ReactNode;
+    /** Icon before the label (Figma hasLeadIcon + leadIcon). 24 px, coloured with currentColor. */
+    leadIcon?: ReactNode;
+    /** A Badge after the label (Figma hasBadge). */
+    badge?: ReactNode;
+    className?: string;
+}
+export interface TabPanelProps extends Omit<RACTabPanelProps, 'children' | 'className' | 'style' | 'id' | 'render'> {
+    /** Value of the Tab that shows this panel. */
+    value: string;
+    /** Rendered only while its tab is selected (shouldForceMount keeps it in the page). */
+    children: ReactNode;
+    className?: string;
+}
+/** Switches between sections of content in one place. For another view of the same data use SegmentedControl; for pages, Sidebar. */
+export declare function Tabs({ children, value, defaultValue, onChange, size, isFullWidth, className, ...props }: TabsProps): import("react").JSX.Element;
+/** The row of tabs with a thin line under it, across the full width. */
+export declare function TabList({ children, className, ...props }: TabListProps): import("react").JSX.Element;
+/** One tab of a TabList. */
+export declare function Tab({ value, children, leadIcon, badge, className, ...props }: TabProps): import("react").JSX.Element;
+/** Content of one tab. Has no padding of its own. */
+export declare function TabPanel({ value, children, className, ...props }: TabPanelProps): import("react").JSX.Element;
+```
+
+### components/Tag/Tag
+
+```ts
+export type TagSize = 'xs' | 'sm';
+export interface TagProps {
+    intent?: Intent;
+    emphasis?: Emphasis;
+    /** xs = 20 px high, sm = 24 px high. */
+    size?: TagSize;
+    /** Label. */
+    children: ReactNode;
+    /** Icon before the label (Figma hasIcon + icon). Figma defines it for size="sm" only, so xs ignores it. */
+    icon?: ReactNode;
+    /**
+     * Makes the tag interactive (Figma interactive=true): border, shadow, hover / pressed / focus states.
+     * Without it the tag is a static label (interactive=false).
+     */
+    onPress?: (e: PressEvent) => void;
+    /** Shows a DismissButton (Figma removable=true) that calls this. */
+    onRemove?: () => void;
+    /** Accessible name of the remove button. Default: "Remove {children}" for text labels, else "Remove". */
+    removeLabel?: string;
+    isDisabled?: boolean;
+    className?: string;
+}
+/** Label that can be added, selected or removed. */
+export declare function Tag({ intent, emphasis, size, children, icon, onPress, onRemove, removeLabel, isDisabled, className, }: TagProps): import("react").JSX.Element;
+```
+
+### components/Tooltip/Tooltip
+
+```ts
+export type TooltipTriggerProps = TooltipTriggerComponentProps;
+/**
+ * Shows a Tooltip while its first child (a Button, IconButton or another focusable control) is hovered or has keyboard focus.
+ * Hover waits half a second; keyboard focus shows it at once. A disabled control gets no focus and no tooltip.
+ */
+export declare function TooltipTrigger({ delay, ...props }: TooltipTriggerProps): import("react").JSX.Element;
+export interface TooltipProps extends Omit<RACTooltipProps, 'children' | 'className' | 'style'> {
+    /** Plain text, a few words. No links or buttons: they cannot be reached (Figma `label`). */
+    children: ReactNode;
+    className?: string;
+}
+/**
+ * A short hint for a control (Figma `Tooltip`), above it by default. Wraps at 320 px. Screen readers read it as the
+ * control's description, so an icon-only button still needs its own aria-label.
+ * <TooltipTrigger><IconButton aria-label="Edit" …/><Tooltip>Edit</Tooltip></TooltipTrigger>
+ */
+export declare function Tooltip({ className, offset, ...props }: TooltipProps): import("react").JSX.Element;
+```
+
+### components/Avatar/UserAvatar
+
+```ts
+export interface UserAvatarProps {
+    /** Inside AvatarGroup the group size wins. */
+    size?: AvatarSize;
+    /** Team member name: the accessible name. */
+    name: string;
+    /** Photo URL. Without it, or when it fails to load, the default system avatar shows. */
+    src?: string;
+    className?: string;
+}
+/** A team member: their photo, or the default system avatar. */
+export declare function UserAvatar({ size, name, src, className }: UserAvatarProps): import("react").JSX.Element;
+```
+
+### components/UserChip/UserChip
+
+```ts
+export type UserChipSize = 'xs' | 'sm';
+export type UserChipKind = 'pill' | 'plain';
+export interface UserChipProps {
+    /** pill = filled rounded background; plain = no background (dense lists, tables). */
+    kind?: UserChipKind;
+    /** xs = 20 px high, sm = 24 px high. */
+    size?: UserChipSize;
+    /** The person's name (Figma `label`). One line; truncates with an ellipsis when it does not fit. */
+    children: string;
+    /** Photo URL for the UserAvatar. Without it the default system avatar shows. */
+    avatarSrc?: string;
+    /** Status Lozenge after the name (Figma hasLozenge). Figma defines it for size="sm" only, so xs ignores it. */
+    lozenge?: ReactNode;
+    /** Shows a DismissButton (Figma removable=true) that calls this. */
+    onRemove?: () => void;
+    /** Accessible name of the remove button. Default: "Remove {children}". */
+    removeLabel?: string;
+    className?: string;
+}
+/** A person (avatar + name) as a compact chip. Not interactive; the only control is the optional dismiss button. */
+export declare function UserChip({ kind, size, children, avatarSrc, lozenge, onRemove, removeLabel, className }: UserChipProps): import("react").JSX.Element;
+```
+
+### components/ListBox/ListBox
+
+```ts
+export interface ListBoxProps<T> extends Omit<RACListBoxProps<T>, 'className' | 'style'> {
+    className?: string;
+}
+/**
+ * A list of options (Figma `List` with ListBoxItem rows): padding space/xs, items space/3xs apart.
+ * Inside Select it comes built in. On its own, give it aria-label and a selectionMode.
+ */
+export declare function ListBox<T extends object>({ className, ...props }: ListBoxProps<T>): import("react").JSX.Element;
+export interface ListBoxSectionProps<T> extends Omit<RACListBoxSectionProps<T>, 'className' | 'style'> {
+    className?: string;
+}
+/** A group of options, usually under a ListHeader. Separate groups with ListSeparator. */
+export declare function ListBoxSection<T extends object>({ className, ...props }: ListBoxSectionProps<T>): import("react").JSX.Element;
+```
+
+### components/ListBox/ListBoxItem
+
+```ts
+export interface ListBoxItemProps<T> extends Omit<RACListBoxItemProps<T>, 'children' | 'className' | 'style'> {
+    /**
+     * Option content (Figma `_list-label`): a string label (content=text), or a non-interactive Tag or UserChip
+     * (content=tag | userChip). For anything but a string, pass textValue.
+     */
+    children: ReactNode;
+    /** Muted second line under a string label (Figma hasDescription + description). */
+    description?: ReactNode;
+    /** 24 px icon or a UserAvatar size="sm" before the content (Figma hasLeading + `_leading`). */
+    leading?: ReactNode;
+    /** Non-interactive content after the label (Figma hasTrailing + trailing slot). */
+    trailing?: ReactNode;
+    /** A Badge at the end of the row (Figma hasBadge). */
+    badge?: ReactNode;
+    /**
+     * Shows the selection mark: a checkbox (multiple) or a check (single). Figma hasCheckbox. false: the mark and its
+     * 24 px cell are gone and only the background shows the selection. Set it the same on every row of a list.
+     */
+    hasCheckbox?: boolean;
+    /**
+     * For a row that stands for a group of other rows (multiple selection only): some of the group is selected, so the
+     * checkbox shows a dash. The row itself is not selected then; keep its key out of selectedKeys.
+     */
+    isIndeterminate?: boolean;
+    className?: string;
+}
+export declare const BG_SELECTED = "bg-list-item-bg-selected-default data-hovered:not-data-pressed:bg-list-item-bg-selected-hover data-focused:not-data-pressed:bg-list-item-bg-selected-hover data-pressed:bg-list-item-bg-selected-active";
+/** One option in a ListBox or in the list of a Select. */
+export declare function ListBoxItem<T extends object>({ children, description, leading, trailing, badge, hasCheckbox, isIndeterminate, textValue, className, ...props }: ListBoxItemProps<T>): import("react").JSX.Element;
+```
+
+### components/ListBox/ListHeader
+
+```ts
+export interface ListHeaderProps extends Omit<ComponentProps<typeof Header>, 'className' | 'style'> {
+    className?: string;
+}
+/**
+ * Title of a group of rows (Figma `ListHeader`), inside ListBoxSection or MenuSection.
+ * React Aria uses it as the group's accessible name. One line, truncates, upper case.
+ * The first section of a list drops the top padding.
+ */
+export declare function ListHeader({ className, ...props }: ListHeaderProps): import("react").JSX.Element;
+```
+
+### components/ListBox/ListSeparator
+
+```ts
+export interface ListSeparatorProps extends Omit<SeparatorProps, 'className' | 'style' | 'elementType' | 'orientation' | 'render'> {
+    className?: string;
+}
+/**
+ * Line between groups of rows (Figma `ListSeparator`) in a ListBox or Menu.
+ * Runs edge to edge of the Popover: it overhangs the list padding (space/xs) on both sides.
+ */
+export declare function ListSeparator({ className, ...props }: ListSeparatorProps): import("react").JSX.Element;
+```
+
+### components/Menu/Menu
+
+```ts
+export { MenuTrigger, SubmenuTrigger, type MenuTriggerProps, type SubmenuTriggerProps } from 'react-aria-components';
+type SelectionProps = 'selectionMode' | 'selectedKeys' | 'defaultSelectedKeys' | 'onSelectionChange' | 'disallowEmptySelection';
+export interface MenuProps<T> extends Omit<RACMenuProps<T>, 'className' | 'style' | SelectionProps> {
+    className?: string;
+}
+/**
+ * A list of actions (Figma `List` with MenuItem rows). Same look as ListBox, menu role and keyboard behaviour.
+ * <MenuTrigger><IconButton …/><Popover><Menu onAction={…}>…</Menu></Popover></MenuTrigger>
+ */
+export declare function Menu<T extends object>({ className, ...props }: MenuProps<T>): import("react").JSX.Element;
+export interface MenuSectionProps<T> extends Omit<RACMenuSectionProps<T>, 'className' | 'style' | SelectionProps> {
+    className?: string;
+}
+/** A group of actions, usually under a ListHeader. Separate groups with ListSeparator. */
+export declare function MenuSection<T extends object>({ className, ...props }: MenuSectionProps<T>): import("react").JSX.Element;
+```
+
+### components/Menu/MenuItem
+
+```ts
+export type MenuItemIntent = 'neutral' | 'danger';
+export interface MenuItemProps<T> extends Omit<RACMenuItemProps<T>, 'children' | 'className' | 'style'> {
+    /** A string label, or a non-interactive Tag or UserChip (then pass textValue). */
+    children: ReactNode;
+    /** danger: destructive actions (Delete, Remove). Figma `intent`. */
+    intent?: MenuItemIntent;
+    /** Muted second line under a string label. */
+    description?: ReactNode;
+    /** 24 px icon or a UserAvatar size="sm" before the label (Figma hasLeading). */
+    leading?: ReactNode;
+    /** Non-interactive content after the label: a shortcut, Lozenge, Tag (Figma hasTrailing). */
+    trailing?: ReactNode;
+    /** A Badge at the end of the row (Figma hasBadge). */
+    badge?: ReactNode;
+    className?: string;
+}
+/**
+ * One action in a Menu (Figma `MenuItem`). Wrap it in SubmenuTrigger to open a submenu; the chevron then shows on its own.
+ */
+export declare function MenuItem<T extends object>({ children, intent, description, leading, trailing, badge, textValue, className, ...props }: MenuItemProps<T>): import("react").JSX.Element;
+```
+
+### components/Popover/Popover
+
+```ts
+export interface PopoverProps extends Omit<RACPopoverProps, 'className' | 'style'> {
+    className?: string;
+}
+/**
+ * Floating surface anchored to a trigger (Figma `Popover`): overlay background, radius lg, elevation shadow.
+ * No padding of its own; the content sets it (ListBox has space/xs). At least as wide as the trigger (a submenu is as wide as its own rows);
+ * React Aria limits the height to the space in the viewport; a ListBox inside, or else the popover, scrolls.
+ * Select builds it in. Use it directly with DialogTrigger or MenuTrigger.
+ */
+export declare function Popover({ className, offset, ...props }: PopoverProps): import("react").JSX.Element;
+```
+
+### components/UserPicker/picker
+
+```ts
+export interface PickerUser {
+    id: string;
+    name: string;
+    /** Photo URL. Without it the default system avatar shows. */
+    avatarSrc?: string;
+    /** The main technician when several are assigned: shows the "Primary" mark. It has nothing to do with being selected. */
+    isPrimary?: boolean;
+}
+export interface PickerGroup {
+    id: string;
+    name: string;
+    users: PickerUser[];
+}
+/** Props of a menu that go to its Popover. */
+export type PickerPopoverProps = Pick<PopoverProps, 'placement' | 'offset' | 'isOpen' | 'defaultOpen' | 'onOpenChange' | 'triggerRef' | 'className'>;
+export declare const PRIMARY_LABEL = "Primary";
+/** Value kept by the parent (`value`) or by the menu itself (`defaultValue`). */
+export declare function useValue<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void): readonly [T, (next: T) => void];
+/** The Popover and the dialog in it; as wide as its content, not as the trigger. */
+export declare function PickerPopover({ label, className, dialogClassName, children, ...props }: PickerPopoverProps & {
+    label: string;
+    dialogClassName?: string;
+    children: (close: () => void) => ReactNode;
+}): import("react").JSX.Element;
+/** A row of a list that stands for one user or for several (a group, "all"). */
+export interface PickerRow {
+    key: string;
+    ids: string[];
+}
+export declare const userRow: (user: PickerUser) => PickerRow;
+export declare const groupRow: (group: PickerGroup) => PickerRow;
+/** Some of the row's users are selected, but not all. */
+export declare const isPartial: (row: PickerRow, value: string[]) => boolean;
+interface PickerListProps extends Pick<ListBoxProps<object>, 'selectionMode' | 'autoFocus' | 'className'> {
+    'aria-label': string;
+    rows: PickerRow[];
+    /** Ids of the selected users. */
+    value: string[];
+    onChange: (value: string[]) => void;
+    children: ReactNode;
+}
+/** ListBox whose selection is a list of user ids; a group row adds or removes all its users. */
+export declare function PickerList({ rows, value, onChange, selectionMode, ...props }: PickerListProps): import("react").JSX.Element;
+/** ListBoxItem of a user: avatar, name and the "Primary" mark. */
+export declare function renderUser(user: PickerUser, primaryLabel: string, hasCheckbox?: boolean): import("react").JSX.Element;
+/** ListBoxItem of a group or of "all": no avatar, a dash while only some of its users are selected. */
+export declare function renderGroup(row: PickerRow, name: string, value: string[]): import("react").JSX.Element;
+```
+
+### components/UserPicker/ScheduleAndCrewSelectMenu
+
+```ts
+export type ScheduleAndCrewVariant = 'schedule' | 'crew';
+export interface ScheduleAndCrewList {
+    users: PickerUser[];
+    /** Ids of the selected users (controlled). */
+    value?: string[];
+    /** Ids of the users selected at first (uncontrolled). */
+    defaultValue?: string[];
+    /** schedule: called on every choice. crew: called when Apply is pressed. */
+    onChange?: (value: string[]) => void;
+}
+export interface ScheduleAndCrewSelectMenuProps extends PickerPopoverProps {
+    /** Accessible name of the menu, for example "Assign job". */
+    'aria-label': string;
+    /** The Schedule list; a choice applies at once. */
+    schedule: ScheduleAndCrewList;
+    /** The Crew list; choices apply with the Apply button, which also closes the menu. Closing it another way drops them. */
+    crew: ScheduleAndCrewList;
+    /** The list that shows (controlled). */
+    variant?: ScheduleAndCrewVariant;
+    /** The list that shows at first (uncontrolled). */
+    defaultVariant?: ScheduleAndCrewVariant;
+    onVariantChange?: (variant: ScheduleAndCrewVariant) => void;
+    scheduleLabel?: string;
+    crewLabel?: string;
+    applyLabel?: string;
+    /** Text of the mark on users with isPrimary. */
+    primaryLabel?: string;
+}
+/** Menu that assigns a schedule or a crew. Opens from a UserSelectButton in a DialogTrigger. */
+export declare function ScheduleAndCrewSelectMenu({ 'aria-label': label, schedule, crew, variant: variantProp, defaultVariant, onVariantChange, scheduleLabel, crewLabel, applyLabel, primaryLabel, ...popover }: ScheduleAndCrewSelectMenuProps): import("react").JSX.Element;
+```
+
+### components/UserPicker/SchedulesSelectMenu
+
+```ts
+export interface SchedulesSelectMenuProps extends PickerPopoverProps {
+    /** Accessible name of the menu, for example "Schedules". */
+    'aria-label': string;
+    /** Users without a group. */
+    users: PickerUser[];
+    /** Each group is a row on the left and a card with its users on the right. */
+    groups: PickerGroup[];
+    /** Ids of the selected users (controlled). A group is selected when all its users are. */
+    value?: string[];
+    /** Ids of the users selected at first (uncontrolled). */
+    defaultValue?: string[];
+    /** Called with the ids when Update is pressed; the menu closes. Closing it another way drops the changes. */
+    onChange?: (value: string[]) => void;
+    /** The Work Pool switch (controlled). */
+    isWorkPoolSelected?: boolean;
+    defaultWorkPoolSelected?: boolean;
+    /** Called at once, without Update. */
+    onWorkPoolChange?: (isSelected: boolean) => void;
+    /** Hint in a tooltip on "?" after "Work Pool". */
+    workPoolInfo?: ReactNode;
+    updateLabel?: string;
+    allLabel?: string;
+    groupsLabel?: string;
+    usersLabel?: string;
+    workPoolLabel?: string;
+    onLabel?: string;
+    offLabel?: string;
+    /** Text of the mark on users with isPrimary. */
+    primaryLabel?: string;
+}
+/** Menu that chooses whose schedules show, by user and by group. Opens from any button in a DialogTrigger. */
+export declare function SchedulesSelectMenu({ 'aria-label': label, users, groups, value: valueProp, defaultValue, onChange, isWorkPoolSelected, defaultWorkPoolSelected, onWorkPoolChange, workPoolInfo, updateLabel, allLabel, groupsLabel, usersLabel, workPoolLabel, onLabel, offLabel, primaryLabel, ...popover }: SchedulesSelectMenuProps): import("react").JSX.Element;
+```
+
+### components/UserPicker/UserSelectButton
+
+```ts
+export interface UserSelectButtonProps extends Omit<RACButtonProps, 'children' | 'className' | 'style' | 'isPending' | 'aria-label'> {
+    /** What the button chooses, for example "Assigned users". Screen readers hear it with the names of the selected users. */
+    'aria-label': string;
+    /** The selected users. Empty: a user icon shows instead of the avatars (Figma state=unselect). */
+    users: PickerUser[];
+    /** How many avatars show before the "+N" counter. */
+    max?: number;
+    className?: string;
+}
+/** Shows the selected users as avatars and opens a user menu: put both in a DialogTrigger. */
+export declare function UserSelectButton({ users, max, className, 'aria-label': ariaLabel, ...props }: UserSelectButtonProps): import("react").JSX.Element;
+```
+
+### components/UserPicker/UserSelectMenu
+
+```ts
+export interface UserSelectMenuProps extends PickerPopoverProps {
+    /** Accessible name of the menu, for example "Assign users". */
+    'aria-label': string;
+    users: PickerUser[];
+    /** single: rows without a checkbox, a choice closes the menu. multiple: rows with a checkbox, the menu stays open. */
+    selectionMode?: 'single' | 'multiple';
+    /** Ids of the selected users (controlled). With selectionMode="single" at most one. */
+    value?: string[];
+    /** Ids of the users selected at first (uncontrolled). */
+    defaultValue?: string[];
+    /** Called with the ids on every choice. */
+    onChange?: (value: string[]) => void;
+    /** Text of the mark on users with isPrimary. */
+    primaryLabel?: string;
+}
+/** Menu with a list of users. Opens from a UserSelectButton in a DialogTrigger. */
+export declare function UserSelectMenu({ 'aria-label': label, users, selectionMode, value: valueProp, defaultValue, onChange, primaryLabel, ...popover }: UserSelectMenuProps): import("react").JSX.Element;
+```
+
+### components/SearchField/SearchField
+
+```ts
+export type SearchFieldVariant = 'box' | 'inline' | 'embedded';
+export interface SearchFieldProps extends Omit<RACSearchFieldProps, 'children' | 'className' | 'style' | 'isInvalid' | 'isReadOnly' | 'validate' | 'validationBehavior'>, FieldLabelProps {
+    /**
+     * box = standalone field; inline = table cell or filter bar (no radius, no resting shadow);
+     * embedded = first item in a Popover above the list (no fill, bottom border only, no focus ring).
+     */
+    variant?: SearchFieldVariant;
+    placeholder?: string;
+    className?: string;
+}
+/**
+ * Field that searches or filters as the user types. The clear button shows while there is a value;
+ * it and Escape empty the field and keep focus. No invalid or readonly state: a query is never wrong.
+ */
+export declare function SearchField(props: SearchFieldProps): import("react").JSX.Element;
+```
+
+### components/Select/Select
+
+```ts
+export type SelectVariant = 'box' | 'inline';
+/** Figma `_more` variant: tag for Tag values, pill for UserChip values, text for very narrow cells. */
+export type SelectMoreKind = 'tag' | 'pill' | 'text';
+type SelectionMode = 'single' | 'multiple';
+/** A selected option as the value slot sees it. */
+export interface SelectedOption<T> {
+    key: Key;
+    textValue: string;
+    /** The item object when the Select gets `items`; null for static children. */
+    value: T | null;
+}
+export interface SelectProps<T extends object, M extends SelectionMode = 'single'> extends Omit<RACSelectProps<T, M>, 'children' | 'className' | 'style'>, LabelledFieldProps {
+    /** box = standalone field; inline = table cell or filter bar (no radius, no resting shadow, values on one line). */
+    variant?: SelectVariant;
+    /** ListBoxItem elements, or a function of each item when `items` is passed. */
+    children: ReactNode | ((item: T) => ReactNode);
+    /** Options for a dynamic list; render each with `children`. */
+    items?: Iterable<T>;
+    /** 24 px icon before the value (Figma hasIcon + icon). */
+    icon?: ReactNode;
+    /** Shows the value but does not open or change it (Figma state=readonly). */
+    isReadOnly?: boolean;
+    /**
+     * Multiple selection: how one selected option looks in the field (Figma value slot: Tag or UserChip).
+     * Default: a neutral Tag with the option's textValue.
+     */
+    renderValue?: (option: SelectedOption<T>) => ReactNode;
+    /** Look of the "+N" counter when values do not fit (inline only). Use pill with UserChip values. */
+    moreKind?: SelectMoreKind;
+    className?: string;
+}
+/** Lets the user pick one or several values from a list that opens under the field. */
+export declare function Select<T extends object, M extends SelectionMode = 'single'>(props: SelectProps<T, M>): import("react").JSX.Element;
+```
+
+### components/AddressInput/AddressInput
+
+```ts
+export interface Address {
+    street1: string;
+    street2: string;
+    city: string;
+    state: string;
+    zip: string;
+}
+export type AddressField = keyof Address;
+export interface AddressInputProps extends LabelledFieldProps {
+    /** Controlled value. Missing fields are empty. */
+    value?: Partial<Address>;
+    /** Uncontrolled initial value. */
+    defaultValue?: Partial<Address>;
+    /** Called with the whole address when any field changes. */
+    onChange?: (value: Address) => void;
+    /** Fields to show as invalid (each field keeps its own error state). */
+    invalidFields?: AddressField[];
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    /** Makes every field but Street 2 required and shows the marker after the label. */
+    isRequired?: boolean;
+    /** Names the block for screen readers. Default "Address" (`label` or a Field label replaces it). */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    className?: string;
+}
+/**
+ * Postal address in one block: Street 1, Street 2, then City, State and Zip on one row.
+ * Built from Input variant="inline" joined like InputGroup; only the outer corners are rounded.
+ */
+export declare function AddressInput(props: AddressInputProps): import("react").JSX.Element;
+```
+
+### components/InputGroup/InputGroup
+
+```ts
+export interface InputGroupProps {
+    /** Two or more fields with variant="inline": Input, Select, SearchField (Figma slot `items`). */
+    children: ReactNode;
+    /** Names the group for screen readers, e.g. "Name". */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    className?: string;
+}
+/**
+ * Item rules, shared with AddressInput:
+ * - neighbours overlap by space/overlap/md so their borders merge (CSS gap cannot be negative: a margin);
+ * - the item with keyboard focus is raised above its neighbours, an invalid item too (focus wins). An open Select
+ *   counts as focused: the focus itself is then in its popover;
+ * - only the outer corners of the group are rounded (`data-field-frame` is the visible box of each field).
+ * React Aria puts a <template> next to collection components (Select), so the item selectors skip it.
+ */
+export declare const GROUP_ITEM_LAYERS = "[&>*]:relative [&>*:has([data-invalid]):not(:focus-within)]:z-(--z-index-raised) [&>*:focus-within]:z-[calc(var(--z-index-raised)+1)] [&>[data-open]]:z-[calc(var(--z-index-raised)+1)]";
+/** Overlap between neighbouring items on the inline axis. */
+export declare const GROUP_ROW = "[&>*]:min-w-0 [&>*]:flex-1 [&>:not(template)~:not(template)]:ms-(--space-overlap-md)";
+/**
+ * Joins several fields into one control with shared borders: first and last name, amount and currency.
+ * The group draws the resting shadow once; items share the width.
+ */
+export declare function InputGroup({ children, className, ...aria }: InputGroupProps): import("react").JSX.Element;
+```
+
+### components/PhoneInput/PhoneInput
+
+```ts
+export interface PhoneInputProps extends LabelledFieldProps {
+    /** Controlled number: digits only, up to 10 (US). Shown as (000) 000 - 0000. */
+    value?: string;
+    defaultValue?: string;
+    /** Called with the digits only. */
+    onChange?: (digits: string) => void;
+    /** Controlled number type, one of `types`. */
+    type?: string;
+    defaultType?: string;
+    onTypeChange?: (type: string) => void;
+    /** Number types for the Select. */
+    types?: string[];
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    isInvalid?: boolean;
+    /** Makes the number required and shows the marker after the label. */
+    isRequired?: boolean;
+    /** Names the group for screen readers. Default "Phone number" (`label` or a Field label replaces it). */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    className?: string;
+}
+/** Digits → "(000) 000 - 0000" as far as they go. */
+export declare function formatPhone(digits: string): string;
+/** Phone number with its type (Mobile, Home, Work…): Input and Select joined as an InputGroup. */
+export declare function PhoneInput(props: PhoneInputProps): import("react").JSX.Element;
+```
+
+### components/TimeInput/TimeInput
+
+```ts
+export interface TimeInputProps extends LabelledFieldProps {
+    /** Controlled time as a 24-hour string, "14:30" for 02:30 PM; null = empty. */
+    value?: string | null;
+    /** Time at first (uncontrolled), e.g. "09:00". */
+    defaultValue?: string | null;
+    /** Called with the new time, always "HH:mm". While no hour is picked the value stays null and this is not called. */
+    onChange?: (value: string) => void;
+    /** Step of the minutes menu. Default 5. A value between the steps is added to the menu. */
+    minuteStep?: number;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    isInvalid?: boolean;
+    /** Makes the time required and shows the marker after the label. */
+    isRequired?: boolean;
+    /** Names the group for screen readers. Default "Time" (`label` or a Field label replaces it). */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    className?: string;
+}
+/** Time of day in 12-hour format: hours, minutes and AM / PM joined in one field. */
+export declare function TimeInput(props: TimeInputProps): import("react").JSX.Element;
+```
+
+### components/DurationInput/DurationInput
+
+```ts
+export interface DurationInputProps extends LabelledFieldProps {
+    /** Controlled duration in minutes, 90 for 1 h 30 m; null = empty. */
+    value?: number | null;
+    /** Duration at first (uncontrolled), in minutes. */
+    defaultValue?: number | null;
+    /** Called with the new duration in minutes. The first choice in either menu sets the value; the other part counts as 00. */
+    onChange?: (value: number) => void;
+    /** Step of the minutes menu. Default 5. A value between the steps is added to the menu. */
+    minuteStep?: number;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    isInvalid?: boolean;
+    /** Makes the duration required and shows the marker after the label. */
+    isRequired?: boolean;
+    /** Names the group for screen readers. Default "Duration" (`label` or a Field label replaces it). */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    className?: string;
+}
+/** How long something takes: hours and minutes joined in one field, the value is a number of minutes. */
+export declare function DurationInput(props: DurationInputProps): import("react").JSX.Element;
+```
+
+### components/Calendar/Calendar
+
+```ts
+interface CalendarBaseOwnProps extends DateLimits {
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    /** Moves the focus to the chosen day (or today) when the calendar appears. */
+    autoFocus?: boolean;
+    /** Names the calendar for screen readers, together with the month shown. */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    className?: string;
+}
+export type CalendarProps = CalendarBaseOwnProps & DateSelection & {
+    /** The days fill the width of the container. Otherwise a day is 40 × 40 px. */
+    isFullWidth?: boolean;
+};
+/** String value (controlled or not) ↔ React Aria dates. Shared with CalendarPanel. */
+export declare function useSelection({ range, value, defaultValue, onChange }: DateSelection): {
+    value: CalendarDateRange & null;
+    select: (next: string | DateRange) => void;
+    onChange: (next: DateValue | {
+        start: DateValue;
+        end: DateValue;
+    }) => void;
+};
+/**
+ * One month to choose a date or, with `range`, a start and an end. Always six rows high.
+ * For two months or ready-made ranges use CalendarPanel; for a form field use DatePicker.
+ */
+export declare function Calendar({ range, value, defaultValue, onChange, minValue, maxValue, isDateUnavailable, today, locale, ...props }: CalendarProps): import("react").JSX.Element;
+```
+
+### components/Calendar/CalendarPanel
+
+```ts
+export interface CalendarPanelOptions {
+    /** Two months side by side. Default: on for a range, off for one date. */
+    secondCalendar?: boolean;
+    /**
+     * Ready-made ranges on the left, only with `range`. Default: on, with This Week, Last Month and so on, counted from
+     * today. false hides the list, an array replaces it.
+     */
+    rangePresetList?: boolean | DateRangePreset[];
+}
+export type CalendarPanelProps = DateLimits & DateSelection & CalendarPanelOptions & {
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    /** Moves the focus to the chosen day (or today) when the panel appears. */
+    autoFocus?: boolean;
+    /** Names the calendar for screen readers, together with the months shown. */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    className?: string;
+};
+/** Internal: the panel in React Aria dates. DatePicker leaves out value and onChange; React Aria passes them down. */
+export declare function PanelBase({ secondCalendar, rangePresetList, onPreset, locale, calendarKey, className, ...calendar }: CalendarBaseProps & CalendarPanelOptions & {
+    onPreset: (range: DateRange) => void;
+    locale: string;
+    calendarKey?: number;
+}): import("react").JSX.Element;
+/**
+ * One or two months with ready-made ranges: the content of DatePicker's popover, also for choosing a period on a page.
+ * It has no background or shadow of its own.
+ */
+export declare function CalendarPanel({ range, value, defaultValue, onChange, minValue, maxValue, isDateUnavailable, today, locale, autoFocus, ...props }: CalendarPanelProps): import("react").JSX.Element;
+```
+
+### components/DatePicker/DatePicker
+
+```ts
+interface DatePickerOwnProps extends DateLimits, CalendarPanelOptions {
+    /** box = standalone field; inline = table cell or input-group item (no radius, no resting shadow). */
+    variant?: InputVariant;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    isInvalid?: boolean;
+    /** Makes the date required and shows the marker after the label. */
+    isRequired?: boolean;
+    autoFocus?: boolean;
+    /** Controls the calendar popover. */
+    isOpen?: boolean;
+    onOpenChange?: (isOpen: boolean) => void;
+    /** Names the field for screen readers. Default "Date" or "Date range" (`label` or a Field label replaces it). */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    className?: string;
+}
+export type DatePickerProps = LabelledFieldProps & DatePickerOwnProps & DateSelection<null>;
+/**
+ * Field for a date or, with `range`, a start and an end date: typed in, or chosen in the calendar popover.
+ * A typed date outside the limits, or an end before the start, makes the field invalid and shows `errorMessage`.
+ */
+export declare function DatePicker(props: DatePickerProps): import("react").JSX.Element;
+```
+
+### lib/date
+
+```ts
+/** First and last day, both included: { start: '2026-11-23', end: '2026-12-22' }. */
+export interface DateRange {
+    start: string;
+    end: string;
+}
+/** A ready-made range in the list of CalendarPanel and DatePicker. */
+export interface DateRangePreset extends DateRange {
+    label: string;
+}
+/** Which dates can be chosen, and how dates are shown. The same props on Calendar, CalendarPanel and DatePicker. */
+export interface DateLimits {
+    /** First date that can be chosen, "2026-12-01". */
+    minValue?: string;
+    /** Last date that can be chosen. */
+    maxValue?: string;
+    /** Return true for a date that cannot be chosen, such as a day off. Gets "2026-12-25". */
+    isDateUnavailable?: (date: string) => boolean;
+    /** Today, "2026-12-22": the dot in the calendar and the ready-made ranges. Default: the date on the user's device. */
+    today?: string;
+    /** Language and date format. Default "en-US": MM/DD/YYYY, the week starts on Sunday. */
+    locale?: string;
+}
+/** One date, or with `range` a start and an end. */
+export type DateSelection<Empty = never> = {
+    /** Choose a start and an end date instead of one date. */
+    range?: false;
+    /** Controlled date, "2026-12-22"; null = empty. */
+    value?: string | null;
+    /** Date at first (uncontrolled). */
+    defaultValue?: string | null;
+    onChange?: (value: string | Empty) => void;
+} | {
+    range: true;
+    /** Controlled range, { start: "2026-11-23", end: "2026-12-22" }; null = empty. */
+    value?: DateRange | null;
+    /** Range at first (uncontrolled). */
+    defaultValue?: DateRange | null;
+    onChange?: (value: DateRange | Empty) => void;
+};
+export interface CalendarDateRange {
+    start: CalendarDate;
+    end: CalendarDate;
+}
+/** A string that is not a date counts as empty. */
+export declare function toDate(value: string | null | undefined): CalendarDate | null;
+export declare function toRange(value: DateRange | null | undefined): CalendarDateRange | null;
+export declare const fromRange: (range: {
+    start: DateValue;
+    end: DateValue;
+}) => DateRange;
+/** Strings → React Aria props. Keys without a value are left out, so they do not hide what DatePicker passes down. */
+export declare function toLimits({ minValue, maxValue, isDateUnavailable }: DateLimits): {
+    minValue?: CalendarDate | undefined;
+    maxValue?: CalendarDate | undefined;
+    isDateUnavailable?: ((date: DateValue) => boolean) | undefined;
+};
+export declare const toToday: (today: string | undefined) => CalendarDate;
+/** The list of Figma CalendarPanel, counted from today. */
+export declare function defaultPresets(today: CalendarDate, locale: string): DateRangePreset[];
+/** "Nov 23 – Dec 22". */
+export declare function formatRange({ start, end }: CalendarDateRange, locale: string): string;
+```
+
+### components/TextArea/TextArea
+
+```ts
+export type TextAreaVariant = 'box' | 'inline';
+export interface TextAreaProps extends Omit<TextFieldProps, 'children' | 'className' | 'style'>, CountedFieldProps {
+    /** box = standalone field (resizable vertically); inline = table cell (no radius, no resting shadow, no resize). */
+    variant?: TextAreaVariant;
+    placeholder?: string;
+    /** Minimum number of visible lines. Sets the height; the Figma height is only an example. */
+    rows?: number;
+    className?: string;
+}
+/**
+ * Multi-line field for longer text: notes, comments, job descriptions. Text wraps and starts at the top.
+ * In variant=box the field can be resized vertically while it is editable (Figma `_resize-handle`: the browser draws it).
+ */
+export declare function TextArea(props: TextAreaProps): import("react").JSX.Element;
+```
+
+### components/Field/Field
+
+```ts
+export interface FieldProps extends CountedFieldProps {
+    /**
+     * The row content (Figma slot `input`), stacked space/md apart: several fields, a field and a button, or only a Switch
+     * or a button. For one field use the field's own `label` instead.
+     */
+    children: ReactNode;
+    /** Label text (Figma `label`). Names the whole row for screen readers. */
+    label: ReactNode;
+    /** Shows the required marker and makes the fields required (Figma hasRequired). */
+    isRequired?: boolean;
+    /** Passed to every field, Checkbox and Switch in the slot. Buttons keep their own isDisabled. */
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    /** Passed to every field in the slot; also shows errorMessage. */
+    isInvalid?: boolean;
+    /** Character limit of a text field in the slot. Shows the counter "Number of characters 0/200" (Figma hasCounter + maxCount). */
+    maxLength?: number;
+    className?: string;
+}
+/**
+ * One label for a row that is not a single field: several fields, a field with a button, only a Switch or a button.
+ * A single field has the same props itself: `<Input label="Email" labelPosition="side" description="…" />`.
+ * State set here is passed to the fields; fields inside may have their own label or aria-label.
+ */
+export declare function Field(props: FieldProps): import("react").JSX.Element;
+```
+
+### components/Field/labelProps
+
+```ts
+export type FieldLabelPosition = 'top' | 'side';
+export type FieldLabelWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+/** Label and hint: the same props on every field and on Field. */
+export interface FieldLabelProps {
+    /** Label text (Figma `label`). Without it the field has no label row: pass aria-label. */
+    label?: ReactNode;
+    /** top = Figma Field (label above), side = Figma FieldInline (label column on the left). */
+    labelPosition?: FieldLabelPosition;
+    /** Width of the side label column (Figma `size` on FieldInline): 128 / 140 / 160 / 180 / 200 px. Use one width per form. */
+    labelWidth?: FieldLabelWidth;
+    /** 24 px icon before the label (Figma hasIcon + icon). */
+    labelIcon?: ReactNode;
+    /** Short hint behind a "?" after the label, shown on hover, focus or press (Figma hasTooltip). Needs `label`. */
+    info?: ReactNode;
+    /** Any element at the end of the label row: menu, segmented control, toggle, badge (Figma hasTrailing + trailing). */
+    labelTrailing?: ReactNode;
+    /** Muted text under the field (Figma hasDescription + description). */
+    description?: ReactNode;
+}
+/** Label, hint and error of a field that can be invalid. */
+export interface LabelledFieldProps extends FieldLabelProps {
+    /** Error under the field, shown only while the field is invalid (Figma hasError + errorMessage). */
+    errorMessage?: ReactNode;
+}
+/** Text fields: with a label (or description), maxLength also shows the counter "Number of characters 0/200". */
+export interface CountedFieldProps extends LabelledFieldProps {
+    /** Text before the count (Figma counterLabel). */
+    counterLabel?: ReactNode;
+}
+```
+
+### components/Button/buttonStyles
+
+```ts
+export type ButtonVariant = 'default' | 'default-subtle' | 'primary' | 'primary-subtle' | 'secondary' | 'secondary-subtle' | 'subsidiary-subtle' | 'accent' | 'success' | 'danger' | 'danger-subtle';
+export type ButtonSize = 'md' | 'sm';
+/** In Figma order. */
+export declare const BUTTON_VARIANTS: ButtonVariant[];
+/** Figma `state` values of Button and IconButton (for stories). */
+export declare const BUTTON_STATES: readonly ['default', 'hover', 'active', 'focused', 'disabled', 'loading'];
+interface Look {
+    /** Root: background, border, text colour. */
+    root: string;
+    /** Shadows when the button stands alone. */
+    shadow: string;
+    /** Has a border and resting shadow (false for default-subtle, subsidiary-subtle, danger-subtle). */
+    framed: boolean;
+    /** Icon slots (colour follows the root state through `group`). */
+    icon: string;
+    /** Spinner while pending. */
+    spinner: string;
+}
+export declare function buttonLook(variant: ButtonVariant): Look;
+/** Root classes shared by both buttons, before size. Corners and shadow come from `buttonFrame`. */
+export declare const BUTTON_BASE = "group relative inline-flex shrink-0 cursor-pointer data-disabled:cursor-default data-pending:cursor-default items-center whitespace-nowrap outline-none select-none";
+/** True inside ButtonGroup. */
+export declare const ButtonGroupContext: import("react").Context<boolean>;
+/**
+ * Corners and shadows: standalone, or as an item of ButtonGroup. Items of borderless variants are marked
+ * `data-borderless`; ButtonGroup then drops its resting shadow (designer decision 2026-11-10).
+ */
+export declare function useButtonFrame(look: Look): {
+    className: string;
+    'data-borderless'?: true;
+};
+/** Spinner box per button size: md → 24 px, sm → 20 px. */
+export declare const SPINNER_SIZE: {
+    readonly md: 'sm';
+    readonly sm: 'xs';
+};
+```
+
+### components/Calendar/CalendarBase
+
+```ts
+export interface CalendarBaseProps {
+    range?: boolean;
+    months?: number;
+    today: CalendarDate;
+    isFullWidth?: boolean;
+    /** Leave out inside DatePicker: React Aria passes the value down. */
+    value?: CalendarDate | CalendarDateRange | null;
+    onChange?: (value: DateValue | {
+        start: DateValue;
+        end: DateValue;
+    }) => void;
+    minValue?: CalendarDate;
+    maxValue?: CalendarDate;
+    isDateUnavailable?: (date: DateValue) => boolean;
+    defaultFocusedValue?: CalendarDate;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    autoFocus?: boolean;
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    className?: string;
+    children?: ReactNode;
+}
+/** One or more months in one React Aria calendar: the arrows of every month turn them all, one month at a time. */
+export declare function CalendarBase({ range, months, today, isFullWidth, value, onChange, className, ...props }: CalendarBaseProps): import("react").JSX.Element;
+```

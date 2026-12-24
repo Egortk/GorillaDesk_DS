@@ -1,0 +1,19 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./jsx-runtime-MKhVqBIO.js";import{a as n,i as r,l as i,n as a,r as o}from"./helpers-BwdB2KoS.js";import{i as s,t as c}from"./Autocomplete-wG-B8caQ.js";import{i as l,n as u,r as d,s as f,t as p}from"./Popover-B630r1Da.js";import{n as m,t as h}from"./useFilter-CsaOAZfW.js";import{n as g,t as _}from"./SearchField-B0WIy-py.js";import{n as v,t as y}from"./Button-Bn4989TO.js";import{i as b,n as x,o as S,r as C}from"./ListBoxItem-CkkcTRIa.js";function w(){let{contains:e}=h({sensitivity:`base`});return(0,T.jsxs)(d,{defaultOpen:!0,children:[(0,T.jsx)(y,{children:`Frequency`}),(0,T.jsx)(p,{placement:`bottom start`,children:(0,T.jsx)(l,{"aria-label":`Frequency`,className:`w-60 outline-none`,children:(0,T.jsxs)(c,{filter:e,children:[(0,T.jsx)(_,{"aria-label":`Search frequency`,placeholder:`Search`,variant:`embedded`,autoFocus:!0}),(0,T.jsx)(b,{"aria-label":`Frequency`,items:M,selectionMode:`single`,defaultSelectedKeys:[`bi-weekly`],children:e=>(0,T.jsx)(x,{id:e.id,children:e.name})})]})})})]})}var T,E,D,O,k,A,j,M,N,P;function F(){return(F=e((()=>{s(),f(),m(),i(),v(),S(),C(),u(),g(),T=t(),E={title:`Components/SearchField`,component:_,args:{"aria-label":`Search`,placeholder:`Search`,variant:`box`,isDisabled:!1},argTypes:{variant:{control:`inline-radio`,options:[`box`,`inline`,`embedded`]}},parameters:{controls:{include:[`placeholder`,`variant`,`isDisabled`]}},render:e=>(0,T.jsx)(`div`,{className:`w-60`,children:(0,T.jsx)(_,{...e})})},D={},O={...r,args:{...o}},k=[`default`,`hover`,`focused`,`disabled`],A=[`box`,`box + value`,`inline`,`inline + value`,`embedded`,`embedded + value`],j={render:()=>(0,T.jsx)(n,{rows:k,cols:A,render:(e,t)=>(0,T.jsx)(`div`,{className:`w-60`,children:(0,T.jsx)(a,{state:e===`hover`||e===`focused`?e:`default`,target:`[role=group]`,children:(0,T.jsx)(_,{"aria-label":`${e} ${t}`,placeholder:`Search`,variant:t.split(` `)[0],defaultValue:t.endsWith(`value`)?`Value`:void 0,isDisabled:e===`disabled`})})})})},M=[`Monthly`,`Bi-weekly`,`Quarterly`,`One time`].map(e=>({id:e.toLowerCase(),name:e})),N={parameters:{layout:`padded`},render:()=>(0,T.jsx)(`div`,{className:`h-72`,children:(0,T.jsx)(w,{})})},P=[`Playground`,`WithLabel`,`States`,`InMenu`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+  ...LABEL_CONTROLS,
+  args: {
+    ...LABEL_ARGS
+  }
+}`,...O.parameters?.docs?.source},description:{story:`The field with its own label, hint and error (Figma Field / FieldInline).`,...O.parameters?.docs?.description}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  render: () => <Matrix rows={STATES} cols={COLS} render={(state, col) => <div className="w-60">
+          <Force state={state === 'hover' || state === 'focused' ? state : 'default'} target="[role=group]">
+            <SearchField aria-label={\`\${state} \${col}\`} placeholder="Search" variant={col.split(' ')[0] as 'box' | 'inline' | 'embedded'} defaultValue={col.endsWith('value') ? 'Value' : undefined} isDisabled={state === 'disabled'} />
+          </Force>
+        </div>} />
+}`,...j.parameters?.docs?.source},description:{story:`Every Figma variant (variant × state × filled). hover / focused are forced on the field.`,...j.parameters?.docs?.description}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+  parameters: {
+    layout: 'padded'
+  },
+  render: () => <div className="h-72">
+      <MenuWithSearch />
+    </div>
+}`,...N.parameters?.docs?.source},description:{story:`variant=embedded at the top of a Popover, filtering the list below (React Aria Autocomplete). Figma: Popover example "menu with search".`,...N.parameters?.docs?.description}}}})))()}F();export{N as InMenu,D as Playground,j as States,O as WithLabel,P as __namedExportsOrder,E as default};

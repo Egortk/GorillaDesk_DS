@@ -1,0 +1,18 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./jsx-runtime-MKhVqBIO.js";import{a as n,i as r,l as i,n as a,r as o}from"./helpers-BwdB2KoS.js";import{n as s,t as c}from"./TextArea-Dt1l57HY.js";var l,u,d,f,p,m,h,g,_;function v(){return(v=e((()=>{i(),s(),l=t(),u={title:`Components/TextArea`,component:c,args:{"aria-label":`Note`,placeholder:`Placeholder`,variant:`box`,rows:6,isDisabled:!1,isReadOnly:!1,isInvalid:!1},argTypes:{variant:{control:`inline-radio`,options:[`box`,`inline`]}},parameters:{controls:{include:[`placeholder`,`variant`,`rows`,`isDisabled`,`isReadOnly`,`isInvalid`]}},decorators:[e=>(0,l.jsx)(`div`,{className:`w-60`,children:e()})]},d={},f={...r,args:{...o,errorMessage:`Error message`}},p=[`default`,`hover`,`focused`,`disabled`,`readonly`,`invalid`,`invalid-hover`,`invalid-focused`],m=[`box`,`box + value`,`inline`,`inline + value`],h={decorators:[e=>e()],render:()=>(0,l.jsx)(n,{rows:p,cols:m,render:(e,t)=>(0,l.jsx)(`div`,{className:`w-60`,children:(0,l.jsx)(a,{state:e.endsWith(`hover`)?`hover`:e.endsWith(`focused`)?`focused`:`default`,target:`.group`,children:(0,l.jsx)(c,{"aria-label":`${e} ${t}`,placeholder:`Placeholder`,variant:t.startsWith(`box`)?`box`:`inline`,defaultValue:t.endsWith(`value`)?`Value`:void 0,isDisabled:e===`disabled`,isReadOnly:e===`readonly`,isInvalid:e.startsWith(`invalid`)})})})})},g={args:{defaultValue:`Customer asked to call 30 minutes before arrival. Gate code is 4512. Dog in the back yard: friendly, but keep the gate closed. Treat the garage and the shed as well.`}},_=[`Playground`,`WithLabel`,`States`,`LongText`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  ...LABEL_CONTROLS,
+  args: {
+    ...LABEL_ARGS,
+    errorMessage: 'Error message'
+  }
+}`,...f.parameters?.docs?.source},description:{story:`The field with its own label, hint and error (Figma Field / FieldInline).`,...f.parameters?.docs?.description}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  decorators: [Story => Story()],
+  render: () => <Matrix rows={STATES} cols={COLS} render={(state, col) => <div className="w-60">
+          <Force state={state.endsWith('hover') ? 'hover' : state.endsWith('focused') ? 'focused' : 'default'} target=".group">
+            <TextArea aria-label={\`\${state} \${col}\`} placeholder="Placeholder" variant={col.startsWith('box') ? 'box' : 'inline'} defaultValue={col.endsWith('value') ? 'Value' : undefined} isDisabled={state === 'disabled'} isReadOnly={state === 'readonly'} isInvalid={state.startsWith('invalid')} />
+          </Force>
+        </div>} />
+}`,...h.parameters?.docs?.source},description:{story:`Every Figma variant (state × filled × variant). hover / focused are forced on the field.`,...h.parameters?.docs?.description}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  args: {
+    defaultValue: 'Customer asked to call 30 minutes before arrival. Gate code is 4512. Dog in the back yard: friendly, but keep the gate closed. Treat the garage and the shed as well.'
+  }
+}`,...g.parameters?.docs?.source},description:{story:`Long text wraps; the box variant can be resized vertically.`,...g.parameters?.docs?.description}}}})))()}v();export{g as LongText,d as Playground,h as States,f as WithLabel,_ as __namedExportsOrder,u as default};
