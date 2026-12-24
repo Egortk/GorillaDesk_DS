@@ -5,6 +5,13 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-24 | **User Picker** is four components (UserSelectButton, UserSelectMenu, ScheduleAndCrewSelectMenu, SchedulesSelectMenu) that take users as data and return ids. `DialogTrigger` is re-exported from React Aria to open them. | The lists repeat across the product; with data as props every screen gets the same rows, keyboard behaviour and group logic. |
+| 2026-12-24 | "Primary" marks the main technician when several are assigned: `isPrimary` on a user, not a result of the selection. | Designer's answer. |
+| 2026-12-24 | In ScheduleAndCrewSelectMenu only Crew has Apply; Schedule applies every choice at once. In SchedulesSelectMenu the selection applies with Update, the Work Pool switch at once. | Drawn so in Figma and confirmed; without a button a choice has nothing to wait for, and a Switch always applies at once. |
+| 2026-12-24 | SchedulesSelectMenu keeps only user ids: a group is selected when all its users are. Groups on the left and cards on the right are the same groups. | One source for the state; the two sides cannot disagree. |
+| 2026-12-24 | SchedulesSelectMenu grows in width without a limit of its own; past the window its columns scroll sideways, and a group longer than the menu scrolls in its card. | Designer keeps the growing layout. The scrolling is only a safety net for cases Figma does not show. |
+| 2026-12-24 | Menu heights are counted in 32 px rows: 448 px = 14 rows, at most 384 px = 12 rows (Figma 386). | There is no height token for menus; replace if the designer adds one. |
+| 2026-12-24 | `ListBoxItem` has `isIndeterminate` (dash, `aria-checked="mixed"`), and its badge is read by screen readers as a description. | Needed for group rows; "Primary" would otherwise be visible only. |
 | 2026-12-24 | Tab is flat: no padding around its background and no rounded corners, unlike `_segmentedItem`. The focus ring is square too. | Designer's choice: the background sits right on the line. |
 | 2026-12-23 | The component is `Tabs` (Figma) = `Tabs`, `TabList`, `Tab`, `TabPanel` (code). Tab has the build of `_segmentedItem` without `danger`; the selected tab is marked by a line, not a plate. | Designer's choice; the names are the usual ones in React. |
 | 2026-12-23 | Tabs that do not fit scroll sideways, without a visible scrollbar. | Not drawn in Figma. Cut labels would hide what a tab is; the selected tab is always scrolled into view. |
