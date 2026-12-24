@@ -1,5 +1,21 @@
 # @gorilladesk/ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 7bb054b: Add FormActions: the bottom row of a form with Cancel, Save, optional Delete and a slot for extra elements.
+- a0468c1: ListBoxItem: add `hasCheckbox`; `false` hides the checkbox or check of the row.
+- 9a1d157: Add Menu, MenuItem (neutral / danger, submenu chevron), MenuSection, ListBoxSection, ListHeader and ListSeparator; re-export MenuTrigger and SubmenuTrigger. ListBox and Menu share one row layout; ListBoxItem looks the same as before.
+- 8b2761d: Tab: the hover and focus background fills the whole tab, with square corners.
+- a00f8f8: Add Tabs, TabList, Tab and TabPanel.
+- b61448c: Add Tooltip and TooltipTrigger. Every field, Field and NavItem take `info`: a "?" after the label with a tooltip. New tokens `spacing/container/xs` and `tooltip/max-width`.
+
+### Patch Changes
+
+- Updated dependencies [b61448c]
+  - @gorilladesk/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

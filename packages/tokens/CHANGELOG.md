@@ -1,5 +1,11 @@
 # @gorilladesk/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- b61448c: Add Tooltip and TooltipTrigger. Every field, Field and NavItem take `info`: a "?" after the label with a tooltip. New tokens `spacing/container/xs` and `tooltip/max-width`.
+
 ## 0.3.0
 
 ### Minor Changes
