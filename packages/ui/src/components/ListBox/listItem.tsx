@@ -29,6 +29,8 @@ export interface RowContentProps {
   leading?: ReactNode;
   trailing?: ReactNode;
   badge?: ReactNode;
+  /** Lets the row point at the badge with aria-describedby. */
+  badgeId?: string;
   /** Classes for the label, the description and the leading icon (state colours differ per row kind). */
   colors: { label: string; description: string; icon: string };
   /** Rendered after the badge (MenuItem: submenu chevron). */
@@ -39,7 +41,7 @@ export interface RowContentProps {
 export const isTextContent = (children: ReactNode) => typeof children === 'string' || typeof children === 'number';
 
 /** Figma `_leading` + `_list-label` + trailing slot + badge. */
-export function RowContent({ children, description, leading, trailing, badge, colors, end }: RowContentProps) {
+export function RowContent({ children, description, leading, trailing, badge, badgeId, colors, end }: RowContentProps) {
   return (
     <>
       {leading != null && (
@@ -62,7 +64,7 @@ export function RowContent({ children, description, leading, trailing, badge, co
         <span className="flex min-w-0 flex-1 items-center">{children}</span>
       )}
       {trailing != null && <span className="flex shrink-0 items-center">{trailing}</span>}
-      {badge != null && <span className="flex h-control-height-sm shrink-0 items-center pe-(--space-xs)">{badge}</span>}
+      {badge != null && <span id={badgeId} className="flex h-control-height-sm shrink-0 items-center pe-(--space-xs)">{badge}</span>}
       {end}
     </>
   );

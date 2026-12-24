@@ -1612,7 +1612,136 @@
           "enabledBy": "hasBadge",
           "note": "A Badge element."
         }
+      },
+      "extraProps": {
+        "isIndeterminate": "Dash in the checkbox of a group row (nested _checkbox-indicator value=indeterminate in Figma); aria-checked=mixed."
       }
+    },
+    "UserSelectButton": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "69b0517109bf6a7076f26670a2c07f29c6a09d82",
+        "nodeId": "561:27502",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "UserSelectButton",
+        "source": "packages/ui/src/components/UserPicker/UserSelectButton.tsx"
+      },
+      "props": {
+        "state": {
+          "map": {
+            "default": null,
+            "hover": {
+              "prop": null,
+              "note": "CSS: data-hovered."
+            },
+            "active": {
+              "prop": null,
+              "note": "CSS: data-pressed; also while its menu is open."
+            },
+            "focused": {
+              "prop": null,
+              "note": "CSS: data-focus-visible."
+            },
+            "unselect": {
+              "prop": "users",
+              "value": [],
+              "note": "Follows from an empty list."
+            },
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true
+            }
+          }
+        }
+      },
+      "extraProps": {
+        "users": "The selected users: { id, name, avatarSrc }[].",
+        "max": "Avatars before the +N counter, default 6.",
+        "aria-label": "Required. The names of the selected users are added to it."
+      },
+      "note": "Colours and shadows of Button default (buttonLook), radius full."
+    },
+    "UserSelectMenu": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "9ce29863111c9faa850ee596f05771b8589a0fc0",
+        "nodeId": "561:27493",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "UserSelectMenu",
+        "source": "packages/ui/src/components/UserPicker/UserSelectMenu.tsx"
+      },
+      "props": {
+        "selectionMode": {
+          "prop": "selectionMode",
+          "note": "single: no checkbox, a choice closes the menu. multiple: stays open."
+        }
+      },
+      "extraProps": {
+        "users": "{ id, name, avatarSrc, isPrimary }[]. isPrimary shows the Primary Lozenge, in any selectionMode.",
+        "value / defaultValue / onChange": "Ids of the selected users (string[]).",
+        "primaryLabel": "Default 'Primary'."
+      },
+      "note": "Popover props (placement, isOpen, defaultOpen, onOpenChange, triggerRef, offset) pass through."
+    },
+    "ScheduleAndCrewSelectMenu": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "40fbc7e4ab445e4d58e1b9f7ab35d0cfb52cc285",
+        "nodeId": "561:27496",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "ScheduleAndCrewSelectMenu",
+        "source": "packages/ui/src/components/UserPicker/ScheduleAndCrewSelectMenu.tsx"
+      },
+      "props": {
+        "variant": {
+          "prop": "variant",
+          "note": "Or defaultVariant; onVariantChange when the user switches."
+        }
+      },
+      "extraProps": {
+        "schedule / crew": "{ users, value, defaultValue, onChange } of each list. schedule: onChange on every choice. crew: onChange on Apply.",
+        "scheduleLabel / crewLabel / applyLabel / primaryLabel": "Texts."
+      },
+      "note": "Up to 384 px high (12 rows), Figma draws 386: no height token yet. Popover props (placement, isOpen, defaultOpen, onOpenChange, triggerRef, offset) pass through."
+    },
+    "SchedulesSelectMenu": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "eb503ccea51489c8186a2ebfa52d12e8887e0eb8",
+        "nodeId": "561:27490",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "SchedulesSelectMenu",
+        "source": "packages/ui/src/components/UserPicker/SchedulesSelectMenu.tsx"
+      },
+      "props": {},
+      "extraProps": {
+        "users / groups": "Users without a group; groups { id, name, users }[].",
+        "value / defaultValue / onChange": "Ids of the selected users (string[]); onChange on Update.",
+        "isWorkPoolSelected / defaultWorkPoolSelected / onWorkPoolChange": "The Work Pool switch, applies at once.",
+        "workPoolInfo": "Tooltip on '?' after Work Pool.",
+        "…Label": "Texts."
+      },
+      "note": "448 px high (14 rows, no height token yet), grows in width by columns. Popover props (placement, isOpen, defaultOpen, onOpenChange, triggerRef, offset) pass through."
     },
     "_list-label": {
       "status": "draft",

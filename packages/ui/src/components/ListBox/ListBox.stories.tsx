@@ -88,6 +88,19 @@ export const WithoutCheckbox: Story = {
   ),
 };
 
+/** isIndeterminate: a group row while only some of its members are selected. */
+export const Indeterminate: Story = {
+  render: () => (
+    <ListBox aria-label="Crew" selectionMode="multiple" defaultSelectedKeys={['zane']} className="w-60">
+      <ListBoxItem id="crew" isIndeterminate>
+        North crew
+      </ListBoxItem>
+      <ListBoxItem id="rebecca">Rebecca Moore</ListBoxItem>
+      <ListBoxItem id="zane">Zane Cooper</ListBoxItem>
+    </ListBox>
+  ),
+};
+
 /** Figma `_list-label` content (text, tag, userChip), leading icon or avatar, description, badge, long label. */
 export const Content: Story = {
   render: () => (

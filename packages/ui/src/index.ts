@@ -52,6 +52,18 @@ export {
 } from './components/Menu/Menu';
 export { MenuItem, type MenuItemIntent, type MenuItemProps } from './components/Menu/MenuItem';
 export { Popover, type PopoverProps } from './components/Popover/Popover';
+// Opens a Popover from a button: <DialogTrigger><UserSelectButton …/><UserSelectMenu …/></DialogTrigger>
+export { DialogTrigger, type DialogTriggerProps } from 'react-aria-components';
+export type { PickerGroup, PickerUser } from './components/UserPicker/picker';
+export {
+  ScheduleAndCrewSelectMenu,
+  type ScheduleAndCrewList,
+  type ScheduleAndCrewSelectMenuProps,
+  type ScheduleAndCrewVariant,
+} from './components/UserPicker/ScheduleAndCrewSelectMenu';
+export { SchedulesSelectMenu, type SchedulesSelectMenuProps } from './components/UserPicker/SchedulesSelectMenu';
+export { UserSelectButton, type UserSelectButtonProps } from './components/UserPicker/UserSelectButton';
+export { UserSelectMenu, type UserSelectMenuProps } from './components/UserPicker/UserSelectMenu';
 export { SearchField, type SearchFieldProps, type SearchFieldVariant } from './components/SearchField/SearchField';
 export { Select, type SelectedOption, type SelectMoreKind, type SelectProps, type SelectVariant } from './components/Select/Select';
 export { AddressInput, type Address, type AddressField, type AddressInputProps } from './components/AddressInput/AddressInput';
