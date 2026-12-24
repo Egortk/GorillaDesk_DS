@@ -5,8 +5,10 @@ import { UserAvatar } from '../Avatar/UserAvatar';
 import { Badge } from '../Badge/Badge';
 import { Tag } from '../Tag/Tag';
 import { UserChip } from '../UserChip/UserChip';
-import { ListBox } from './ListBox';
+import { ListBox, ListBoxSection } from './ListBox';
 import { ListBoxItem } from './ListBoxItem';
+import { ListHeader } from './ListHeader';
+import { ListSeparator } from './ListSeparator';
 
 const meta = {
   title: 'Components/ListBox',
@@ -61,6 +63,31 @@ export const ItemStates: Story = {
   ),
 };
 
+/** Figma hasCheckbox=false: no checkbox or check, only the background shows the selection. */
+export const WithoutCheckbox: Story = {
+  render: () => (
+    <Matrix
+      rows={STATES}
+      cols={COLS}
+      render={(state, col) => (
+        <Force state={state === 'hover' || state === 'active' ? state : 'default'} target="[role=option]">
+          <ListBox
+            aria-label={`${state} ${col}`}
+            className="w-60"
+            selectionMode={col.startsWith('single') ? 'single' : 'multiple'}
+            defaultSelectedKeys={col.endsWith('selected') ? ['a'] : []}
+            disabledKeys={state === 'disabled' ? ['a'] : []}
+          >
+            <ListBoxItem id="a" hasCheckbox={false} leading={<AccountIcon />} badge={<Badge intent="neutral">16</Badge>}>
+              Label
+            </ListBoxItem>
+          </ListBox>
+        </Force>
+      )}
+    />
+  ),
+};
+
 /** Figma `_list-label` content (text, tag, userChip), leading icon or avatar, description, badge, long label. */
 export const Content: Story = {
   render: () => (
@@ -86,5 +113,27 @@ export const Content: Story = {
       </ListBoxItem>
       <ListBoxItem id="long">A very long option label that does not fit on one line and truncates</ListBoxItem>
     </ListBox>
+  ),
+};
+
+/** Groups of options: ListBoxSection with a ListHeader; ListSeparator between groups runs edge to edge. */
+export const Sections: Story = {
+  render: () => (
+    <div className="w-60 rounded-lg bg-environment-surface-overlay shadow-elevation">
+      <ListBox aria-label="Technician" selectionMode="single" defaultSelectedKeys={['zane']}>
+        <ListBoxSection>
+          <ListHeader>Recent</ListHeader>
+          <ListBoxItem id="zane">Zane Cooper</ListBoxItem>
+          <ListBoxItem id="rebecca">Rebecca Moore</ListBoxItem>
+        </ListBoxSection>
+        <ListBoxSection>
+          <ListHeader>All technicians</ListHeader>
+          <ListBoxItem id="alex">Alex Tran</ListBoxItem>
+          <ListBoxItem id="maria">Maria Lopez</ListBoxItem>
+        </ListBoxSection>
+        <ListSeparator />
+        <ListBoxItem id="unassigned">Unassigned</ListBoxItem>
+      </ListBox>
+    </div>
   ),
 };

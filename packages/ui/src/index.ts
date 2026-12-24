@@ -34,8 +34,21 @@ export { Tab, TabList, TabPanel, Tabs, type TabListProps, type TabPanelProps, ty
 export { Tag, type TagProps, type TagSize } from './components/Tag/Tag';
 export { UserAvatar, type UserAvatarProps } from './components/Avatar/UserAvatar';
 export { UserChip, type UserChipKind, type UserChipProps, type UserChipSize } from './components/UserChip/UserChip';
-export { ListBox, type ListBoxProps } from './components/ListBox/ListBox';
+export { ListBox, ListBoxSection, type ListBoxProps, type ListBoxSectionProps } from './components/ListBox/ListBox';
 export { ListBoxItem, type ListBoxItemProps } from './components/ListBox/ListBoxItem';
+export { ListHeader, type ListHeaderProps } from './components/ListBox/ListHeader';
+export { ListSeparator, type ListSeparatorProps } from './components/ListBox/ListSeparator';
+export {
+  Menu,
+  MenuSection,
+  MenuTrigger,
+  SubmenuTrigger,
+  type MenuProps,
+  type MenuSectionProps,
+  type MenuTriggerProps,
+  type SubmenuTriggerProps,
+} from './components/Menu/Menu';
+export { MenuItem, type MenuItemIntent, type MenuItemProps } from './components/Menu/MenuItem';
 export { Popover, type PopoverProps } from './components/Popover/Popover';
 export { SearchField, type SearchFieldProps, type SearchFieldVariant } from './components/SearchField/SearchField';
 export { Select, type SelectedOption, type SelectMoreKind, type SelectProps, type SelectVariant } from './components/Select/Select';

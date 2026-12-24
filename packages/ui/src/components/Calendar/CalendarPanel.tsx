@@ -3,7 +3,7 @@ import { Button, I18nProvider, Toolbar } from 'react-aria-components';
 import { cx } from '../../lib/cx';
 import { defaultPresets, formatRange, toLimits, toRange, toToday, type DateLimits, type DateRange, type DateRangePreset, type DateSelection } from '../../lib/date';
 import { SHADOW_FOCUS } from '../../lib/styles';
-import { BG_UNSELECTED } from '../ListBox/ListBoxItem';
+import { BG_UNSELECTED } from '../ListBox/listItem';
 import { useSelection } from './Calendar';
 import { CalendarBase, type CalendarBaseProps } from './CalendarBase';
 
