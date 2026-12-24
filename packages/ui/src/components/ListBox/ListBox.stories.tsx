@@ -63,6 +63,31 @@ export const ItemStates: Story = {
   ),
 };
 
+/** Figma hasCheckbox=false: no checkbox or check, only the background shows the selection. */
+export const WithoutCheckbox: Story = {
+  render: () => (
+    <Matrix
+      rows={STATES}
+      cols={COLS}
+      render={(state, col) => (
+        <Force state={state === 'hover' || state === 'active' ? state : 'default'} target="[role=option]">
+          <ListBox
+            aria-label={`${state} ${col}`}
+            className="w-60"
+            selectionMode={col.startsWith('single') ? 'single' : 'multiple'}
+            defaultSelectedKeys={col.endsWith('selected') ? ['a'] : []}
+            disabledKeys={state === 'disabled' ? ['a'] : []}
+          >
+            <ListBoxItem id="a" hasCheckbox={false} leading={<AccountIcon />} badge={<Badge intent="neutral">16</Badge>}>
+              Label
+            </ListBoxItem>
+          </ListBox>
+        </Force>
+      )}
+    />
+  ),
+};
+
 /** Figma `_list-label` content (text, tag, userChip), leading icon or avatar, description, badge, long label. */
 export const Content: Story = {
   render: () => (

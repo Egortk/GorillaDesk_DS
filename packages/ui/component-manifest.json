@@ -1438,6 +1438,17 @@
           "setBy": "ListBox / Select",
           "note": "single → check mark when selected; multiple → CheckboxIndicator; none → no selection cell."
         },
+        "hasCheckbox": {
+          "prop": "hasCheckbox",
+          "map": {
+            "true": null,
+            "false": {
+              "prop": "hasCheckbox",
+              "value": false
+            }
+          },
+          "note": "Shows or hides the selection mark: checkbox (multiple) or check (single). Same value on every row of a list."
+        },
         "hasLeading": {
           "prop": null,
           "controls": "leading"

@@ -18,6 +18,11 @@ export interface ListBoxItemProps<T> extends Omit<RACListBoxItemProps<T>, 'child
   trailing?: ReactNode;
   /** A Badge at the end of the row (Figma hasBadge). */
   badge?: ReactNode;
+  /**
+   * Shows the selection mark: a checkbox (multiple) or a check (single). Figma hasCheckbox. false: the mark and its
+   * 24 px cell are gone and only the background shows the selection. Set it the same on every row of a list.
+   */
+  hasCheckbox?: boolean;
   className?: string;
 }
 
@@ -50,7 +55,7 @@ function Selection({ rp }: { rp: ListBoxItemRenderProps }) {
 }
 
 /** One option in a ListBox or in the list of a Select. */
-export function ListBoxItem<T extends object>({ children, description, leading, trailing, badge, textValue, className, ...props }: ListBoxItemProps<T>) {
+export function ListBoxItem<T extends object>({ children, description, leading, trailing, badge, hasCheckbox = true, textValue, className, ...props }: ListBoxItemProps<T>) {
   return (
     <RACListBoxItem
       {...props}
@@ -59,7 +64,7 @@ export function ListBoxItem<T extends object>({ children, description, leading, 
     >
       {(rp) => (
         <>
-          <Selection rp={rp} />
+          {hasCheckbox && <Selection rp={rp} />}
           <RowContent
             description={description}
             leading={leading}

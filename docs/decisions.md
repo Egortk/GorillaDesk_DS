@@ -5,6 +5,7 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-24 | `ListBoxItem` has `hasCheckbox` (default true), a boolean prop as in Figma. It hides the selection mark in both modes: the checkbox (multiple) and the check (single). | Designer's choice. It is not a slot toggle, so there is no slot whose presence could replace it. |
 | 2026-12-22 | `Menu` takes no `selectionMode`: its rows are actions only. | MenuItem has no selection mark in Figma; choosing a value is ListBox or Select. |
 | 2026-12-22 | ListBox and Menu share the row parts and list styles (`ListBox/listItem.tsx`), scrolling included; `MenuTrigger` and `SubmenuTrigger` are re-exported from React Aria, not wrapped. | One Figma List and the same list-item tokens for both; the triggers add no styles of their own. |
 | 2026-12-22 | A submenu Popover does not take the trigger's width. | The trigger is a whole menu row, so every submenu would be at least as wide as its parent. |
