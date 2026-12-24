@@ -2886,6 +2886,47 @@
       },
       "note": "Figma Field and FieldInline differ in labelPosition only; this one = labelPosition=\"side\". One field in the slot → props on the field itself: <Input label=\"…\" labelPosition=\"side\" />. Several elements → <Field label=\"…\" labelPosition=\"side\">. SearchField has no errorMessage. (decisions 2026-12-21)"
     },
+    "FormActions": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "38b4be8272533287040316fbbc3011dcc73cf084",
+        "nodeId": "542:22472",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "FormActions",
+        "source": "packages/ui/src/components/FormActions/FormActions.tsx"
+      },
+      "props": {
+        "hasDelete": {
+          "prop": null,
+          "controls": "onDelete"
+        },
+        "leading": {
+          "prop": "leading",
+          "slot": true,
+          "note": "Secondary actions or short text. Empty by default."
+        },
+        "DeleteBTN.label": {
+          "prop": "deleteLabel",
+          "enabledBy": "hasDelete"
+        },
+        "CancelBTN.label": {
+          "prop": "cancelLabel"
+        },
+        "SaveBTN.label": {
+          "prop": "saveLabel"
+        },
+        "SaveBTN.state": {
+          "prop": null,
+          "note": "loading → isPending (also disables Cancel and Delete), disabled → isSaveDisabled."
+        }
+      },
+      "note": "Variants and icons of the three buttons are fixed. Save is type=submit. onCancel is required; onSave and form are code only."
+    },
     "_field-label": {
       "status": "draft",
       "layer": "internal",
