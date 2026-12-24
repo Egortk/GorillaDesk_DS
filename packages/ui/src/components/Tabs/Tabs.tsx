@@ -90,10 +90,11 @@ export function TabList({ children, className, ...props }: TabListProps) {
   return (
     <div className={cx('relative isolate w-full min-w-0', className)}>
       <span aria-hidden className="absolute inset-x-0 bottom-0 -z-1 border-b-(length:--border-width-md) border-environment-border-default" />
-      {/* Scrolls sideways when the tabs do not fit. The padding (taken back by the margin) leaves room for the focus ring. */}
+      {/* Scrolls sideways when the tabs do not fit. The padding (taken back by the margin, except
+          the space/2xs for the selected line) leaves room for the focus ring. */}
       <RACTabList
         {...props}
-        className="-mx-(--space-xs) -mt-(--space-xs) flex scroll-px-(--space-xs) gap-(--space-xs) overflow-x-auto px-(--space-xs) pt-(--space-xs) pb-(--space-2xs) [scrollbar-width:none]"
+        className="-mx-(--space-xs) -mt-(--space-xs) -mb-(--space-2xs) flex scroll-px-(--space-xs) gap-(--space-xs) overflow-x-auto px-(--space-xs) pt-(--space-xs) pb-(--space-xs) [scrollbar-width:none]"
       >
         {children}
       </RACTabList>
@@ -126,7 +127,7 @@ export function Tab({ value, children, leadIcon, badge, className, ...props }: T
       {...props}
       id={value}
       className={cx(
-        'group relative flex cursor-pointer px-(--space-3xs) py-(--space-2xs) outline-none select-none data-disabled:cursor-default data-selected:cursor-default',
+        'group relative flex cursor-pointer outline-none select-none data-disabled:cursor-default data-selected:cursor-default',
         isFullWidth ? 'min-w-0 flex-1' : 'shrink-0',
         HEIGHT[size],
         className,
@@ -137,7 +138,7 @@ export function Tab({ value, children, leadIcon, badge, className, ...props }: T
           {isSelected && <KeepInView />}
           <span
             className={cx(
-              'flex min-w-0 flex-1 items-center justify-center rounded-md font-ui whitespace-nowrap group-data-focus-visible:shadow-interactive-focus',
+              'flex min-w-0 flex-1 items-center justify-center font-ui whitespace-nowrap group-data-focus-visible:shadow-interactive-focus',
               SEGMENT_SIZE[size].body,
               BODY_BG,
             )}
