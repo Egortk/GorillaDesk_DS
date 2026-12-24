@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { SelectionIndicator, ToggleButton, ToggleButtonGroup, type ToggleButtonGroupProps, type ToggleButtonProps } from 'react-aria-components';
 import { cx } from '../../lib/cx';
 import { useFieldProps } from '../../lib/field';
+import { SEGMENT_ICON, SEGMENT_LABEL, SEGMENT_SIZE } from '../../lib/segment';
 import { BORDER, ICON_SLOT } from '../../lib/styles';
 
 export type SegmentedControlSize = 'md' | 'sm';
@@ -41,10 +42,6 @@ export interface SegmentedControlItemProps extends Omit<ToggleButtonProps, 'chil
 const SegmentedControlContext = createContext<{ size: SegmentedControlSize; isFullWidth: boolean }>({ size: 'md', isFullWidth: false });
 
 const HEIGHT: Record<SegmentedControlSize, string> = { md: 'h-control-height-md', sm: 'h-control-height-sm' };
-const BODY_SIZE: Record<SegmentedControlSize, { body: string; label: string }> = {
-  md: { body: 'px-(--space-2xs) text-label-md', label: 'px-(--space-sm)' },
-  sm: { body: 'text-label-sm', label: 'px-(--space-xs)' },
-};
 
 const TRACK = cx(
   'bg-interactive-subsidiary-subtle-bg-default data-disabled:bg-interactive-subsidiary-subtle-bg-disabled',
@@ -57,10 +54,6 @@ const TRACK = cx(
 // press only while not focused. A selected item looks the same in every state; keyboard focus adds the ring.
 const BODY_BG =
   'group-data-hovered:not-group-data-pressed:not-group-data-focus-visible:bg-interactive-subsidiary-transparent-bg-hover group-data-hovered:not-group-data-pressed:not-group-data-focus-visible:shadow-interactive-default group-data-pressed:not-group-data-focus-visible:bg-interactive-subsidiary-transparent-bg-active group-data-focus-visible:bg-interactive-subsidiary-transparent-bg-hover';
-const LABEL =
-  'text-interactive-subsidiary-transparent-text-default group-data-hovered:text-interactive-subsidiary-transparent-text-hover group-data-focus-visible:text-interactive-subsidiary-transparent-text-hover group-data-pressed:not-group-data-focus-visible:text-interactive-subsidiary-transparent-text-active group-data-disabled:text-interactive-subsidiary-transparent-text-disabled';
-const ICON =
-  'text-interactive-subsidiary-transparent-icon-default group-data-hovered:text-interactive-subsidiary-transparent-icon-hover group-data-focus-visible:text-interactive-subsidiary-transparent-icon-hover group-data-pressed:not-group-data-focus-visible:text-interactive-subsidiary-transparent-icon-active group-data-disabled:text-interactive-subsidiary-transparent-icon-disabled';
 
 /** The plate under the selected item. As in Figma, a disabled one fades but keeps its shadow and text colour. */
 const PLATE: Record<SegmentedControlItemVariant, string> = {
@@ -107,7 +100,7 @@ export function SegmentedControlItem({ value, children, leadIcon, badge, variant
       )}
     >
       {({ isSelected }) => (
-        <span className={cx('relative flex min-w-0 flex-1 items-center justify-center rounded-md font-ui whitespace-nowrap', BODY_SIZE[size].body, !isSelected && BODY_BG)}>
+        <span className={cx('relative flex min-w-0 flex-1 items-center justify-center rounded-md font-ui whitespace-nowrap', SEGMENT_SIZE[size].body, !isSelected && BODY_BG)}>
           {/* Slides from the previously selected item; jumps when the user asks for reduced motion. */}
           <SelectionIndicator
             className={cx(
@@ -116,12 +109,12 @@ export function SegmentedControlItem({ value, children, leadIcon, badge, variant
             )}
           />
           {leadIcon != null && (
-            <span aria-hidden className={cx(ICON_SLOT, 'z-1', isSelected ? 'text-interactive-subsidiary-solid-icon-default' : ICON)}>
+            <span aria-hidden className={cx(ICON_SLOT, 'z-1', isSelected ? 'text-interactive-subsidiary-solid-icon-default' : SEGMENT_ICON)}>
               {leadIcon}
             </span>
           )}
           {children != null && (
-            <span data-segment-label className={cx('z-1 min-w-0 truncate', BODY_SIZE[size].label, isSelected ? 'text-interactive-subsidiary-solid-text-default' : LABEL)}>{children}</span>
+            <span data-segment-label className={cx('z-1 min-w-0 truncate', SEGMENT_SIZE[size].label, isSelected ? 'text-interactive-subsidiary-solid-text-default' : SEGMENT_LABEL)}>{children}</span>
           )}
           {badge != null && <span className="z-1 flex shrink-0 pr-(--space-xs) pl-(--space-2xs)">{badge}</span>}
           {/* Above the neighbours: the ring is wider than the gap between two items. */}

@@ -31,6 +31,7 @@ export { Input, type InputProps, type InputVariant } from './components/Input/In
 export { NumberField, type NumberFieldProps } from './components/NumberField/NumberField';
 export { Lozenge, type LozengeProps, type LozengeSize } from './components/Lozenge/Lozenge';
 export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerVariant } from './components/Spinner/Spinner';
+export { Tab, TabList, TabPanel, Tabs, type TabListProps, type TabPanelProps, type TabProps, type TabsProps, type TabsSize } from './components/Tabs/Tabs';
 export { Tag, type TagProps, type TagSize } from './components/Tag/Tag';
 export { Tooltip, TooltipTrigger, type TooltipProps, type TooltipTriggerProps } from './components/Tooltip/Tooltip';
 export { UserAvatar, type UserAvatarProps } from './components/Avatar/UserAvatar';

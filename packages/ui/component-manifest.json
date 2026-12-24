@@ -1276,6 +1276,116 @@
         }
       }
     },
+    "Tabs": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "f5d0bf664d123c2f34e794c85ca35e10d78969bd",
+        "nodeId": "552:585",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Tabs",
+        "source": "packages/ui/src/components/Tabs/Tabs.tsx"
+      },
+      "props": {
+        "items": {
+          "prop": "children",
+          "slot": true,
+          "anyOf": [
+            "_tabItem"
+          ],
+          "minItems": 2,
+          "note": "In code the items go in TabList (aria-label), inside Tabs. The selected tab is set on Tabs: value + onChange, or defaultValue (first tab otherwise)."
+        },
+        "size": {
+          "prop": "size",
+          "note": "Reaches every tab."
+        },
+        "fullWidth": {
+          "prop": "isFullWidth",
+          "map": {
+            "False": null,
+            "True": {
+              "prop": "isFullWidth",
+              "value": true
+            }
+          },
+          "note": "Tabs share the width equally."
+        }
+      },
+      "note": "TabPanel holds the content of a tab and is code only. Without isFullWidth a row that does not fit scrolls sideways."
+    },
+    "_tabItem": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "b931271b1598070f46b2d9955cd90490f50ef418",
+        "nodeId": "552:242",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Tab",
+        "source": "packages/ui/src/components/Tabs/Tabs.tsx"
+      },
+      "props": {
+        "hasLabel": {
+          "prop": null,
+          "controls": "label"
+        },
+        "label": {
+          "prop": "children",
+          "enabledBy": "hasLabel",
+          "note": "Without children pass aria-label."
+        },
+        "hasLeadIcon": {
+          "prop": null,
+          "controls": "leadIcon"
+        },
+        "leadIcon": {
+          "prop": "leadIcon",
+          "slot": true,
+          "enabledBy": "hasLeadIcon"
+        },
+        "hasBadge": {
+          "prop": "badge",
+          "slot": true,
+          "note": "The nested Badge with its own intent and emphasis: badge={<Badge intent=\"warning\">99+</Badge>}. On a disabled tab use emphasis=\"subtle\", as in Figma."
+        },
+        "size": {
+          "prop": null,
+          "setBy": "Tabs"
+        },
+        "isSelected": {
+          "prop": null,
+          "setBy": "Tabs",
+          "note": "From value / defaultValue; the tab has its own `value`, shared with its TabPanel."
+        },
+        "disabled": {
+          "map": {
+            "False": null,
+            "True": {
+              "prop": "isDisabled",
+              "value": true
+            }
+          },
+          "note": "On one tab, or on Tabs for all."
+        },
+        "state": {
+          "map": {
+            "default": null,
+            "hover": null,
+            "active": null,
+            "focused": null
+          },
+          "note": "CSS. A selected tab has no hover / active look; keyboard focus adds the ring to it."
+        }
+      }
+    },
     "UserChip": {
       "status": "draft",
       "layer": "component",

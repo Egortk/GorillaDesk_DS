@@ -5,6 +5,9 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-23 | The component is `Tabs` (Figma) = `Tabs`, `TabList`, `Tab`, `TabPanel` (code). Tab has the build of `_segmentedItem` without `danger`; the selected tab is marked by a line, not a plate. | Designer's choice; the names are the usual ones in React. |
+| 2026-12-23 | Tabs that do not fit scroll sideways, without a visible scrollbar. | Not drawn in Figma. Cut labels would hide what a tab is; the selected tab is always scrolled into view. |
+| 2026-12-23 | The 2 px line under the selected tab is a fill with the height of `border-width/lg`. | No size token for it yet; replace with `tab/indicator-height` if the designer adds one. |
 | 2026-12-23 | **FormActions** is one component with fixed buttons (Cancel, Save, optional Delete) and a `leading` slot, not a free row of buttons. | It repeats in almost every form; order, styles and the place of Delete must not differ. |
 | 2026-12-23 | Buttons in FormActions are `space/xs` (4 px) apart; background, top line and padding belong to the component. | Designer's choice. |
 | 2026-12-22 | **Tooltip** has no variants, states or arrow. `TooltipTrigger` waits 500 ms on hover (React Aria: 1500); keyboard focus shows it at once. | Designer's choice for the look. 1.5 s feels broken on icon buttons; half a second still avoids flicker when the pointer passes by. |
