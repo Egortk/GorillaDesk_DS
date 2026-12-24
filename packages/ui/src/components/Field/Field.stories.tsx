@@ -148,12 +148,14 @@ export const Side: Story = {
   ),
 };
 
-/** Figma _field-label: icon, required marker, trailing slot. */
+/** Figma _field-label: icon, required marker, "?" with a tooltip, trailing slot. */
 export const LabelParts: Story = {
   render: () => (
     <div className="flex flex-col gap-(--space-section-sm)">
       <Input label="Assigned to" labelIcon={<UserIcon />} placeholder="Placeholder" />
       <Input label="Email" isRequired placeholder="Placeholder" />
+      <Input label="Reminder text" isRequired info="Sent to the customer a day before the visit" placeholder="Placeholder" />
+      <Input label="Gate code" labelPosition="side" labelWidth="md" info="Only the technician sees it" placeholder="Placeholder" />
       <Input
         label="Tags"
         labelTrailing={

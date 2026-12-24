@@ -2144,6 +2144,18 @@
         "unit": "px"
       }
     },
+    "320": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "collection": "primitives"
+        }
+      },
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      }
+    },
     "full": {
       "$type": "dimension",
       "$extensions": {

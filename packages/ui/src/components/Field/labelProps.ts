@@ -13,6 +13,8 @@ export interface FieldLabelProps {
   labelWidth?: FieldLabelWidth;
   /** 24 px icon before the label (Figma hasIcon + icon). */
   labelIcon?: ReactNode;
+  /** Short hint behind a "?" after the label, shown on hover, focus or press (Figma hasTooltip). Needs `label`. */
+  info?: ReactNode;
   /** Any element at the end of the label row: menu, segmented control, toggle, badge (Figma hasTrailing + trailing). */
   labelTrailing?: ReactNode;
   /** Muted text under the field (Figma hasDescription + description). */

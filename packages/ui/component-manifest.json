@@ -1342,6 +1342,28 @@
         }
       }
     },
+    "Tooltip": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "e1dcd157273adf6d509cc339a199ff3dab16aac3",
+        "nodeId": "535:22400",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Tooltip",
+        "source": "packages/ui/src/components/Tooltip/Tooltip.tsx"
+      },
+      "props": {
+        "label": {
+          "prop": "children",
+          "note": "Plain text, wraps at tooltip/max-width (320 px)."
+        }
+      },
+      "note": "Wrap the control and the Tooltip in TooltipTrigger (code only, 500 ms hover delay). No variants, no arrow. placement (default top) and offset 4 px are code only. The \"?\" next to a label is the internal InfoTip, set with `info`."
+    },
     "ListBox": {
       "status": "draft",
       "layer": "component",
@@ -2629,7 +2651,8 @@
         },
         "hasTooltip": {
           "prop": null,
-          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+          "controls": "info",
+          "note": "`info` = the tooltip text. Figma has no text for it; presence of the prop shows the \"?\"."
         },
         "hasTrailing": {
           "prop": null,
@@ -2745,7 +2768,8 @@
         "hasTooltip": {
           "prop": null,
           "on": "_field-label",
-          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+          "controls": "info",
+          "note": "`info` = the tooltip text, on Field and on every field with a label. Figma has no text for it; presence of the prop shows the \"?\"."
         },
         "hasTrailing": {
           "prop": null,
@@ -2831,7 +2855,8 @@
         "hasTooltip": {
           "prop": null,
           "on": "_field-label",
-          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+          "controls": "info",
+          "note": "`info` = the tooltip text, on Field and on every field with a label. Figma has no text for it; presence of the prop shows the \"?\"."
         },
         "hasTrailing": {
           "prop": null,

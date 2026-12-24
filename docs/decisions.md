@@ -5,6 +5,10 @@ Entries dated 2026-11-05 to 2026-11-07 were reconstructed from the setup session
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | **Tooltip** has no variants, states or arrow. `TooltipTrigger` waits 500 ms on hover (React Aria: 1500); keyboard focus shows it at once. | Designer's choice for the look. 1.5 s feels broken on icon buttons; half a second still avoids flicker when the pointer passes by. |
+| 2026-12-22 | "?" next to a label = `info` on every field and NavItem (internal InfoTip, not exported). It is a button: shows the tooltip at once on hover, on focus and on press. Replaces the 2026-12-07 deferral. | The icon has no other purpose, so no delay. React Aria tooltips do not open on touch; the press does it there. |
+| 2026-12-22 | In NavItem the "?" is a sibling of the link, right after the label, and still works in a disabled row. | A button inside a link is invalid HTML. The hint may say why the row is disabled. |
+| 2026-12-22 | New width tokens: `spacing/container/xs` (320 px) and `tooltip/max-width` over it. | Control widths end at 200 px; floating surfaces need their own scale (dialogs will use it too). |
 | 2026-12-24 | `ListBoxItem` has `hasCheckbox` (default true), a boolean prop as in Figma. It hides the selection mark in both modes: the checkbox (multiple) and the check (single). | Designer's choice. It is not a slot toggle, so there is no slot whose presence could replace it. |
 | 2026-12-22 | `Menu` takes no `selectionMode`: its rows are actions only. | MenuItem has no selection mark in Figma; choosing a value is ListBox or Select. |
 | 2026-12-22 | ListBox and Menu share the row parts and list styles (`ListBox/listItem.tsx`), scrolling included; `MenuTrigger` and `SubmenuTrigger` are re-exported from React Aria, not wrapped. | One Figma List and the same list-item tokens for both; the triggers add no styles of their own. |
