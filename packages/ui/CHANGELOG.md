@@ -1,5 +1,11 @@
 # @gorilladesk/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 2aa2d90: Add UserSelectButton, UserSelectMenu, ScheduleAndCrewSelectMenu and SchedulesSelectMenu; re-export DialogTrigger. ListBoxItem: add `isIndeterminate` for rows that stand for a group; screen readers now read its badge.
+
 ## 0.4.0
 
 ### Minor Changes
