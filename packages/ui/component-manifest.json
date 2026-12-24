@@ -1452,6 +1452,28 @@
         }
       }
     },
+    "Tooltip": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "e1dcd157273adf6d509cc339a199ff3dab16aac3",
+        "nodeId": "535:22400",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Tooltip",
+        "source": "packages/ui/src/components/Tooltip/Tooltip.tsx"
+      },
+      "props": {
+        "label": {
+          "prop": "children",
+          "note": "Plain text, wraps at tooltip/max-width (320 px)."
+        }
+      },
+      "note": "Wrap the control and the Tooltip in TooltipTrigger (code only, 500 ms hover delay). No variants, no arrow. placement (default top) and offset 4 px are code only. The \"?\" next to a label is the internal InfoTip, set with `info`."
+    },
     "ListBox": {
       "status": "draft",
       "layer": "component",
@@ -2739,7 +2761,8 @@
         },
         "hasTooltip": {
           "prop": null,
-          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+          "controls": "info",
+          "note": "`info` = the tooltip text. Figma has no text for it; presence of the prop shows the \"?\"."
         },
         "hasTrailing": {
           "prop": null,
@@ -2855,7 +2878,8 @@
         "hasTooltip": {
           "prop": null,
           "on": "_field-label",
-          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+          "controls": "info",
+          "note": "`info` = the tooltip text, on Field and on every field with a label. Figma has no text for it; presence of the prop shows the \"?\"."
         },
         "hasTrailing": {
           "prop": null,
@@ -2941,7 +2965,8 @@
         "hasTooltip": {
           "prop": null,
           "on": "_field-label",
-          "note": "Deferred (decisions 2026-12-07): code prop `info` (tooltip text) is added when Tooltip + InfoTip exist in Figma and code."
+          "controls": "info",
+          "note": "`info` = the tooltip text, on Field and on every field with a label. Figma has no text for it; presence of the prop shows the \"?\"."
         },
         "hasTrailing": {
           "prop": null,
@@ -2970,6 +2995,47 @@
         }
       },
       "note": "Figma Field and FieldInline differ in labelPosition only; this one = labelPosition=\"side\". One field in the slot → props on the field itself: <Input label=\"…\" labelPosition=\"side\" />. Several elements → <Field label=\"…\" labelPosition=\"side\">. SearchField has no errorMessage. (decisions 2026-12-21)"
+    },
+    "FormActions": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "38b4be8272533287040316fbbc3011dcc73cf084",
+        "nodeId": "542:22472",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "FormActions",
+        "source": "packages/ui/src/components/FormActions/FormActions.tsx"
+      },
+      "props": {
+        "hasDelete": {
+          "prop": null,
+          "controls": "onDelete"
+        },
+        "leading": {
+          "prop": "leading",
+          "slot": true,
+          "note": "Secondary actions or short text. Empty by default."
+        },
+        "DeleteBTN.label": {
+          "prop": "deleteLabel",
+          "enabledBy": "hasDelete"
+        },
+        "CancelBTN.label": {
+          "prop": "cancelLabel"
+        },
+        "SaveBTN.label": {
+          "prop": "saveLabel"
+        },
+        "SaveBTN.state": {
+          "prop": null,
+          "note": "loading → isPending (also disables Cancel and Delete), disabled → isSaveDisabled."
+        }
+      },
+      "note": "Variants and icons of the three buttons are fixed. Save is type=submit. onCancel is required; onSave and form are code only."
     },
     "_field-label": {
       "status": "draft",

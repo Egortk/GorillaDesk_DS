@@ -759,6 +759,7 @@
   --spacing-icon-xl: 2.5rem;
   --spacing-icon-2xl: 3rem;
   --spacing-icon-2xs: 0.75rem;
+  --spacing-container-xs: 20rem;
   --radius-md: 0.25rem;
   --radius-sm: 0.125rem;
   --radius-xs: 0.0625rem;
@@ -898,6 +899,7 @@
   --field-label-width-xl: var(--spacing-control-width-xl);
   --switch-track-width-md: var(--spacing-control-width-2xs);
   --switch-track-width-sm: var(--spacing-control-width-3xs);
+  --tooltip-max-width: var(--spacing-container-xs);
 }
 
 [data-theme="dark"] {

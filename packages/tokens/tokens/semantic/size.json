@@ -205,6 +205,18 @@
         },
         "$value": "{dimension.12}"
       }
+    },
+    "container": {
+      "xs": {
+        "$type": "dimension",
+        "$description": "Width of floating surfaces and containers (tooltip, later dialogs).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "semantic/size"
+          }
+        },
+        "$value": "{dimension.320}"
+      }
     }
   },
   "radius": {

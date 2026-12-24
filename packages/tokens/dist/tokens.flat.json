@@ -3868,6 +3868,12 @@
     "light": "0.75rem",
     "dark": "0.75rem"
   },
+  "spacing-container-xs": {
+    "type": "dimension",
+    "light": "20rem",
+    "dark": "20rem",
+    "description": "Width of floating surfaces and containers (tooltip, later dialogs)."
+  },
   "radius-md": {
     "type": "dimension",
     "light": "0.25rem",
@@ -4507,6 +4513,12 @@
     "type": "dimension",
     "light": "var(--spacing-control-width-3xs)",
     "dark": "var(--spacing-control-width-3xs)"
+  },
+  "tooltip-max-width": {
+    "type": "dimension",
+    "light": "var(--spacing-container-xs)",
+    "dark": "var(--spacing-container-xs)",
+    "description": "A longer tooltip text wraps at this width."
   },
   "shadow-container": {
     "type": "shadow",
