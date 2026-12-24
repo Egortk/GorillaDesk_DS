@@ -1372,7 +1372,7 @@
         "fileKey": "ZGgeVYWW1borOyeuljsfS4",
         "key": "41f3a870fda0fc1acfac3ad288884c5920498392",
         "nodeId": "265:344",
-        "devStatus": "NOT_SET (created 2026-11-10, designer to mark Ready for dev)"
+        "devStatus": "READY_FOR_DEV"
       },
       "code": {
         "import": "@gorilladesk/ui",
@@ -1382,14 +1382,41 @@
       "props": {
         "items": {
           "prop": "children",
-          "note": "Slot of ListBoxItem (code ListBox) or MenuItem (code Menu). Dynamic lists: items + render function."
+          "note": "Slot of ListBoxItem (code ListBox) or MenuItem (code Menu), plus ListHeader / ListSeparator. Groups: ListBoxSection. Dynamic lists: items + render function."
         },
         "selectionMode": {
           "prop": "selectionMode",
           "note": "Code only (Figma shows it on ListBoxItem)."
         }
       },
-      "note": "Figma List (renamed from ListBox 2026-11-11) is one container for both row kinds. With ListBoxItem rows it is <ListBox>; with MenuItem rows it is <Menu> (not built yet, shares these styles). Documented exception to 1:1 naming."
+      "note": "Figma List is one container for both row kinds. With ListBoxItem rows it is <ListBox>; with MenuItem rows it is <Menu> (same styles, packages/ui/src/components/ListBox/listItem.tsx). Documented exception to 1:1 naming."
+    },
+    "Menu": {
+      "status": "draft",
+      "layer": "component",
+      "figma": {
+        "name": "List",
+        "fileKey": "ZGgeVYWW1borOyeuljsfS4",
+        "key": "41f3a870fda0fc1acfac3ad288884c5920498392",
+        "nodeId": "265:344",
+        "devStatus": "READY_FOR_DEV"
+      },
+      "code": {
+        "import": "@gorilladesk/ui",
+        "name": "Menu",
+        "source": "packages/ui/src/components/Menu/Menu.tsx"
+      },
+      "props": {
+        "items": {
+          "prop": "children",
+          "note": "MenuItem rows, MenuSection groups with ListHeader, ListSeparator between groups."
+        },
+        "onAction": {
+          "prop": "onAction",
+          "note": "Code only."
+        }
+      },
+      "note": "Figma List with MenuItem rows. Open it with <MenuTrigger><IconButton/><Popover><Menu/></Popover></MenuTrigger>; submenus with SubmenuTrigger. MenuTrigger and SubmenuTrigger are re-exported from react-aria-components. No selection: choosing a value is ListBox or Select."
     },
     "ListBoxItem": {
       "status": "draft",
@@ -1432,6 +1459,17 @@
           "prop": null,
           "setBy": "ListBox / Select",
           "note": "single → check mark when selected; multiple → CheckboxIndicator; none → no selection cell."
+        },
+        "hasCheckbox": {
+          "prop": "hasCheckbox",
+          "map": {
+            "true": null,
+            "false": {
+              "prop": "hasCheckbox",
+              "value": false
+            }
+          },
+          "note": "Shows or hides the selection mark: checkbox (multiple) or check (single). Same value on every row of a list."
         },
         "hasLeading": {
           "prop": null,
@@ -1719,36 +1757,36 @@
       "layer": "component",
       "figma": {
         "fileKey": "ZGgeVYWW1borOyeuljsfS4",
-        "name": "ListHeader",
+        "key": "b583a5cfe250f2b57a187ab8879b0b30cead4d67",
         "nodeId": "273:23181",
-        "devStatus": "NOT_SET (designer to mark Ready for dev)"
+        "devStatus": "READY_FOR_DEV"
       },
       "code": {
         "import": "@gorilladesk/ui",
         "name": "ListHeader",
-        "source": "packages/ui/src/components/ListBox/ListHeader.tsx (not built yet)"
+        "source": "packages/ui/src/components/ListBox/ListHeader.tsx"
       },
       "props": {
         "label": {
           "prop": "children",
-          "note": "One line, truncates. Figma text is uppercase (text case), code uses `uppercase`."
+          "note": "One line, truncates. Figma text case is upper; code uses `uppercase`."
         }
       },
-      "note": "React Aria Header inside ListBoxSection / MenuSection. Side padding space/list-item/padding-x, top space/lg (dropped for the first section), bottom space/xs. Text body-xs, content/neutral/text/muted."
+      "note": "React Aria Header inside ListBoxSection / MenuSection. Side padding list-item/padding-x, top space/lg (0 for the first section of a list), bottom space/xs. Text style body/xs/normal, content/neutral/text/muted."
     },
     "ListSeparator": {
       "status": "draft",
       "layer": "component",
       "figma": {
         "fileKey": "ZGgeVYWW1borOyeuljsfS4",
-        "name": "ListSeparator",
+        "key": "f63ca28e551af46e9f9e74d96368b7e2e680386e",
         "nodeId": "273:23180",
-        "devStatus": "NOT_SET (designer to mark Ready for dev)"
+        "devStatus": "READY_FOR_DEV"
       },
       "code": {
         "import": "@gorilladesk/ui",
         "name": "ListSeparator",
-        "source": "packages/ui/src/components/ListBox/ListSeparator.tsx (not built yet)"
+        "source": "packages/ui/src/components/ListBox/ListSeparator.tsx"
       },
       "props": {},
       "note": "React Aria Separator. Top border border-width/md, content/neutral/border/muted; padding-y space/xs. Edge to edge of the Popover: overhangs the List side padding with -mx-(--space-xs). Figma does this with an absolute \"line\" layer at x=-4 (constraints Left & right) and a 1px \"spacer\" in flow."
@@ -1758,38 +1796,74 @@
       "layer": "component",
       "figma": {
         "fileKey": "ZGgeVYWW1borOyeuljsfS4",
-        "name": "MenuItem",
+        "key": "2375fa76ad95dafa8511f7c580d4ea65b2c2d0b4",
         "nodeId": "273:22246",
-        "devStatus": "NOT_SET (designer to mark Ready for dev)"
+        "devStatus": "READY_FOR_DEV"
       },
       "code": {
         "import": "@gorilladesk/ui",
         "name": "MenuItem",
-        "source": "packages/ui/src/components/Menu/MenuItem.tsx (not built yet)"
+        "source": "packages/ui/src/components/Menu/MenuItem.tsx"
       },
       "props": {
-        "variant": {
+        "intent": {
           "prop": "intent",
-          "note": "default | danger"
+          "note": "neutral | danger (renamed from Figma variant default | danger on 2026-11-12, same axis name as Badge and Tag)."
         },
-        "hasSubmenu": {
+        "state": {
+          "map": {
+            "default": null,
+            "hover": {
+              "prop": null,
+              "note": "CSS: data-hovered or data-focused."
+            },
+            "active": {
+              "prop": null,
+              "note": "CSS: data-pressed."
+            },
+            "disabled": {
+              "prop": "isDisabled",
+              "value": true,
+              "note": "Or disabledKeys on the Menu."
+            }
+          }
+        },
+        "hasLeading": {
           "prop": null,
-          "note": "Exception: not a prop. Wrap in SubmenuTrigger; the chevron renders automatically."
+          "controls": "leading"
+        },
+        "_leading": {
+          "prop": "leading",
+          "enabledBy": "hasLeading",
+          "note": "Exposed instance: icon (24 px) or UserAvatar size=sm."
+        },
+        "_list-label": {
+          "prop": "children",
+          "note": "Exposed instance. content=text -> string children (+ description); tag | userChip -> element, textValue required."
+        },
+        "hasTrailing": {
+          "prop": null,
+          "controls": "trailing"
         },
         "trailing": {
           "prop": "trailing",
-          "note": "Any non-interactive content."
+          "enabledBy": "hasTrailing",
+          "note": "Slot, non-interactive content only (Lozenge, Tag, shortcut)."
         },
         "hasBadge": {
-          "prop": "badge",
-          "note": "Presence of the slot prop."
+          "prop": null,
+          "controls": "badge"
         },
-        "hasLeading": {
-          "prop": "leading",
-          "note": "Presence of the slot prop."
+        "badge": {
+          "prop": "badge",
+          "enabledBy": "hasBadge"
+        },
+        "hasSubmenu": {
+          "prop": null,
+          "note": "Exception: not a prop. Wrap the item in SubmenuTrigger; the chevron renders from the hasSubmenu render prop. Chevron stays neutral in both intents."
         }
       },
-      "note": "Shares list-item tokens with ListBoxItem; danger bg color/list-item/bg/danger/* (tokens not synced to code yet)."
+      "note": "Shares list-item tokens and row parts with ListBoxItem (ListBox/listItem.tsx). Danger rows use color/list-item/bg/danger/* and interactive/danger/transparent text and icon."
     },
     "SearchField": {
       "status": "ready",
