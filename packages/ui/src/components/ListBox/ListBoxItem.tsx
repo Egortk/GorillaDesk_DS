@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { ListBoxItem as RACListBoxItem, Text, type ListBoxItemProps as RACListBoxItemProps, type ListBoxItemRenderProps } from 'react-aria-components';
+import { ListBoxItem as RACListBoxItem, type ListBoxItemProps as RACListBoxItemProps, type ListBoxItemRenderProps } from 'react-aria-components';
 import { cx } from '../../lib/cx';
-import { ICON_SLOT } from '../../lib/styles';
 import { CheckboxIndicator } from '../Checkbox/Checkbox';
+import { BG_UNSELECTED, isTextContent, ROW, RowContent } from './listItem';
 
 export interface ListBoxItemProps<T> extends Omit<RACListBoxItemProps<T>, 'children' | 'className' | 'style'> {
   /**
@@ -18,12 +18,14 @@ export interface ListBoxItemProps<T> extends Omit<RACListBoxItemProps<T>, 'child
   trailing?: ReactNode;
   /** A Badge at the end of the row (Figma hasBadge). */
   badge?: ReactNode;
+  /**
+   * Shows the selection mark: a checkbox (multiple) or a check (single). Figma hasCheckbox. false: the mark and its
+   * 24 px cell are gone and only the background shows the selection. Set it the same on every row of a list.
+   */
+  hasCheckbox?: boolean;
   className?: string;
 }
 
-// Hover and keyboard focus look the same in a list (Figma state=hover): focus is virtual, the row is the control.
-export const BG_UNSELECTED =
-  'data-hovered:not-data-pressed:bg-list-item-bg-default-hover data-focused:not-data-pressed:bg-list-item-bg-default-hover data-pressed:bg-list-item-bg-default-active';
 export const BG_SELECTED =
   'bg-list-item-bg-selected-default data-hovered:not-data-pressed:bg-list-item-bg-selected-hover data-focused:not-data-pressed:bg-list-item-bg-selected-hover data-pressed:bg-list-item-bg-selected-active';
 
@@ -53,56 +55,29 @@ function Selection({ rp }: { rp: ListBoxItemRenderProps }) {
 }
 
 /** One option in a ListBox or in the list of a Select. */
-export function ListBoxItem<T extends object>({ children, description, leading, trailing, badge, textValue, className, ...props }: ListBoxItemProps<T>) {
-  const isText = typeof children === 'string' || typeof children === 'number';
+export function ListBoxItem<T extends object>({ children, description, leading, trailing, badge, hasCheckbox = true, textValue, className, ...props }: ListBoxItemProps<T>) {
   return (
     <RACListBoxItem
       {...props}
-      textValue={textValue ?? (isText ? String(children) : undefined)}
-      className={(rp) =>
-        cx(
-          'group flex cursor-default items-center gap-(--list-item-gap) rounded-(--list-item-radius) px-(--list-item-padding-x) py-(--list-item-padding-y) outline-none',
-          rp.isDisabled ? rp.isSelected && 'bg-list-item-bg-selected-disabled' : rp.isSelected ? BG_SELECTED : BG_UNSELECTED,
-          className,
-        )
-      }
+      textValue={textValue ?? (isTextContent(children) ? String(children) : undefined)}
+      className={(rp) => cx(ROW, rp.isDisabled ? rp.isSelected && 'bg-list-item-bg-selected-disabled' : rp.isSelected ? BG_SELECTED : BG_UNSELECTED, className)}
     >
       {(rp) => (
         <>
-          <Selection rp={rp} />
-          {leading != null && (
-            <span aria-hidden className={cx(ICON_SLOT, rp.isDisabled ? 'text-interactive-neutral-transparent-icon-disabled' : 'text-content-neutral-icon-default')}>
-              {leading}
-            </span>
-          )}
-          {isText ? (
-            <span className="flex min-w-0 flex-1 flex-col gap-(--space-2xs) py-(--space-xs)">
-              <Text
-                slot="label"
-                className={cx(
-                  'truncate font-ui text-label-md',
-                  rp.isDisabled ? 'text-interactive-neutral-transparent-text-disabled' : 'text-interactive-neutral-transparent-text-default',
-                )}
-              >
-                {children}
-              </Text>
-              {description != null && (
-                <Text
-                  slot="description"
-                  className={cx(
-                    'font-ui text-body-sm font-normal',
-                    rp.isDisabled ? 'text-interactive-neutral-transparent-text-disabled' : 'text-content-neutral-text-muted',
-                  )}
-                >
-                  {description}
-                </Text>
-              )}
-            </span>
-          ) : (
-            <span className="flex min-w-0 flex-1 items-center">{children}</span>
-          )}
-          {trailing != null && <span className="flex shrink-0 items-center">{trailing}</span>}
-          {badge != null && <span className="flex h-control-height-sm shrink-0 items-center pe-(--space-xs)">{badge}</span>}
+          {hasCheckbox && <Selection rp={rp} />}
+          <RowContent
+            description={description}
+            leading={leading}
+            trailing={trailing}
+            badge={badge}
+            colors={{
+              label: rp.isDisabled ? 'text-interactive-neutral-transparent-text-disabled' : 'text-interactive-neutral-transparent-text-default',
+              description: rp.isDisabled ? 'text-interactive-neutral-transparent-text-disabled' : 'text-content-neutral-text-muted',
+              icon: rp.isDisabled ? 'text-interactive-neutral-transparent-icon-disabled' : 'text-content-neutral-icon-default',
+            }}
+          >
+            {children}
+          </RowContent>
         </>
       )}
     </RACListBoxItem>
