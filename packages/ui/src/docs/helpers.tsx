@@ -108,7 +108,7 @@ export const LABEL_CONTROLS = {
   },
   parameters: {
     layout: 'padded',
-    controls: { include: ['label', 'labelPosition', 'labelWidth', 'description', 'errorMessage', 'maxLength', 'isRequired', 'isDisabled', 'isReadOnly', 'isInvalid'] },
+    controls: { include: ['label', 'labelPosition', 'labelWidth', 'info', 'description', 'errorMessage', 'maxLength', 'isRequired', 'isDisabled', 'isReadOnly', 'isInvalid'] },
   },
 } as const;
 

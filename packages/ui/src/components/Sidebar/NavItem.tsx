@@ -4,6 +4,7 @@ import { cx } from '../../lib/cx';
 import { SelectArrow } from '../../lib/select';
 import { ICON_SLOT } from '../../lib/styles';
 import { Badge, type BadgeProps } from '../Badge/Badge';
+import { InfoTip } from '../Tooltip/InfoTip';
 
 export interface NavItemProps extends Omit<LinkProps, 'children' | 'className' | 'style' | 'slot' | 'aria-current'> {
   /** Label. One line, truncates. */
@@ -14,6 +15,8 @@ export interface NavItemProps extends Omit<LinkProps, 'children' | 'className' |
   isSelected?: boolean;
   /** Icon before the label (Figma hasLeadingIcon + leadingIcon). 24 px, coloured with currentColor. */
   icon?: ReactNode;
+  /** Short hint behind a "?" after the label, shown on hover, focus or press (Figma hasTooltip). */
+  info?: ReactNode;
   /** Non-interactive content at the end of the row (Figma hasTrailing + trailing slot). */
   trailing?: ReactNode;
   /** A Badge at the end of the row (Figma hasBadge). */
@@ -44,7 +47,7 @@ type Look = 'default' | 'selected' | 'disabled';
 // The control holds only the icon and the label. Its ::before covers the whole row: it is the click area, the background and
 // the focus ring. Trailing content and badge are siblings: they describe the link and stay out of its name.
 const CONTROL =
-  "group flex min-w-0 flex-1 items-center gap-(--list-item-gap) text-start outline-none before:absolute before:inset-0 before:-z-1 before:rounded-(--list-item-radius) before:content-['']";
+  "group flex min-w-0 items-center gap-(--list-item-gap) text-start outline-none before:absolute before:inset-0 before:-z-1 before:rounded-(--list-item-radius) before:content-['']";
 // Hover only while not pressed and not focused, press only while not focused (as in SegmentedControl).
 const CONTROL_LOOK: Record<Look, string> = {
   default:
@@ -71,6 +74,7 @@ export function NavItem({
   children,
   isSelected = false,
   icon,
+  info,
   trailing,
   badge,
   items,
@@ -104,7 +108,7 @@ export function NavItem({
   }, [current]);
 
   const look: Look = isDisabled ? 'disabled' : current ? 'selected' : 'default';
-  const control = cx(CONTROL, CONTROL_LOOK[look]);
+  const control = cx(CONTROL, info == null && 'flex-1', CONTROL_LOOK[look]);
   const describedBy = cx(trailing != null && `${id}-trailing`, badge != null && `${id}-badge`) || undefined;
 
   const content = (
@@ -120,6 +124,16 @@ export function NavItem({
     </>
   );
 
+  const link = expandable ? (
+    <Button slot="trigger" aria-describedby={describedBy} className={control}>
+      {content}
+    </Button>
+  ) : (
+    <Link {...props} isDisabled={isDisabled} aria-current={current ? 'page' : undefined} aria-describedby={describedBy} className={control}>
+      {content}
+    </Link>
+  );
+
   const row = (
     <div className="flex gap-(--space-xs)">
       {parent && (
@@ -133,14 +147,16 @@ export function NavItem({
           className,
         )}
       >
-        {expandable ? (
-          <Button slot="trigger" aria-describedby={describedBy} className={control}>
-            {content}
-          </Button>
+        {info == null ? (
+          link
         ) : (
-          <Link {...props} isDisabled={isDisabled} aria-current={current ? 'page' : undefined} aria-describedby={describedBy} className={control}>
-            {content}
-          </Link>
+          // The "?" follows the label and is a button of its own. The wrapper lets clicks through to the row area of the link.
+          <span className="pointer-events-none flex min-w-0 flex-1 items-center gap-(--space-sm) [&>*]:pointer-events-auto">
+            {link}
+            <InfoTip labelId={`${id}-label`} look="solid" isMuted={isDisabled}>
+              {info}
+            </InfoTip>
+          </span>
         )}
         {trailing != null && (
           <span id={`${id}-trailing`} className="pointer-events-none flex shrink-0 items-center">
